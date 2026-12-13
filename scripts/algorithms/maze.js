@@ -39,7 +39,7 @@ function expandIdx(i) {
 function compressIdx(i, j) {
     return i * mazeWidth + j;
 }
-function makeMaze() {
+function makeMaze(weird = false) {
     grid.length = 0;
     visited.length = 0;
     from.length = 0;
@@ -53,7 +53,10 @@ function makeMaze() {
             from[i].push(-1);
         }
     }
-    dfs(...randPoint());
+    if (weird)
+        carveWeirdMaze(...randPoint());
+    else
+        dfs(...randPoint());
     clearVisited();
     return grid;
 }

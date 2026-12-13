@@ -1,6 +1,6 @@
 import { MazeBox } from "../components/MazeBox.js";
 export declare function setMazeSize(size: number): void;
-declare function makeMaze(): Array<Array<MazeBox>>;
+declare function makeMaze(weird?: boolean): Array<Array<MazeBox>>;
 declare function clearVisited(): void;
 declare function putInitPointer(): void;
 export declare function isVisitedEmpty(): boolean;

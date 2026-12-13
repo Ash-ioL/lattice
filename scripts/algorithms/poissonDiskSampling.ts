@@ -5,6 +5,7 @@
  */
 
 import { BridcidentBox, PoissonBox } from "../components/PoissonBox.js";
+import { Telemetry } from "../telemetryManager.js";
 import { RNG } from "../util.js";
 
 let canvas: HTMLCanvasElement = document.getElementById("whiteboard") as HTMLCanvasElement;
@@ -36,7 +37,7 @@ export function getPoints(): Array<Array<number>> {
     let activeWave: Array<Array<number>> = [];
     let nextWave: Array<Array<number>> = [];
 
-    let width = 200; // unit is boxes
+    let width = Telemetry.entries["bridson/grid-size"]; // unit is boxes
     let grid: Array<Array<PoissonBox>> = [];
     for (let i = 0; i < width; i++) {
         let row: Array<PoissonBox> = [];

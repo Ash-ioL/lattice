@@ -259,8 +259,11 @@ export function initBackground(ctx, currentBackgroundMode) {
         RNG.setSeed(seed);
         bridsonPoints = getPoints();
         Icons.addMetric("Seed", () => seed + "");
+        Icons.addMetric("Dot Frequency", () => Telemetry.entries["bridson/grid-size"] + "");
         Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
         Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addControl(Icons.getControl(Icons.getE(), "Grid Size +(x) (Redraw)"));
+        Icons.addControl(Icons.getControl(Icons.getQ(), "Grid Size -(x) (Redraw)"));
         const newKeyboardEvents = {
             keyHold(keys) {
             },
@@ -271,6 +274,30 @@ export function initBackground(ctx, currentBackgroundMode) {
                 }
                 else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
+                }
+                else if (key === "e") {
+                    let curVal = Telemetry.entries["bridson/grid-size"];
+                    if (curVal < 15)
+                        Telemetry.entries["bridson/grid-size"] += 1;
+                    else if (curVal < 80)
+                        Telemetry.entries["bridson/grid-size"] += 5;
+                    else if (curVal < 200)
+                        Telemetry.entries["bridson/grid-size"] += 10;
+                    else if (curVal < 500)
+                        Telemetry.entries["bridson/grid-size"] += 20;
+                    Telemetry.entries["bridson/grid-size"] = Math.max(2, Math.min(500, Telemetry.entries["bridson/grid-size"]));
+                }
+                else if (key === "q") {
+                    let curVal = Telemetry.entries["bridson/grid-size"];
+                    if (curVal > 200)
+                        Telemetry.entries["bridson/grid-size"] -= 10;
+                    else if (curVal > 80)
+                        Telemetry.entries["bridson/grid-size"] -= 5;
+                    else if (curVal > 15)
+                        Telemetry.entries["bridson/grid-size"] -= 2;
+                    else
+                        Telemetry.entries["bridson/grid-size"] -= 1;
+                    Telemetry.entries["bridson/grid-size"] = Math.max(2, Math.min(500, Telemetry.entries["bridson/grid-size"]));
                 }
             },
             keyUp(key) {
@@ -455,7 +482,6 @@ export function initBackground(ctx, currentBackgroundMode) {
                     putInitPointer();
                     clearVisited();
                     console.log("Reset Pointers");
-                    console.log("visited empty: " + isVisitedEmpty());
                 }
                 else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
@@ -540,6 +566,18 @@ export function initBackground(ctx, currentBackgroundMode) {
                         Telemetry.entries["maze/size"] -= 200;
                     Telemetry.entries["maze/size"] = Math.max(2, Telemetry.entries["maze/size"]);
                 }
+                else if (key === "c") {
+                    setMazeSize(Telemetry.entries["maze/size"]);
+                    if (isTraversingMaze === false) {
+                        setSeed();
+                        makeMaze(true);
+                    }
+                    isTraversingMaze = false;
+                    putInitPointer();
+                    clearVisited();
+                    console.log("Reset Pointers");
+                    console.log("visited empty: " + isVisitedEmpty());
+                }
             },
             keyUp(key) {
             },
@@ -550,6 +588,7 @@ export function initBackground(ctx, currentBackgroundMode) {
         Icons.addMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
         Icons.addMetric("Size", () => Telemetry.entries["maze/size"]);
         Icons.addControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
+        Icons.addControl(Icons.getControl(Icons.getC(), "Reset Sim (1) / Redraw WEIRD (2)"));
         Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
         Icons.addControl(Icons.getControl(Icons.getB(), "Sim BFS"));
         Icons.addControl(Icons.getControl(Icons.getD(), "Sim DFS"));

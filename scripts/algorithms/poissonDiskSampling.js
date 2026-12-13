@@ -4,6 +4,7 @@
  * Cells with width 1/sqrt2
  */
 import { BridcidentBox, PoissonBox } from "../components/PoissonBox.js";
+import { Telemetry } from "../telemetryManager.js";
 import { RNG } from "../util.js";
 let canvas = document.getElementById("whiteboard");
 let ctx = canvas.getContext('2d');
@@ -28,7 +29,7 @@ export function getPoints() {
     let points = [];
     let activeWave = [];
     let nextWave = [];
-    let width = 200; // unit is boxes
+    let width = Telemetry.entries["bridson/grid-size"]; // unit is boxes
     let grid = [];
     for (let i = 0; i < width; i++) {
         let row = [];

@@ -7,6 +7,7 @@ export class Telemetry {
         "conways/autoReset": false,
         "maze/interval": 2,
         "maze/size": 50,
+        "bridson/grid-size": 200,
     };
     static setDefault() {
         Telemetry.entries = {
@@ -17,6 +18,7 @@ export class Telemetry {
             "conways/autoReset": false,
             "maze/interval": 2,
             "maze/size": 50,
+            "bridson/grid-size": 200,
         };
     }
 }

@@ -370,6 +370,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         RNG.setSeed(seed);
         bridsonPoints = getPoints();
         Icons.addMetric("Seed", () => seed + "");
+        Icons.addMetric("Dot Frequency", () => Telemetry.entries["bridson/grid-size"] + "");
         Icons.addControl(
             Icons.getControl(
                 Icons.getR(),
@@ -382,6 +383,18 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 "Copy Seed"
             )
         )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getE(),
+                "Grid Size +(x) (Redraw)"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getQ(),
+                "Grid Size -(x) (Redraw)"
+            )
+        )
         const newKeyboardEvents: KeyboardEvents = {
             keyHold(keys: Record<string, boolean | undefined>) {
             },
@@ -392,6 +405,20 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 }
                 else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
+                } else if (key === "e") {
+                    let curVal = Telemetry.entries["bridson/grid-size"];
+                    if (curVal < 15) Telemetry.entries["bridson/grid-size"] += 1;
+                    else if (curVal < 80) Telemetry.entries["bridson/grid-size"] += 5;
+                    else if (curVal < 200) Telemetry.entries["bridson/grid-size"] += 10;
+                    else if (curVal < 500) Telemetry.entries["bridson/grid-size"] += 20;
+                    Telemetry.entries["bridson/grid-size"] = Math.max(2, Math.min(500, Telemetry.entries["bridson/grid-size"]));
+                } else if (key === "q") {
+                    let curVal = Telemetry.entries["bridson/grid-size"];
+                    if (curVal > 200) Telemetry.entries["bridson/grid-size"] -= 10;
+                    else if (curVal > 80) Telemetry.entries["bridson/grid-size"] -= 5;
+                    else if (curVal > 15) Telemetry.entries["bridson/grid-size"] -= 2;
+                    else Telemetry.entries["bridson/grid-size"] -= 1;
+                    Telemetry.entries["bridson/grid-size"] = Math.max(2, Math.min(500, Telemetry.entries["bridson/grid-size"]));
                 }
             },
             keyUp(key) {
@@ -665,6 +692,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     console.log("visited empty: " + isVisitedEmpty());
                 }
             },
+
             keyUp(key: string) {
             },
         }
