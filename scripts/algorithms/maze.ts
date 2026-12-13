@@ -137,11 +137,7 @@ function findEnd(): boolean {
     for (const [di, dj] of directions) {
         const ni = i! + di!;
         const nj = j! + dj!;
-        if (ni === mazeSize - 1 && nj === mazeSize - 1) {
-            visited[ni]![nj]! = true;
-            from[nj]![ni] = idx2;
-            return true;
-        }
+        
         if (ni >= 0 && ni < mazeSize && nj >= 0 && nj < mazeSize && !visited[ni]![nj]!) {
             if (
                 (j!+1 < mazeSize && di === 0 && dj === 1 && !grid[i!]![j!+1]!.left) ||
@@ -149,6 +145,11 @@ function findEnd(): boolean {
                 (di === 0 && dj === -1 && !grid[i!]![j!]!.left) ||
                 (di === -1 && dj === 0 && !grid[i!]![j!]!.top)
             ) {
+                if (ni === mazeSize - 1 && nj === mazeSize - 1) {
+                    visited[ni]![nj]! = true;
+                    from[ni]![nj] = idx2;
+                    return true;
+                }
                 visited[ni]![nj]! = true;
                 from[ni]![nj]! = idx2;
                 if (mode === "DFS") {
@@ -214,18 +215,21 @@ function drawMaze(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, prim
             if (i == mazeSize - 1 && j == mazeSize - 1 && visited[i]![j]) {
                 let pi = i;
                 let pj = j;
-                ctx.fillStyle = "purple";
+                ctx.fillStyle = primaryColor;
                 while (from[pi]![pj]! != -1) {
                     if (from[pi]![pj] == 0) {
                         pj -= 1;
+                        ctx.fillRect(pi * cellSize + cellSize * 0.25, pj * cellSize + cellSize * 0.25, cellSize * 0.5, cellSize);
                     } else if (from[pi]![pj] == 1) {
                         pi -= 1;
+                        ctx.fillRect(pi * cellSize + cellSize * 0.25, pj * cellSize + cellSize * 0.25, cellSize, cellSize * 0.5);
                     } else if (from[pi]![pj] == 2) {
                         pj += 1;
+                        ctx.fillRect(pi * cellSize + cellSize * 0.25, pj * cellSize + cellSize * 0.25, cellSize*0.5, -cellSize);
                     } else if (from[pi]![pj] == 3) {
                         pi += 1;
+                        ctx.fillRect(pi * cellSize + cellSize * 0.25, pj * cellSize + cellSize * 0.25, -cellSize, cellSize*0.5);
                     }
-                    ctx.fillRect(pi * cellSize, pj * cellSize, cellSize, cellSize);
                 }
             }
         }

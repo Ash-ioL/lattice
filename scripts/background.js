@@ -447,7 +447,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                 }
                 else if (key === "r") {
                     if (isTraversingMaze === false) {
-                        seed = Math.floor(Math.random() * 1000);
+                        setSeed();
                         makeMaze();
                     }
                     isTraversingMaze = false;

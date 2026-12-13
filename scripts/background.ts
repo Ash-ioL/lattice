@@ -598,7 +598,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     console.log("A*");
                 } else if (key === "r"){
                     if (isTraversingMaze === false) {
-                        seed = Math.floor(Math.random() * 1000);
+                        setSeed();
                         makeMaze();
                     }
                     isTraversingMaze = false;
