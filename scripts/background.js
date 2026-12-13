@@ -478,7 +478,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                         Telemetry.entries["maze/interval"] += 100;
                     else
                         Telemetry.entries["maze/interval"] += 200;
-                    Telemetry.entries["maze/interval"] = Math.min(5000, Telemetry.entries["maze/interval"]);
+                    Telemetry.entries["maze/interval"] = Math.min(250, Telemetry.entries["maze/interval"]);
                 }
                 else if (key === "q") {
                     let curVal = Telemetry.entries["maze/interval"];

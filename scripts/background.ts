@@ -619,7 +619,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (curVal < 500) Telemetry.entries["maze/interval"] += 50;
                     else if (curVal < 1000) Telemetry.entries["maze/interval"] += 100;
                     else Telemetry.entries["maze/interval"] += 200;
-                    Telemetry.entries["maze/interval"] = Math.min(5000, Telemetry.entries["maze/interval"]);
+                    Telemetry.entries["maze/interval"] = Math.min(250, Telemetry.entries["maze/interval"]);
                 } else if (key === "q") {
                     let curVal = Telemetry.entries["maze/interval"];
                     if (curVal <= 10) Telemetry.entries["maze/interval"] -= 1;
