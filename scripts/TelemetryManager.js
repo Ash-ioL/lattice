@@ -5,6 +5,8 @@ export class Telemetry {
         "conways/paused": false,
         "conways/maxUpdates": 100,
         "conways/autoReset": false,
+        "maze/interval": 2,
+        "maze/size": 50,
     };
     static setDefault() {
         Telemetry.entries = {
@@ -13,6 +15,8 @@ export class Telemetry {
             "conways/paused": false,
             "conways/maxUpdates": 100,
             "conways/autoReset": false,
+            "maze/interval": 2,
+            "maze/size": 50,
         };
     }
 }

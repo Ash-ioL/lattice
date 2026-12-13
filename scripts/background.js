@@ -9,7 +9,7 @@ import { setKeyboardEvents, setMouseEvents } from "./events.js";
 import { requestFrame } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
-import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer } from "./algorithms/maze.js";
+import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize } from "./algorithms/maze.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
 let numCircles = 50;
@@ -446,6 +446,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                     console.log("A*");
                 }
                 else if (key === "r") {
+                    setMazeSize(Telemetry.entries["maze/size"]);
                     if (isTraversingMaze === false) {
                         setSeed();
                         makeMaze();
@@ -458,19 +459,105 @@ export function initBackground(ctx, currentBackgroundMode) {
                 else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
                 }
+                else if (key === "e") {
+                    let curVal = Telemetry.entries["maze/interval"];
+                    if (curVal < 10)
+                        Telemetry.entries["maze/interval"] += 1;
+                    else if (curVal < 20)
+                        Telemetry.entries["maze/interval"] += 2;
+                    else if (curVal < 50)
+                        Telemetry.entries["maze/interval"] += 5;
+                    else if (curVal < 100)
+                        Telemetry.entries["maze/interval"] += 10;
+                    else if (curVal < 200)
+                        Telemetry.entries["maze/interval"] += 20;
+                    else if (curVal < 500)
+                        Telemetry.entries["maze/interval"] += 50;
+                    else if (curVal < 1000)
+                        Telemetry.entries["maze/interval"] += 100;
+                    else
+                        Telemetry.entries["maze/interval"] += 200;
+                    Telemetry.entries["maze/interval"] = Math.min(5000, Telemetry.entries["maze/interval"]);
+                }
+                else if (key === "q") {
+                    let curVal = Telemetry.entries["maze/interval"];
+                    if (curVal <= 10)
+                        Telemetry.entries["maze/interval"] -= 1;
+                    else if (curVal <= 20)
+                        Telemetry.entries["maze/interval"] -= 2;
+                    else if (curVal <= 50)
+                        Telemetry.entries["maze/interval"] -= 5;
+                    else if (curVal <= 100)
+                        Telemetry.entries["maze/interval"] -= 10;
+                    else if (curVal <= 200)
+                        Telemetry.entries["maze/interval"] -= 20;
+                    else if (curVal <= 500)
+                        Telemetry.entries["maze/interval"] -= 50;
+                    else if (curVal <= 1000)
+                        Telemetry.entries["maze/interval"] -= 100;
+                    else
+                        Telemetry.entries["maze/interval"] -= 200;
+                    Telemetry.entries["maze/interval"] = Math.max(0, Telemetry.entries["maze/interval"]);
+                }
+                else if (key === "w") {
+                    let curVal = Telemetry.entries["maze/size"];
+                    if (curVal < 10)
+                        Telemetry.entries["maze/size"] += 1;
+                    else if (curVal < 20)
+                        Telemetry.entries["maze/size"] += 2;
+                    else if (curVal < 50)
+                        Telemetry.entries["maze/size"] += 5;
+                    else if (curVal < 100)
+                        Telemetry.entries["maze/size"] += 10;
+                    else if (curVal < 200)
+                        Telemetry.entries["maze/size"] += 20;
+                    else if (curVal < 500)
+                        Telemetry.entries["maze/size"] += 50;
+                    else if (curVal < 1000)
+                        Telemetry.entries["maze/size"] += 100;
+                    else
+                        Telemetry.entries["maze/size"] += 200;
+                    Telemetry.entries["maze/size"] = Math.min(3000, Telemetry.entries["maze/size"]);
+                }
+                else if (key === "s") {
+                    let curVal = Telemetry.entries["maze/size"];
+                    if (curVal <= 10)
+                        Telemetry.entries["maze/size"] -= 1;
+                    else if (curVal <= 20)
+                        Telemetry.entries["maze/size"] -= 2;
+                    else if (curVal <= 50)
+                        Telemetry.entries["maze/size"] -= 5;
+                    else if (curVal <= 100)
+                        Telemetry.entries["maze/size"] -= 10;
+                    else if (curVal <= 200)
+                        Telemetry.entries["maze/size"] -= 20;
+                    else if (curVal <= 500)
+                        Telemetry.entries["maze/size"] -= 50;
+                    else if (curVal <= 1000)
+                        Telemetry.entries["maze/size"] -= 100;
+                    else
+                        Telemetry.entries["maze/size"] -= 200;
+                    Telemetry.entries["maze/size"] = Math.max(2, Telemetry.entries["maze/size"]);
+                }
             },
             keyUp(key) {
             },
         };
         setKeyboardEvents(newKeyboardEvents);
         Icons.addMetric("Seed", () => seed + "");
+        Icons.addMetric("Interval (ms)", () => Telemetry.entries["maze/interval"] + "");
         Icons.addMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
+        Icons.addMetric("Size", () => Telemetry.entries["maze/size"]);
         Icons.addControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
         Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
         Icons.addControl(Icons.getControl(Icons.getB(), "Sim BFS"));
         Icons.addControl(Icons.getControl(Icons.getD(), "Sim DFS"));
         Icons.addControl(Icons.getControl(Icons.get1(), "Sim 1-0 BFS"));
         Icons.addControl(Icons.getControl(Icons.getA(), "Sim A*"));
+        Icons.addControl(Icons.getControl(Icons.getE(), "Interval +(x)"));
+        Icons.addControl(Icons.getControl(Icons.getQ(), "Interval -(x)"));
+        Icons.addControl(Icons.getControl(Icons.getW(), "Size +(x) (Redraw)"));
+        Icons.addControl(Icons.getControl(Icons.getS(), "Size -(x) (Redraw)"));
     }
 }
 export function drawBackground(canvas, ctx, currentBackgroundMode) {

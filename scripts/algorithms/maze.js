@@ -2,6 +2,7 @@
 import { Deque } from "../components/Deque.js";
 import { MaxHeap } from "../components/MaxHeap.js";
 import { MazeBox } from "../components/MazeBox.js";
+import { Telemetry } from "../telemetryManager.js";
 import { RNG } from "../util.js";
 // Perfect Maze - Every point has exactly one path tha tcan be reached form any other point, no loops
 // grid full of wall
@@ -11,9 +12,11 @@ import { RNG } from "../util.js";
 // backtrack if no univisited
 // repeat untill all cells are visited
 let mode = "DFS";
-let mazeSize = 50;
+let mazeSize = Telemetry.entries["maze/size"];
+export function setMazeSize(size) {
+    mazeSize = size;
+}
 let prevTime = -1;
-let interval = 2;
 const grid = [];
 const visited = [];
 const from = [];
@@ -51,6 +54,7 @@ function clearVisited() {
     for (let i = 0; i < mazeSize; i++) {
         for (let j = 0; j < mazeSize; j++) {
             visited[i][j] = false;
+            from[i][j] = -1;
         }
     }
 }
@@ -160,7 +164,7 @@ function findEnd() {
 }
 function traverseIfTime() {
     const currentTime = Date.now();
-    if (currentTime - prevTime >= interval) {
+    if (currentTime - prevTime >= Telemetry.entries["maze/interval"]) {
         prevTime = currentTime;
         return findEnd();
     }
@@ -171,7 +175,7 @@ function drawMaze(canvas, ctx, primaryColor = "white", secondaryColor = "white")
     const cellSize = w / mazeSize;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = primaryColor;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = Math.max(2, cellSize * 0.1);
     for (let i = 0; i < mazeSize; i++) {
         for (let j = 0; j < mazeSize; j++) {
             const x = j * cellSize;
