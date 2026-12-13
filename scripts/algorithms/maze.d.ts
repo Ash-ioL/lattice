@@ -3,6 +3,7 @@ export declare function setMazeSize(size: number): void;
 declare function makeMaze(): Array<Array<MazeBox>>;
 declare function clearVisited(): void;
 declare function putInitPointer(): void;
+export declare function isVisitedEmpty(): boolean;
 declare function traverseIfTime(): boolean;
 declare function drawMaze(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, primaryColor?: string, secondaryColor?: string): void;
 declare function setMode(modeStr: string): void;

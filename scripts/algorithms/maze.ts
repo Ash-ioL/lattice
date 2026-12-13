@@ -20,13 +20,13 @@ import { RNG } from "../util.js";
 let mode = "DFS";
 let mazeHeight = Telemetry.entries["maze/size"];
 let boxSize = window.innerHeight/ mazeHeight
-let mazeWidth = window.innerWidth*0.8 / boxSize;
+let mazeWidth = Math.max(1, Math.floor(window.innerWidth*0.8 / boxSize));
 
 
 export function setMazeSize(size: number) {
     mazeHeight = size;
     boxSize = window.innerHeight / size;
-    mazeWidth = window.innerWidth*0.8 / boxSize;
+    mazeWidth = Math.max(1, Math.floor(window.innerWidth*0.8 / boxSize));
 }
 let prevTime = -1;
 
@@ -37,7 +37,9 @@ const pointers: Deque<number> = new Deque<number>();
 
 const key: Key = {
     get(num: number) {
-        return -1*((mazeHeight - Math.floor(num / mazeHeight)) + (mazeWidth - Math.floor(num % mazeWidth)));
+        const i = Math.floor(num / mazeWidth);
+        const j = num % mazeWidth;
+        return -((mazeHeight - i) + (mazeWidth - j));
     }
 }
 
@@ -54,6 +56,7 @@ function compressIdx(i: number, j: number) {
 function makeMaze(): Array<Array<MazeBox>> {
     grid.length = 0;
     visited.length = 0;
+    from.length = 0;
     for (let i = 0; i < mazeHeight; i++) {
         grid.push([]);
         visited.push([]);
@@ -91,43 +94,107 @@ function putInitPointer() {
 function randPoint(): [number, number] {
     const x = Math.floor(RNG.getRandom() * mazeWidth);
     const y = Math.floor(RNG.getRandom() * mazeHeight);
-    return [x, y];
+    return [y, x];
 }
-function dfs(i: number, j: number) {
-    visited[i]![j]! = true;
-    const directions = [
-        [0, 1], 
-        [1, 0], 
-        [0, -1],
-        [-1, 0],
-    ];
 
-    for (let k = directions.length - 1; k > 0; k--) {
-        const l = Math.floor(RNG.getRandom() * (k + 1));
-        [directions[k], directions[l]] = [directions[l]!, directions[k]!];
-    }
+function dfs(si: number, sj: number) {
+    const stack: number[] = [];
+    stack.push(compressIdx(si, sj));
+    visited[si]![sj]! = true;
 
-    for (const [di, dj] of directions) {
-        const ni = i + di!;
-        const nj = j + dj!;
-        if (ni >= 0 && ni < mazeHeight && nj >= 0 && nj < mazeWidth && !visited[ni]![nj]!) {
-            visited[ni]![nj]! = true;
-            if (di === 0 && dj === 1) {
-                grid[i]![j+1]!.left = false;
-            } else if (di === 1 && dj === 0) {
-                grid[i+1]![j]!.top = false;
-            } else if (di === 0 && dj === -1) {
-                grid[i]![j]!.left = false;
-            } else if (di === -1 && dj === 0) {
-                grid[i]![j]!.top = false;
+    while (stack.length > 0) {
+        const idx = stack[stack.length - 1]!;   
+        const [i, j] = expandIdx(idx);
+
+        const directions = [
+            [0, 1],
+            [1, 0],
+            [0, -1],
+            [-1, 0],
+        ];
+
+        for (let k = directions.length - 1; k > 0; k--) {
+            const l = Math.floor(RNG.getRandom() * (k + 1));
+            [directions[k], directions[l]] = [directions[l]!, directions[k]!];
+        }
+
+        let moved = false;
+        for (const [di, dj] of directions) {
+            const ni = i! + di!;
+            const nj = j! + dj!;
+            if (ni >= 0 && ni < mazeHeight && nj >= 0 && nj < mazeWidth && !visited[ni]![nj]!) {
+                visited[ni]![nj]! = true;
+                if (di === 0 && dj === 1) {
+                    grid[i!]![j! + 1]!.left = false;
+                } else if (di === 1 && dj === 0) {
+                    grid[i! + 1]![j!]!.top = false;
+                } else if (di === 0 && dj === -1) {
+                    grid[i!]![j!]!.left = false;
+                } else if (di === -1 && dj === 0) {
+                    grid[i!]![j!]!.top = false;
+                }
+                stack.push(compressIdx(ni, nj));
+                moved = true;
+                break;                          
             }
-            dfs(ni, nj);
+        }
+
+        if (!moved) stack.pop();                
+    }
+}
+
+function carveWeirdMaze(i: number, j: number) {
+    let stack: number[] = [];
+    stack.push(compressIdx(i, j));
+
+    while (stack.length > 0) {
+        const idx = stack.pop()!;
+        const [i, j] = expandIdx(idx);
+        visited[i!]![j!]! = true;
+
+
+        const directions = [
+            [0, 1], 
+            [1, 0], 
+            [0, -1],
+            [-1, 0],
+        ];
+
+        for (let k = directions.length - 1; k > 0; k--) {
+            const l = Math.floor(RNG.getRandom() * (k + 1));
+            [directions[k], directions[l]] = [directions[l]!, directions[k]!];
+        }
+
+        for (const [di, dj] of directions) {
+            const ni = i! + di!;
+            const nj = j! + dj!;
+            if (ni >= 0 && ni < mazeHeight && nj >= 0 && nj < mazeWidth && !visited[ni]![nj]!) {
+                visited[ni]![nj]! = true;
+                if (di === 0 && dj === 1) {
+                    grid[i!]![j!+1]!.left = false;
+                } else if (di === 1 && dj === 0) {
+                    grid[i!+1]![j!]!.top = false;
+                } else if (di === 0 && dj === -1) {
+                    grid[i!]![j!]!.left = false;
+                } else if (di === -1 && dj === 0) {
+                    grid[i!]![j!]!.top = false;
+                }
+                stack.push(compressIdx(ni, nj));
+            }
         }
     }
 }
 
+export function isVisitedEmpty(): boolean {
+    for (let i = 0; i < mazeHeight; i++) {
+        for (let j = 0; j < mazeWidth; j++) {
+            if (!visited[i]![j]!) return false;
+        }
+    }
+    return true;
+}
+
 function findEnd(): boolean {
-    console.log(visited);
     let idx: number;
     if (mode != "A*") {
         if (pointers.isEmpty()) return true;
@@ -193,7 +260,7 @@ function traverseIfTime() {
 
 function drawMaze(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, primaryColor = "white", secondaryColor = "white") {
     const w = Math.min(canvas.width, canvas.height);
-    const cellSize = w / mazeWidth;
+    const cellSize = Math.min(canvas.width / mazeWidth, canvas.height / mazeHeight);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.strokeStyle = primaryColor;
     ctx.lineWidth = Math.max(2, cellSize * 0.1);
@@ -244,9 +311,11 @@ function drawMaze(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, prim
             }
         }
     }
+    ctx.beginPath();
     ctx.moveTo(0, mazeHeight * cellSize);
     ctx.lineTo(mazeWidth * cellSize, mazeHeight * cellSize);
     ctx.stroke();
+    ctx.beginPath();
     ctx.moveTo(mazeWidth * cellSize, 0);
     ctx.lineTo(mazeWidth * cellSize, mazeHeight * cellSize);
     ctx.stroke();

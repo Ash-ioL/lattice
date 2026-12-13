@@ -10,7 +10,7 @@ import { setKeyboardEvents, setMouseEvents } from "./events.js";
 import { requestFrame, type BrotVars } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
-import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize } from "./algorithms/maze.js";
+import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty } from "./algorithms/maze.js";
 import type { MazeBox } from "./components/MazeBox.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
@@ -606,6 +606,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     putInitPointer();
                     clearVisited();
                     console.log("Reset Pointers");
+                    console.log("visited empty: " + isVisitedEmpty());
                 } else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
                 } else if (key === "e") {

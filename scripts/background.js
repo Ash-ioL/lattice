@@ -9,7 +9,7 @@ import { setKeyboardEvents, setMouseEvents } from "./events.js";
 import { requestFrame } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
-import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize } from "./algorithms/maze.js";
+import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty } from "./algorithms/maze.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
 let numCircles = 50;
@@ -455,6 +455,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                     putInitPointer();
                     clearVisited();
                     console.log("Reset Pointers");
+                    console.log("visited empty: " + isVisitedEmpty());
                 }
                 else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
