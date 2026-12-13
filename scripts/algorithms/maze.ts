@@ -4,6 +4,7 @@ import { Deque } from "../components/Deque.js";
 import { MaxHeap } from "../components/MaxHeap.js";
 import type { Key } from "../components/MaxHeap.js";
 import { MazeBox } from "../components/MazeBox.js";
+import { RNG } from "../util.js";
 
 // Perfect Maze - Every point has exactly one path tha tcan be reached form any other point, no loops
 
@@ -23,6 +24,7 @@ let interval = 2;
 
 const grid: Array<Array<MazeBox>> = [];
 const visited: Array<Array<boolean>> = [];
+const from: Array<Array<number>> = []
 const pointers: Deque<number> = new Deque<number>();
 
 const key: Key = {
@@ -46,9 +48,11 @@ function makeMaze(): Array<Array<MazeBox>> {
     for (let i = 0; i < mazeSize; i++) {
         grid.push([]);
         visited.push([]);
+        from.push([]);
         for (let j = 0; j < mazeSize; j++) {
             grid[i]!.push(new MazeBox(true, true));
             visited[i]!.push(false);
+            from[i]!.push(-1);
         }
     }
     dfs(...randPoint());
@@ -75,8 +79,8 @@ function putInitPointer() {
 }
 
 function randPoint(): [number, number] {
-    const x = Math.floor(Math.random() * mazeSize);
-    const y = Math.floor(Math.random() * mazeSize);
+    const x = Math.floor(RNG.getRandom() * mazeSize);
+    const y = Math.floor(RNG.getRandom() * mazeSize);
     return [x, y];
 }
 function dfs(i: number, j: number) {
@@ -89,7 +93,7 @@ function dfs(i: number, j: number) {
     ];
 
     for (let k = directions.length - 1; k > 0; k--) {
-        const l = Math.floor(Math.random() * (k + 1));
+        const l = Math.floor(RNG.getRandom() * (k + 1));
         [directions[k], directions[l]] = [directions[l]!, directions[k]!];
     }
 
