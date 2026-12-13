@@ -30,7 +30,7 @@ seedInput!.addEventListener("input", () => {
 arrow!.addEventListener("click", () => {
     sidePanel!.classList.toggle("out");
 });
-for mazes show the final path for bridson add grid size
+// TODO: for mazes show the final path for bridson add grid size
 // readColor();
 // readBackground();
 

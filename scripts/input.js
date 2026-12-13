@@ -26,6 +26,7 @@ seedInput.addEventListener("input", () => {
 arrow.addEventListener("click", () => {
     sidePanel.classList.toggle("out");
 });
+// TODO: for mazes show the final path for bridson add grid size
 // readColor();
 // readBackground();
 let cursorRadios = Array.from(document.getElementById("cursor-radios").querySelectorAll('input[type="radio"]'));

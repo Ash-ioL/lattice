@@ -2,6 +2,7 @@
 import { Deque } from "../components/Deque.js";
 import { MaxHeap } from "../components/MaxHeap.js";
 import { MazeBox } from "../components/MazeBox.js";
+import { RNG } from "../util.js";
 // Perfect Maze - Every point has exactly one path tha tcan be reached form any other point, no loops
 // grid full of wall
 // random unvisited cell
@@ -15,6 +16,7 @@ let prevTime = -1;
 let interval = 2;
 const grid = [];
 const visited = [];
+const from = [];
 const pointers = new Deque();
 const key = {
     get(num) {
@@ -34,9 +36,11 @@ function makeMaze() {
     for (let i = 0; i < mazeSize; i++) {
         grid.push([]);
         visited.push([]);
+        from.push([]);
         for (let j = 0; j < mazeSize; j++) {
             grid[i].push(new MazeBox(true, true));
             visited[i].push(false);
+            from[i].push(-1);
         }
     }
     dfs(...randPoint());
@@ -58,8 +62,8 @@ function putInitPointer() {
     visited[0][0] = true;
 }
 function randPoint() {
-    const x = Math.floor(Math.random() * mazeSize);
-    const y = Math.floor(Math.random() * mazeSize);
+    const x = Math.floor(RNG.getRandom() * mazeSize);
+    const y = Math.floor(RNG.getRandom() * mazeSize);
     return [x, y];
 }
 function dfs(i, j) {
@@ -71,7 +75,7 @@ function dfs(i, j) {
         [-1, 0],
     ];
     for (let k = directions.length - 1; k > 0; k--) {
-        const l = Math.floor(Math.random() * (k + 1));
+        const l = Math.floor(RNG.getRandom() * (k + 1));
         [directions[k], directions[l]] = [directions[l], directions[k]];
     }
     for (const [di, dj] of directions) {
@@ -115,11 +119,13 @@ function findEnd() {
         [0, -1],
         [-1, 0],
     ];
+    let idx2 = 0; // from 0 = left from 1 = top from 2 = right from 3 = bottom
     for (const [di, dj] of directions) {
         const ni = i + di;
         const nj = j + dj;
         if (ni === mazeSize - 1 && nj === mazeSize - 1) {
             visited[ni][nj] = true;
+            from[nj][ni] = idx2;
             return true;
         }
         if (ni >= 0 && ni < mazeSize && nj >= 0 && nj < mazeSize && !visited[ni][nj]) {
@@ -128,6 +134,7 @@ function findEnd() {
                 (di === 0 && dj === -1 && !grid[i][j].left) ||
                 (di === -1 && dj === 0 && !grid[i][j].top)) {
                 visited[ni][nj] = true;
+                from[ni][nj] = idx2;
                 if (mode === "DFS") {
                     pointers.push(compressIdx(ni, nj));
                 }
@@ -147,6 +154,7 @@ function findEnd() {
                 }
             }
         }
+        idx2++;
     }
     return false;
 }
@@ -189,6 +197,26 @@ function drawMaze(canvas, ctx, primaryColor = "white", secondaryColor = "white")
                     ctx.fillStyle = "red";
                 }
                 ctx.fillRect(x, y, cellSize, cellSize);
+            }
+            if (i == mazeSize - 1 && j == mazeSize - 1 && visited[i][j]) {
+                let pi = i;
+                let pj = j;
+                ctx.fillStyle = "purple";
+                while (from[pi][pj] != -1) {
+                    if (from[pi][pj] == 0) {
+                        pj -= 1;
+                    }
+                    else if (from[pi][pj] == 1) {
+                        pi -= 1;
+                    }
+                    else if (from[pi][pj] == 2) {
+                        pj += 1;
+                    }
+                    else if (from[pi][pj] == 3) {
+                        pi += 1;
+                    }
+                    ctx.fillRect(pi * cellSize, pj * cellSize, cellSize, cellSize);
+                }
             }
         }
     }

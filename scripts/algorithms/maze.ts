@@ -128,16 +128,18 @@ function findEnd(): boolean {
     }
     const [i, j] = expandIdx(idx);
     const directions = [
-        [0, 1], 
+        [0, 1],
         [1, 0], 
         [0, -1],
         [-1, 0],
     ];
+    let idx2 = 0; // from 0 = left from 1 = top from 2 = right from 3 = bottom
     for (const [di, dj] of directions) {
         const ni = i! + di!;
         const nj = j! + dj!;
         if (ni === mazeSize - 1 && nj === mazeSize - 1) {
             visited[ni]![nj]! = true;
+            from[nj]![ni] = idx2;
             return true;
         }
         if (ni >= 0 && ni < mazeSize && nj >= 0 && nj < mazeSize && !visited[ni]![nj]!) {
@@ -148,6 +150,7 @@ function findEnd(): boolean {
                 (di === -1 && dj === 0 && !grid[i!]![j!]!.top)
             ) {
                 visited[ni]![nj]! = true;
+                from[ni]![nj]! = idx2;
                 if (mode === "DFS") {
                     pointers.push(compressIdx(ni, nj));
                 } else if (mode === "BFS") {
@@ -163,6 +166,7 @@ function findEnd(): boolean {
                 }
             }
         }
+        idx2++;
     }
     return false;
 }
@@ -206,6 +210,23 @@ function drawMaze(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, prim
                     ctx.fillStyle = "red";
                 }
                 ctx.fillRect(x, y, cellSize, cellSize);
+            }
+            if (i == mazeSize - 1 && j == mazeSize - 1 && visited[i]![j]) {
+                let pi = i;
+                let pj = j;
+                ctx.fillStyle = "purple";
+                while (from[pi]![pj]! != -1) {
+                    if (from[pi]![pj] == 0) {
+                        pj -= 1;
+                    } else if (from[pi]![pj] == 1) {
+                        pi -= 1;
+                    } else if (from[pi]![pj] == 2) {
+                        pj += 1;
+                    } else if (from[pi]![pj] == 3) {
+                        pi += 1;
+                    }
+                    ctx.fillRect(pi * cellSize, pj * cellSize, cellSize, cellSize);
+                }
             }
         }
     }
