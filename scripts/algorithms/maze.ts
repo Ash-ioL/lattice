@@ -219,16 +219,16 @@ function drawMaze(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, prim
                 while (from[pi]![pj]! != -1) {
                     if (from[pi]![pj] == 0) {
                         pj -= 1;
-                        ctx.fillRect(pi * cellSize + cellSize * 0.25, pj * cellSize + cellSize * 0.25, cellSize * 0.5, cellSize);
+                        ctx.fillRect(pj * cellSize + cellSize * 0.25, pi * cellSize + cellSize * 0.25, cellSize * 1.5, cellSize * 0.5);
                     } else if (from[pi]![pj] == 1) {
                         pi -= 1;
-                        ctx.fillRect(pi * cellSize + cellSize * 0.25, pj * cellSize + cellSize * 0.25, cellSize, cellSize * 0.5);
+                        ctx.fillRect(pj * cellSize + cellSize * 0.25, pi * cellSize + cellSize * 0.25, cellSize * 0.5, cellSize * 1.5);
                     } else if (from[pi]![pj] == 2) {
                         pj += 1;
-                        ctx.fillRect(pi * cellSize + cellSize * 0.25, pj * cellSize + cellSize * 0.25, cellSize*0.5, -cellSize);
+                        ctx.fillRect(pj * cellSize + cellSize * 0.75, pi * cellSize + cellSize * 0.25, -cellSize * 1.5, cellSize * 0.5);
                     } else if (from[pi]![pj] == 3) {
                         pi += 1;
-                        ctx.fillRect(pi * cellSize + cellSize * 0.25, pj * cellSize + cellSize * 0.25, -cellSize, cellSize*0.5);
+                        ctx.fillRect(pj * cellSize + cellSize * 0.25, pi * cellSize + cellSize * 0.75, cellSize * 0.5, -cellSize * 1.5);
                     }
                 }
             }
