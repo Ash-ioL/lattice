@@ -606,7 +606,6 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     putInitPointer();
                     clearVisited();
                     console.log("Reset Pointers");
-                    console.log("visited empty: " + isVisitedEmpty());
                 } else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
                 } else if (key === "e") {
@@ -653,6 +652,17 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (curVal <= 1000) Telemetry.entries["maze/size"] -= 100;
                     else Telemetry.entries["maze/size"] -= 200;
                     Telemetry.entries["maze/size"] = Math.max(2, Telemetry.entries["maze/size"]);
+                } else if (key === "c") {
+                    setMazeSize(Telemetry.entries["maze/size"]);
+                    if (isTraversingMaze === false) {
+                        setSeed();
+                        makeMaze(true);
+                    }
+                    isTraversingMaze = false;
+                    putInitPointer();
+                    clearVisited();
+                    console.log("Reset Pointers");
+                    console.log("visited empty: " + isVisitedEmpty());
                 }
             },
             keyUp(key: string) {
@@ -669,6 +679,12 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             Icons.getControl(
                 Icons.getR(),
                 "Reset Sim (1) / Redraw (2)"
+            )
+        )
+        Icons.addControl(
+            Icons.getControl(
+                Icons.getC(),
+                "Reset Sim (1) / Redraw WEIRD (2)"
             )
         )
         Icons.addControl(
