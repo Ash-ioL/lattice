@@ -285,5 +285,6 @@ P.S. I did experiment with like bell curves and stuff for the size adjustment bu
 - Fixed some stutters and hops and stuff with the notificaiton system
 - There were a lot of debuggin logs that were flooding up teh console so removed those.
 
+And I am aware that not all the cursors work beautifully and that changing the cursors causes annoying quirks but they will be fixed in a future update!
 
 **Examples:**
