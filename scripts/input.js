@@ -3,7 +3,7 @@ import { ctx, canvas, currentBackgroundMode, currentCursorMode, resetBackground 
 import { BackgroundMode, CursorMode, setCurrentModes } from "./main.js";
 import { drawBackground, initBackground, updateInputSeed } from "./background.js";
 import { drawCursor, initCursor } from "./cursor.js";
-import { resetForeverEvent, resetMouseEvents, resetKeyboardEvents } from "./events.js";
+import { resetForeverEvent, resetMouseEvents1, resetMouseEvents2, resetKeyboardEvents1, resetKeyboardEvents2 } from "./events.js";
 let sidePanel = document.getElementById("side-panel");
 let arrow = document.getElementById("arrow");
 let seedInput = document.getElementById("seed-input");
@@ -167,8 +167,10 @@ export function getPaintbrushSecondaryColor() {
 export function resetBackgroundAndCursor(newBackgroundMode, newCursorMode) {
     DrawUtil.clearScreen(ctx);
     resetForeverEvent();
-    resetMouseEvents();
-    resetKeyboardEvents();
+    resetMouseEvents1();
+    resetMouseEvents2();
+    resetKeyboardEvents1();
+    resetKeyboardEvents2();
     setCurrentModes(newCursorMode, newBackgroundMode);
     setBackgroundColor(getBackgroundColor());
     initCursor(ctx, newCursorMode);

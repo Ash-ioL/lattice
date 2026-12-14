@@ -6,7 +6,7 @@ import ParticleManager from "./components/ParticleManager.js";
 import { getPerlinGrid, drawMap, drawCaves, drawIslands, drawRawPerlinGrid } from "./algorithms/perlin.js";
 import { RNG } from "./util.js";
 import type { KeyboardEvents, MouseEvents } from "./events.js";
-import { setKeyboardEvents, setMouseEvents } from "./events.js";
+import { resetKeyboardEvents1, resetMouseEvents2, setKeyboardEvents, setMouseEvents } from "./events.js";
 import { requestFrame, type BrotVars } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
@@ -129,6 +129,8 @@ function initConstellations() {
 
 export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundMode: BackgroundMode) {
     backgroundManager.clearAll();
+    resetKeyboardEvents1();
+    resetMouseEvents2();
     Icons.clearControls();
     Icons.clearMetrics();
     octaves = 4;

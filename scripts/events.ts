@@ -55,6 +55,14 @@ let currentKeyboardEvents: KeyboardEvents = {
     keyUp(key: string) {},
 }
 
+let currentKeyboardEvents2: KeyboardEvents = {
+    keyHold(keys: Record<string, boolean | undefined>) {
+
+    },
+    keyDown(key: string) {},
+    keyUp(key: string) {},
+}
+
 let currentForeverEvent: ForeverEvent = {
     run() {
 
@@ -96,6 +104,7 @@ export function initKeyboardEvents() {
     window.addEventListener("keydown", (e) => {
         keys[e.key] = true;
         currentKeyboardEvents.keyDown(e.key);
+        currentKeyboardEvents2.keyDown(e.key);
     });
     window.addEventListener("keyup", (e) => {
         keys[e.key] = false;
@@ -120,6 +129,7 @@ function recordWheel() {
 
 export function keyboardTasks() {
     currentKeyboardEvents.keyHold(keys);
+    currentKeyboardEvents2.keyHold(keys);
 }
 
 export function setMouseEvents(newMouseEvents: MouseEvents) {
@@ -133,7 +143,11 @@ export function setMouseEvents2(newMouseEvents: MouseEvents) {
 export function setKeyboardEvents(newKeyboardEvents: KeyboardEvents) {
     currentKeyboardEvents = newKeyboardEvents;
 }
-export function resetMouseEvents() {
+
+export function setKeyBoardEvents2(newKeyboardEvents: KeyboardEvents) {
+    currentKeyboardEvents2 = newKeyboardEvents;
+}
+export function resetMouseEvents1() {
     currentMouseEvents = {
         click() {
 
@@ -148,6 +162,9 @@ export function resetMouseEvents() {
 
         },
     };
+}
+
+export function resetMouseEvents2() {
     currentMouseEvents2 = {
         click() {
 
@@ -164,8 +181,22 @@ export function resetMouseEvents() {
     };
 }
 
-export function resetKeyboardEvents() {
+export function resetKeyboardEvents1() {
     currentKeyboardEvents = {
+        keyHold(keys: Record<string, boolean | undefined>) {
+
+        },
+        keyDown(key: string) {
+
+        },
+        keyUp(key: string) {
+
+        },
+    }
+}
+
+export function resetKeyboardEvents2() {
+    currentKeyboardEvents2 = {
         keyHold(keys: Record<string, boolean | undefined>) {
 
         },

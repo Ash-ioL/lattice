@@ -8,6 +8,7 @@ export class Telemetry {
         "maze/interval": 2,
         "maze/size": 50,
         "bridson/grid-size": 200,
+        "cursor/size": 1,
     };
 
     static setDefault() {
@@ -20,6 +21,7 @@ export class Telemetry {
             "maze/interval": 2,
             "maze/size": 50,
             "bridson/grid-size": 200,
+            "cursor/size": 1,
         };
     }
 }

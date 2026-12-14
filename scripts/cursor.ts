@@ -1,11 +1,13 @@
 import { CursorMode, ctx, currentCursorMode, getCtx, getParticleManager } from "./main.js";
 import { ColorUtil, DrawUtil, RandomUtil, MouseUtil} from "./util.js";
-import { setForeverEvent, setMouseEvents, resetForeverEvent, resetMouseEvents, isMouseDown, resetKeyboardEvents } from "./events.js";
+import { setForeverEvent, setMouseEvents, resetForeverEvent, isMouseDown, resetKeyboardEvents2, resetMouseEvents1 } from "./events.js";
 import { scrollY } from "./events.js";
 import type { ForeverEvent, MouseEvents } from "./events.js";
 import { getColor, getPaintbrushPrimaryColor, getPaintbrushSecondaryColor, getPrimaryColor, getSecondaryColor } from "./input.js";
 import Particle from "./components/Particle.js";
 import ParticleManager from "./components/ParticleManager.js";
+import { Icons } from "./components/Icons.js";
+import { Telemetry } from "./telemetryManager.js";
 
 let cursorModeVars = {
     prevScroll: window.scrollY
@@ -15,8 +17,49 @@ let cursorManager = new ParticleManager(getCtx());
 
 export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: CursorMode) {
     cursorManager.clearAll();
+    resetForeverEvent();
+    resetMouseEvents1();
+    resetKeyboardEvents2();
+    cursorModeVars.prevScroll = window.scrollY;
 
     //if (currentCursorMode === CursorMode.Debug) {
+    Icons.addMetric("Brush Size Scale", () => Telemetry.entries["cursor/size"]);
+    Icons.addControl(
+        Icons.getControl(
+            Icons.getScroll(),
+            "Adjust Size"
+        ),
+    )
+    
+    const newForeverEvent: ForeverEvent = {
+        run() {
+            let scrollScale = 1000; // bigger scale means finer
+            let startProporton = 0.2;
+            let scaledProporton = startProporton * scrollScale;
+
+            let dScroll = cursorModeVars.prevScroll - scrollY;
+            
+            if (dScroll > scrollScale - scaledProporton) {
+                cursorModeVars.prevScroll = scrollY + scrollScale - scaledProporton;
+                // scrollScale - scaleProprtoin = prevscorll - scrolly
+                // prevscroll = scrollScale + scrollY - scaleProption
+                dScroll = scrollScale-scaledProporton;
+            } else if (dScroll < -scaledProporton) {
+                cursorModeVars.prevScroll = scrollY - scaledProporton;
+                // -scalledproportion = prevscroll - scrollY
+                // prevScroll = scrollY - scaledProporton
+                dScroll = -scaledProporton;
+            }
+
+            dScroll += scaledProporton;
+
+            Telemetry.entries["cursor/size"] = dScroll / scrollScale;
+            console.log("cursor size: " + Telemetry.entries["cursor/size"]);
+        }
+    }
+    setForeverEvent (
+        newForeverEvent
+    );
 
     if (currentCursorMode === CursorMode.None) {
         // Nothing
@@ -58,38 +101,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
         );
         resetForeverEvent();
     } else if (currentCursorMode === CursorMode.Flashlight) {
-        cursorModeVars.prevScroll = scrollY;
-        const newForeverEvent: ForeverEvent = {
-            run() {
-                let maxRad: number = 500;
-                let startRad = 10;
-                let diff: number = maxRad - startRad;
-                let scrollScale = 1000;
-
-                let dScroll = scrollY - cursorModeVars.prevScroll;
-                
-                if (dScroll > scrollScale) {
-                    cursorModeVars.prevScroll = scrollY - scrollScale;
-                    dScroll = scrollScale;
-                } else if (dScroll < -scrollScale) {
-                    cursorModeVars.prevScroll = scrollY + scrollScale;
-                    dScroll = -scrollScale;
-                }
-
-                dScroll /= scrollScale;
-                dScroll = Math.max(0, dScroll);
-                let rad = startRad + diff*dScroll;
-
-                if (MouseUtil.x() !== undefined && MouseUtil.y() !== undefined) {
-                    cursorManager.clearAll();   
-                    const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, rad, 0, false);
-                    cursorManager.add(dot);
-                }
-            }
-        }
-        setForeverEvent (
-            newForeverEvent
-        );
+        
     } else if (currentCursorMode === CursorMode.Expel) {
         const newMouseEvents: MouseEvents = {
             click() {
@@ -158,6 +170,11 @@ export function drawCursor() {
         cursorManager.drawAllLines(getSecondaryColor());
         cursorManager.drawAll(getPaintbrushPrimaryColor(), getPaintbrushSecondaryColor());
     } else if (currentCursorMode == CursorMode.Flashlight) {
+        if (MouseUtil.x() !== undefined && MouseUtil.y() !== undefined) {
+            cursorManager.clearAll();   
+            const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, (Telemetry.entries["cursor/size"])*200 + 20, 0, false);
+            cursorManager.add(dot);
+        }
         cursorManager.drawAll(getPaintbrushPrimaryColor() + "80", null);  
     } else {
         cursorManager.drawAll(getPaintbrushPrimaryColor());
