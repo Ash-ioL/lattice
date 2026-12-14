@@ -30,6 +30,7 @@ enum CursorMode {
     Expel = "expel",
     SlowDrift = "slow-drift",
     Constellations = "constellations",
+    Mirror = "mirror",
 }
 
 enum BackgroundMode {

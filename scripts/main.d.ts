@@ -8,7 +8,8 @@ declare enum CursorMode {
     Flashlight = "flashlight",
     Expel = "expel",
     SlowDrift = "slow-drift",
-    Constellations = "constellations"
+    Constellations = "constellations",
+    Mirror = "mirror"
 }
 declare enum BackgroundMode {
     None = "none",

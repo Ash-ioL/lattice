@@ -78,8 +78,6 @@ export function initBackground(ctx, currentBackgroundMode) {
     backgroundManager.clearAll();
     resetKeyboardEvents1();
     resetMouseEvents2();
-    Icons.clearControls();
-    Icons.clearMetrics();
     octaves = 4;
     setSeed();
     if (currentBackgroundMode === BackgroundMode.Particles || currentBackgroundMode === BackgroundMode.RandomConstellations || currentBackgroundMode === BackgroundMode.RandomDots || currentBackgroundMode === BackgroundMode.ShimmeringStars || currentBackgroundMode === BackgroundMode.ParticleCollisions) {

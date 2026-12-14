@@ -4,6 +4,7 @@ import { BackgroundMode, CursorMode, setCurrentModes } from "./main.js";
 import { drawBackground, initBackground, updateInputSeed } from "./background.js";
 import { drawCursor, initCursor } from "./cursor.js";
 import { resetForeverEvent, resetMouseEvents1, resetMouseEvents2, resetKeyboardEvents1, resetKeyboardEvents2 } from "./events.js";
+import { Icons } from "./components/Icons.js";
 let sidePanel = document.getElementById("side-panel");
 let arrow = document.getElementById("arrow");
 let seedInput = document.getElementById("seed-input");
@@ -173,6 +174,8 @@ export function resetBackgroundAndCursor(newBackgroundMode, newCursorMode) {
     resetKeyboardEvents2();
     setCurrentModes(newCursorMode, newBackgroundMode);
     setBackgroundColor(getBackgroundColor());
+    Icons.clearControls();
+    Icons.clearMetrics();
     initCursor(ctx, newCursorMode);
     initBackground(ctx, newBackgroundMode);
 }

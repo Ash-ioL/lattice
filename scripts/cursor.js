@@ -17,8 +17,9 @@ export function initCursor(ctx, currentCursorMode) {
     resetMouseEvents1();
     resetKeyboardEvents2();
     cursorModeVars.prevScroll = window.scrollY;
+    let prevDx = -1;
     //if (currentCursorMode === CursorMode.Debug) {
-    Icons.addMetric("Brush Size Scale", () => Telemetry.entries["cursor/size"]);
+    Icons.addMetric("Brush Size Scale", () => "" + Math.floor(Telemetry.entries["cursor/size"] * 100) / 100);
     Icons.addControl(Icons.getControl(Icons.getScroll(), "Adjust Size"));
     const newForeverEvent = {
         run() {
@@ -50,7 +51,7 @@ export function initCursor(ctx, currentCursorMode) {
     else if (currentCursorMode === CursorMode.ClickDots) {
         const newMouseEvents = {
             click() {
-                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), 0, 0, RandomUtil.randInt(10, 15), 0, false);
+                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
                 cursorManager.add(dot);
             },
             move() {
@@ -65,13 +66,13 @@ export function initCursor(ctx, currentCursorMode) {
     else if (currentCursorMode === CursorMode.HoldDots) {
         const newMouseEvents = {
             click() {
-                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), 0, 0, RandomUtil.randInt(10, 15), 0, false);
+                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
                 cursorManager.add(dot);
             },
             move() {
             },
             hold() {
-                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), 0, 0, RandomUtil.randInt(10, 15), 0, false);
+                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
                 cursorManager.add(dot);
             },
             scroll() { },
@@ -90,7 +91,7 @@ export function initCursor(ctx, currentCursorMode) {
                     return;
                 const vx = Math.random() * 30 * (Math.random() < 0.5 ? -1 : 1);
                 const vy = Math.random() * 30 * (Math.random() < 0.5 ? -1 : 1);
-                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), vx, vy, RandomUtil.randInt(10, 15), -2, false);
+                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), vx, vy, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), -2, false);
                 cursorManager.add(dot);
             },
             hold() {
@@ -108,7 +109,7 @@ export function initCursor(ctx, currentCursorMode) {
             move() {
                 if (MouseUtil.x() === undefined || MouseUtil.y() === undefined)
                     return;
-                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), vx, vy, RandomUtil.randInt(10, 15), -0.5, false);
+                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), vx, vy, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), -0.5, false);
                 cursorManager.add(dot);
             },
             hold() {
@@ -126,7 +127,7 @@ export function initCursor(ctx, currentCursorMode) {
                     return;
                 const vx = Math.random() * 50 * (Math.random() < 0.5 ? -1 : 1);
                 const vy = Math.random() * 50 * (Math.random() < 0.5 ? -1 : 1);
-                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), vx, vy, RandomUtil.randInt(10, 15), -5, false);
+                const dot = new Particle(ctx, MouseUtil.x(), MouseUtil.y(), vx, vy, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), -5, false);
                 cursorManager.add(dot);
             },
             hold() {

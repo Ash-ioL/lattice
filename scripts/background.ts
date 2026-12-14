@@ -131,8 +131,6 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
     backgroundManager.clearAll();
     resetKeyboardEvents1();
     resetMouseEvents2();
-    Icons.clearControls();
-    Icons.clearMetrics();
     octaves = 4;
     setSeed();
 

@@ -14,9 +14,11 @@ seedInput.addEventListener("input", () => {
     let val = Number(seedInput.value);
     if (val > 2147483646) {
         seedInput.value = "2147483646";
+        return;
     }
     else if (val < -1) {
         seedInput.value = "-1";
+        return;
     }
     updateInputSeed(Number(seedInput.value));
     resetBackgroundAndCursor(currentBackgroundMode, currentCursorMode);

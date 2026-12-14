@@ -27,6 +27,7 @@ var CursorMode;
     CursorMode["Expel"] = "expel";
     CursorMode["SlowDrift"] = "slow-drift";
     CursorMode["Constellations"] = "constellations";
+    CursorMode["Mirror"] = "mirror";
 })(CursorMode || (CursorMode = {}));
 var BackgroundMode;
 (function (BackgroundMode) {

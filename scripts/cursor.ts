@@ -15,12 +15,15 @@ let cursorModeVars = {
 
 let cursorManager = new ParticleManager(getCtx());
 
+
+
 export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: CursorMode) {
     cursorManager.clearAll();
     resetForeverEvent();
     resetMouseEvents1();
     resetKeyboardEvents2();
     cursorModeVars.prevScroll = window.scrollY;
+    let prevDx = -1;
 
     //if (currentCursorMode === CursorMode.Debug) {
     Icons.addMetric("Brush Size Scale", () => "" + Math.floor(Telemetry.entries["cursor/size"] * 100) / 100);
@@ -30,7 +33,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
             "Adjust Size"
         ),
     )
-    
+
     const newForeverEvent: ForeverEvent = {
         run() {
             let scrollScale = 1000; // bigger scale means finer
@@ -50,7 +53,6 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
                 // prevScroll = scrollY - scaledProporton
                 dScroll = -scaledProporton;
             }
-
             dScroll += scaledProporton;
 
             Telemetry.entries["cursor/size"] = dScroll / scrollScale;
@@ -84,14 +86,14 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
     } else if (currentCursorMode === CursorMode.HoldDots) {
         const newMouseEvents: MouseEvents = {
             click() {
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15), 0, false);
+                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
                 cursorManager.add(dot);
             },
             move() {
                
             },
             hold() {
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15), 0, false);
+                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
                 cursorManager.add(dot);
             },
             scroll() {},
@@ -111,7 +113,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
                 if (MouseUtil.x() === undefined || MouseUtil.y() === undefined) return;
                 const vx = Math.random() * 30 * (Math.random() < 0.5 ? -1 : 1);
                 const vy = Math.random() * 30 * (Math.random() < 0.5 ? -1 : 1);
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, vx, vy, RandomUtil.randInt(10, 15), -2, false);
+                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, vx, vy, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), -2, false);
                 cursorManager.add(dot);
             },
             hold() {
@@ -131,7 +133,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
             },
             move() {
                 if (MouseUtil.x() === undefined || MouseUtil.y() === undefined) return;
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, vx, vy, RandomUtil.randInt(10, 15), -0.5, false);
+                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, vx, vy, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), -0.5, false);
                 cursorManager.add(dot);
             },
             hold() {
@@ -151,7 +153,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
                 if (MouseUtil.x() === undefined || MouseUtil.y() === undefined) return;
                 const vx = Math.random() * 50 * (Math.random() < 0.5 ? -1 : 1);
                 const vy = Math.random() * 50 * (Math.random() < 0.5 ? -1 : 1);
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, vx, vy, RandomUtil.randInt(10, 15), -5, false);
+                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, vx, vy, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), -5, false);
                 cursorManager.add(dot);
             },
             hold() {
