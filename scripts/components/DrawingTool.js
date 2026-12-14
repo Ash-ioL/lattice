@@ -8,16 +8,25 @@ export class DrawingTool {
     board;
     stroke = new Deque();
     prevTime = -1;
+    hiddenCanvas;
+    hiddenCtx;
     constructor(canvas, ctx) {
         this.canvas = canvas;
         this.ctx = ctx;
         this.board = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        this.hiddenCanvas = document.createElement("canvas");
+        this.hiddenCanvas.style.display = "none";
+        this.hiddenCanvas.width = canvas.width;
+        this.hiddenCanvas.height = canvas.height;
+        this.hiddenCtx = this.hiddenCanvas.getContext("2d");
     }
     newSize() {
         let w = window.innerWidth;
         let h = window.innerHeight;
         this.canvas.width = w;
         this.canvas.height = h;
+        this.hiddenCanvas.width = w;
+        this.hiddenCanvas.height = h;
         let newBoard = this.ctx.getImageData(0, 0, w, h);
         for (let i = 0; i < newBoard.height; i++) {
             for (let j = 0; j < newBoard.width; j++) {
@@ -210,7 +219,8 @@ export class DrawingTool {
         return false;
     }
     putImageData() {
-        this.ctx.putImageData(this.board, 0, 0);
+        this.hiddenCtx.putImageData(this.board, 0, 0);
+        this.ctx.drawImage(this.hiddenCanvas, 0, 0);
     }
 }
 //# sourceMappingURL=DrawingTool.js.map

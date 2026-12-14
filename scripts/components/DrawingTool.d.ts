@@ -4,6 +4,8 @@ export declare class DrawingTool {
     private board;
     private stroke;
     private prevTime;
+    private hiddenCanvas;
+    private hiddenCtx;
     constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D);
     newSize(): void;
     recordStrokePoint(): void;

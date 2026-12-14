@@ -9,11 +9,19 @@ export class DrawingTool {
     private board: ImageData;
     private stroke: Deque<number> = new Deque<number>();
     private prevTime = -1;
+    private hiddenCanvas: HTMLCanvasElement;
+    private hiddenCtx: CanvasRenderingContext2D;
+
 
     constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
         this.canvas = canvas;
         this.ctx = ctx;
         this.board = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        this.hiddenCanvas = document.createElement("canvas");
+        this.hiddenCanvas.style.display = "none";
+        this.hiddenCanvas.width = canvas.width;
+        this.hiddenCanvas.height = canvas.height;
+        this.hiddenCtx = this.hiddenCanvas.getContext("2d")!;
     }
 
     public newSize() {
@@ -21,6 +29,8 @@ export class DrawingTool {
         let h = window.innerHeight;
         this.canvas.width = w;
         this.canvas.height = h;
+        this.hiddenCanvas.width = w;
+        this.hiddenCanvas.height = h;
         let newBoard = this.ctx.getImageData(0, 0, w, h);
 
         for (let i = 0; i < newBoard.height; i++) {
@@ -236,7 +246,8 @@ export class DrawingTool {
 
 
     public putImageData() {
-        this.ctx.putImageData(this.board, 0, 0);
+        this.hiddenCtx.putImageData(this.board, 0, 0);
+        this.ctx.drawImage(this.hiddenCanvas, 0, 0);
     }
 
     // public putImageData() {
