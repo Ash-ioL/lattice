@@ -70,13 +70,13 @@ export class RandomUtil {
         }
 
         return [
-            Math.floor(RNG.getRandom() * (xEnd - xStart + 1)) + xStart, 
-            Math.floor(RNG.getRandom() * (yEnd - yStart + 1)) + yStart
+            Math.floor(Math.random() * (xEnd - xStart + 1)) + xStart, 
+            Math.floor(Math.random() * (yEnd - yStart + 1)) + yStart
         ];
     }
 
     static randInt(start: number, end: number) {
-        return Math.floor(RNG.getRandom() * (end - start + 1)) + start;
+        return Math.floor(Math.random() * (end - start + 1)) + start;
     }
 }
 
@@ -92,6 +92,7 @@ export class RNG {
         RNG.seed = seed ?? 99;
     }
 }
+
 
 export class MouseUtil {
     static #pos: { x: number | undefined; y: number | undefined } = {

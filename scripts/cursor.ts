@@ -23,7 +23,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
     cursorModeVars.prevScroll = window.scrollY;
 
     //if (currentCursorMode === CursorMode.Debug) {
-    Icons.addMetric("Brush Size Scale", () => Telemetry.entries["cursor/size"]);
+    Icons.addMetric("Brush Size Scale", () => "" + Math.floor(Telemetry.entries["cursor/size"] * 100) / 100);
     Icons.addControl(
         Icons.getControl(
             Icons.getScroll(),
@@ -66,7 +66,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
     } else if (currentCursorMode === CursorMode.ClickDots) {
         const newMouseEvents: MouseEvents = {
             click() {
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15), 0, false);
+                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
                 cursorManager.add(dot);
             },
             move() {
