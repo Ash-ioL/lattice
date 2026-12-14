@@ -496,6 +496,7 @@ div.radio-group div.selections {
     transition: height 0.3s ease;
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
     & .noto {
         height: 50px;
         background-color: blue;
