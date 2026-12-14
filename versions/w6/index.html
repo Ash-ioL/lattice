@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Background Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="cursor-options">
+        <svg id="pencil-icon" width="800" height="800" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M94.0749 226.479L213.576 106.978L606.727 500.129L487.226 619.63L94.0749 226.479Z" fill="white"/>
+            <path d="M649.161 661.161L487.303 618.536L606.536 499.303L649.161 661.161Z" fill="white"/>
+        </svg>
+        <div id="expanded-cursor-options">
+            <div id="cursor-radios" class="radio-group">
+                <div class="selections">
+                    <label class="radio-option">
+                        <input type="radio" name="cursor" value="none">
+                        <svg class="cursor-icon"width="186" height="223" viewBox="0 0 186 223" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.799072 1.18503L185.285 132.927L175.545 157.033L140.672 157.859L140.671 157.859L105.695 158.685L79.7991 221.685H53.7991L0.799072 1.18503Z" fill="white"/>
+                            <path d="M140.672 157.859L175.545 157.033L185.285 132.927L0.799072 1.18503L53.7991 221.685H79.7991L105.695 158.685L140.671 157.859M105.695 158.685C119.383 158.424 130.079 158.142 140.671 157.859L140.672 157.859C151.264 157.577 161.856 157.294 175.545 157.033" stroke="white"/>
+                        </svg>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="cursor" value="paintbrush">
+                        <svg class="cursor-icon" width="400" height="507" viewBox="0 0 400 507" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M337.832 506.465C313.083 453.432 287.628 435.048 259.343 420.905C243.787 412.42 234.595 403.228 226.816 395.45C197.825 366.458 192.875 328.982 199.239 291.505L291.87 198.874C326.519 186.853 359.753 190.388 380.966 211.602C409.957 240.593 400.058 291.505 380.259 349.487C357.631 414.541 337.125 459.089 337.832 506.465Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                            <path d="M279.85 186.853L187.218 279.484L150.449 232.815L233.181 150.083L279.85 186.853Z" fill="white"/>
+                            <path d="M210.553 148.669L149.035 210.188L6.19919 33.4109C-1.57899 22.8043 -2.28603 13.6118 5.49214 5.83363C13.2703 -1.94455 23.1698 -1.94457 33.7764 5.83361L210.553 148.669Z" fill="white"/>
+                        </svg>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="cursor" value="flashlight">
+                        <svg class="cursor-icon" width="190" height="478" viewBox="0 0 190 478" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M38 116H151V458H38V116Z" fill="white"/>
+                            <path d="M0 22H190V168H0V22Z" fill="white"/>
+                            <path d="M190 22C190 34.1503 147.467 44 95 44C42.5329 44 0 34.1503 0 22C0 9.84974 42.5329 0 95 0C147.467 0 190 9.84974 190 22Z" fill="white"/>
+                            <path d="M38 207.5L0.5 167.5H38V207.5Z" fill="white"/>
+                            <path d="M151 208L188 168H151V208Z" fill="white"/>
+                            <path d="M151 458C151 469.046 125.704 478 94.5 478C63.2959 478 38 469.046 38 458C38 446.954 63.2959 438 94.5 438C125.704 438 151 446.954 151 458Z" fill="white"/>
+                        </svg>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="cursor" value="expel">
+                        <svg class="cursor-icon" width="495" height="389" viewBox="0 0 495 389" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M134.5 149.5C134.5 185.951 104.951 215.5 68.5 215.5C32.0492 215.5 2.5 185.951 2.5 149.5C2.5 113.049 32.0492 83.5 68.5 83.5C104.951 83.5 134.5 113.049 134.5 149.5Z" fill="white"/>
+                            <path d="M219.5 82C219.5 102.158 203.158 118.5 183 118.5C162.842 118.5 146.5 102.158 146.5 82C146.5 61.8416 162.842 45.5 183 45.5C203.158 45.5 219.5 61.8416 219.5 82Z" fill="white"/>
+                            <path d="M413.5 93.5C413.5 143.758 372.982 184.5 323 184.5C273.018 184.5 232.5 143.758 232.5 93.5C232.5 43.2421 273.018 2.5 323 2.5C372.982 2.5 413.5 43.2421 413.5 93.5Z" fill="white"/>
+                            <path d="M494.5 199.5C266.247 203.655 183.684 326.564 170.935 387.5C126.276 227.96 41.3706 217.85 4.5 232.738M170.935 387.5C166.11 319.294 158.53 255.588 204.015 232.738M134.5 149.5C134.5 185.951 104.951 215.5 68.5 215.5C32.0492 215.5 2.5 185.951 2.5 149.5C2.5 113.049 32.0492 83.5 68.5 83.5C104.951 83.5 134.5 113.049 134.5 149.5ZM219.5 82C219.5 102.158 203.158 118.5 183 118.5C162.842 118.5 146.5 102.158 146.5 82C146.5 61.8416 162.842 45.5 183 45.5C203.158 45.5 219.5 61.8416 219.5 82ZM413.5 93.5C413.5 143.758 372.982 184.5 323 184.5C273.018 184.5 232.5 143.758 232.5 93.5C232.5 43.2421 273.018 2.5 323 2.5C372.982 2.5 413.5 43.2421 413.5 93.5Z" stroke-width="5" stroke="white"/>
+                        </svg>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="cursor" value="slow-drift">
+                        <svg class="cursor-icon" width="266" height="291" viewBox="0 0 266 291" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M113.5 133.036C113.5 163.687 88.6518 188.536 58 188.536C27.3482 188.536 2.5 163.687 2.5 133.036C2.5 102.384 27.3482 77.5355 58 77.5355C88.6518 77.5355 113.5 102.384 113.5 133.036Z" fill="white"/>
+                            <path d="M182.5 162.036C182.5 176.671 170.636 188.536 156 188.536C141.364 188.536 129.5 176.671 129.5 162.036C129.5 147.4 141.364 135.536 156 135.536C170.636 135.536 182.5 147.4 182.5 162.036Z" fill="white"/>
+                            <path d="M153 247.536C153 269.627 135.091 287.536 113 287.536C90.9086 287.536 73 269.627 73 247.536C73 225.444 90.9086 207.536 113 207.536C135.091 207.536 153 225.444 153 247.536Z" fill="white"/>
+                            <path d="M119.732 65.7678L183.732 1.76776M183.732 97.7678L247.732 33.7678M199.732 186.768L263.732 122.768M113.5 133.036C113.5 163.687 88.6518 188.536 58 188.536C27.3482 188.536 2.5 163.687 2.5 133.036C2.5 102.384 27.3482 77.5355 58 77.5355C88.6518 77.5355 113.5 102.384 113.5 133.036ZM182.5 162.036C182.5 176.671 170.636 188.536 156 188.536C141.364 188.536 129.5 176.671 129.5 162.036C129.5 147.4 141.364 135.536 156 135.536C170.636 135.536 182.5 147.4 182.5 162.036ZM153 247.536C153 269.627 135.091 287.536 113 287.536C90.9086 287.536 73 269.627 73 247.536C73 225.444 90.9086 207.536 113 207.536C135.091 207.536 153 225.444 153 247.536Z" stroke-width="5" stroke="white"/>
+                        </svg>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="cursor" value="constellations">
+                        <svg class="cursor-icon" width="294" height="240" viewBox="0 0 294 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M37.0212 148.312L82.0212 37.3121M82.5074 37.0005L257.507 45.0005M82.9736 37.3956L117.974 201.396M82.7679 37.088L162.768 92.088M82.8125 37.1225L242.813 176.123M37.2802 148.044L162.28 92.0437M37.7607 148.083L117.761 201.083M37.5523 148.005L242.552 176.005M37.2726 148.047L257.273 45.0472M117.387 201.01L242.387 176.01M116.024 201.306L162.024 92.3056M117.112 201.166L257.112 45.166M162.263 92.0518L257.263 45.0518M162.847 91.1552L242.847 175.155M257.981 45.5573L242.981 175.557M117.485 37C117.485 56.0538 101.815 71.5 82.4846 71.5C63.1546 71.5 47.4846 56.0538 47.4846 37C47.4846 17.9462 63.1546 2.5 82.4846 2.5C101.815 2.5 117.485 17.9462 117.485 37ZM291.485 45.5C291.485 64.2777 276.038 79.5 256.985 79.5C237.931 79.5 222.485 64.2777 222.485 45.5C222.485 26.7223 237.931 11.5 256.985 11.5C276.038 11.5 291.485 26.7223 291.485 45.5ZM196.714 88.4815C198.127 107.515 183.842 124.09 164.808 125.503C145.774 126.915 129.199 112.63 127.786 93.5964C126.374 74.5624 140.659 57.9874 159.693 56.5749C178.727 55.1625 195.302 69.4475 196.714 88.4815ZM126.334 168.714C144.69 173.94 155.335 193.058 150.108 211.415C144.882 229.772 125.764 240.416 107.407 235.189C89.0502 229.963 78.4061 210.845 83.6325 192.488C88.859 174.132 107.977 163.487 126.334 168.714ZM7.68791 130.094C17.7413 113.871 39.0433 108.868 55.2672 118.922C71.4911 128.975 76.4933 150.277 66.4399 166.501C56.3864 182.725 35.0845 187.727 18.8606 177.674C2.63667 167.62 -2.3655 146.318 7.68791 130.094ZM216.992 200.205C204.141 186.093 205.164 164.236 219.275 151.385C233.387 138.534 255.245 139.556 268.096 153.668C280.946 167.78 279.924 189.637 265.812 202.488C251.701 215.339 229.843 214.317 216.992 200.205Z" stroke-width="5" stroke="white"/>
+                        </svg>
+                    </label>
+                </div>
+            </div>
+            <div id="pencil-colors">
+                <div class="color-option" data-color-type="primary">
+                    <input type="color" id="paintbrush-primary" name="primary-color" value="#ffffff">
+                </div>
+                <div class="color-option" data-color-type="secondary">
+                    <input type="color" id="paintbrush-secondary" name="secondary-color" value="#ffffff">
+                </div>
+            </div>
+        </div>
+    </div>
+    <canvas id="whiteboard"></canvas>
+    <div id="side-panel">
+        <div id="arrow"></div>
+        <div id="inner">
+            <span id="title">
+                <svg
+                id="settings" 
+                xmlns="http://w3.org" 
+                width="24" 
+                height="24" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                stroke-width="2" 
+                stroke-linecap="round" 
+                stroke-linejoin="round"
+                >
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <h2 id="settings">SETTINGS</h2>
+            </span>
+            
+            <label class="main-header">Select Background:</label>
+            
+            <div id="background-radios" class="radio-group">
+                <input type="search" id="background-search" placeholder="Search backgrounds...">
+                <div class="selections">
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="none"> None
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="random"> Random
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="primary"> Primary
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="secondary"> Secondary
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="checkerboard"> Checkerboard
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="random-dots"> Random Dots
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="particles"> Particles
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="random-constellations"> Random Constellations
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="shimmering-stars"> Shimmering Stars
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="particle-collisions"> Sticky Particle Collisions
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="bfs-islands"> BFS Islands
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="cave-carving"> Cave Carving
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="perlin-noise"> Perlin Noise
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="map"> Map
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="bridson"> Bridson's Algorithm
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="mandelbrot"> Mandelbrot Fractal
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="conways"> Conways Game of Life
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="background" value="maze">Perfect Maze
+                    </label>
+                </div>
+            </div>
+
+            <label class="main-header">Select Colors:</label>
+            <div id="colors">
+                <div class="color-option">
+                    <label for="primary-color">Primary</label>
+                    <input type="color" id="primary-color" name="primary-color" value="#2F00FF">
+                </div>
+                <div class="color-option">
+                    <label for="secondary-color">Secondary</label>
+                    <input type="color" id="secondary-color" name="secondary-color" value="#ffffff">
+                </div>
+                <div class="color-option">
+                    <label for="background-color">Background</label>
+                    <input type="color" id="background-color" name="background-color" value="#000000">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="./scripts/main.js"></script>
+    <script type="module" src="./scripts/input.js"></script>
+    <script type="module" src="./scripts/search.js"></script>
+    <script type="module" src="./scripts/cursorBar.js"></script>
+</body>
+</html>
