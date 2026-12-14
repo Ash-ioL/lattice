@@ -1,0 +1,27 @@
+export class Telemetry {
+    static entries: Record<string, any> = {
+        "conways/size": 50,
+        "conways/interval": 50,
+        "conways/paused": false,
+        "conways/maxUpdates": 100,
+        "conways/autoReset": false,
+        "maze/interval": 2,
+        "maze/size": 50,
+        "bridson/grid-size": 200,
+        "cursor/size": 1,
+    };
+
+    static setDefault() {
+        Telemetry.entries = {
+            "conways/size": 50,
+            "conways/interval": 50,
+            "conways/paused": false,
+            "conways/maxUpdates": 100,
+            "conways/autoReset": false,
+            "maze/interval": 2,
+            "maze/size": 50,
+            "bridson/grid-size": 200,
+            "cursor/size": 1,
+        };
+    }
+}
