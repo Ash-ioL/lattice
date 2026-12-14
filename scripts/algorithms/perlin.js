@@ -39,7 +39,6 @@ export function drawIslands() {
         grid[y][x] = true;
         pointers.push([y, x]);
     }
-    console.log(grid);
     let batch = [];
     while (pointers.length > 0) {
         let pointer = pointers.pop();

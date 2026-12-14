@@ -11,6 +11,7 @@ export declare class DrawingTool {
     eyeDrop(primary?: boolean): null | undefined;
     circle(x: number, y: number, radius: number, primary?: boolean): void;
     finishStroke(size: number): void;
+    containsNotDefault(): boolean;
     putImageData(): void;
 }
 //# sourceMappingURL=DrawingTool.d.ts.map

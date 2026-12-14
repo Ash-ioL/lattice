@@ -97,7 +97,7 @@ export function drawPoints(points: Array<Array<number>>, rad: number, color: str
     let width = window.innerWidth;
     let height = window.innerHeight;
     let basis = Math.max(width, height);
-    console.log(points);
+    // console.log(points);
     ctx.fillStyle = color;
     for (const [x, y] of points) {
         ctx.beginPath();

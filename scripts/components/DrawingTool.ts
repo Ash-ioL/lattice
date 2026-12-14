@@ -46,7 +46,7 @@ export class DrawingTool {
     public recordStrokePoint() {
         let x = MouseUtil.x();
         let y = MouseUtil.y();
-        if (!x || !y) return;
+        if (x === undefined || y === undefined) return;
         this.stroke.push(y * this.canvas.width + x);
     }
 
@@ -60,6 +60,15 @@ export class DrawingTool {
         let initG = this.board.data[initCompressed * 4 + 1]!;
         let initB = this.board.data[initCompressed * 4 + 2]!;
         let initA = this.board.data[initCompressed * 4 + 3]!;
+
+        if (initR === r && initG === g && initB === b && initA === a) {
+            return;
+        }
+
+        this.board.data[initCompressed * 4] = r;
+        this.board.data[initCompressed * 4 + 1] = g;
+        this.board.data[initCompressed * 4 + 2] = b;
+        this.board.data[initCompressed * 4 + 3] = a;
 
         while (pointers.length > 0) {
             let pointer = pointers.pop()!;
@@ -102,7 +111,7 @@ export class DrawingTool {
                 this.board.data[compressed * 4 + 2] = b;
                 this.board.data[compressed * 4 + 3] = a;
                 
-                visited.set(pointer, true);
+                visited.set(compressed, true);
 
                 batch.push(compressed);
             }
@@ -122,7 +131,7 @@ export class DrawingTool {
     public eyeDrop(primary: boolean = true) {
         let x = MouseUtil.x();
         let y = MouseUtil.y();
-        if (!x || !y) return null;
+        if (x === undefined || y === undefined) return null;
         let compressed = y * this.canvas.width + x;
         let r = this.board.data[compressed * 4]!;
         let g = this.board.data[compressed * 4 + 1]!;
@@ -163,20 +172,36 @@ export class DrawingTool {
     public finishStroke(size: number) {
         while (this.stroke.size() > 1) {
             let point1 = this.stroke.popleft()!;
-            let point2 = this.stroke.popleft()!;
+            let point2 = this.stroke.left()!;
             let dist = Math.sqrt(Math.pow((point2 % this.canvas.width) - (point1 % this.canvas.width), 2) + Math.pow(Math.floor(point2 / this.canvas.width) - Math.floor(point1 / this.canvas.width), 2));
             let steps = Math.ceil(dist);
-            let yGap = Math.abs(point1 / this.canvas.width - point2 / this.canvas.width) / steps;
-            let xGap = Math.abs(point1 % this.canvas.width - point2 % this.canvas.width) / steps;
+            let yGap = (point2 / this.canvas.width - point1 / this.canvas.width) / steps;
+            let xGap = (point2 % this.canvas.width - point1 % this.canvas.width) / steps;
             for (let j = 0; j <= steps; j++) {
                 let x = Math.floor((point1 % this.canvas.width) + j * xGap);
                 let y = Math.floor(Math.floor(point1 / this.canvas.width) + j * yGap);
                 this.circle(x, y, size);
             }
         }
+        console.log("finishStroke called");
+    }
+
+    public containsNotDefault() {
+        for (let i = 0; i < this.board.data.length; i += 4) {
+            let r = this.board.data[i]!;
+            let g = this.board.data[i + 1]!;
+            let b = this.board.data[i + 2]!;
+            let a = this.board.data[i + 3]!;
+
+            if (r !== 0 || g !== 0 || b !== 0 || a !== 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public putImageData() {
         this.ctx.putImageData(this.board, 0, 0);
+        //console.log("putImageData called");
     }
 }

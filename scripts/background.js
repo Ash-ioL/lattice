@@ -388,20 +388,14 @@ export function initBackground(ctx, currentBackgroundMode) {
                     Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
                 }
                 else if (key === "c") {
-                    console.log("c");
                     if (Telemetry.entries["conways/paused"]) {
-                        console.log("COPIED!");
                         let text = exportGrid();
                         navigator.clipboard.writeText(text);
                     }
                 }
                 else if (key === "v") {
-                    console.log("v");
                     if (Telemetry.entries["conways/paused"]) {
-                        console.log("PASTE");
                         let text = await navigator.clipboard.readText();
-                        console.log(text);
-                        console.log(text.length);
                         importGrid(text);
                     }
                 }
@@ -449,28 +443,24 @@ export function initBackground(ctx, currentBackgroundMode) {
                     putInitPointer();
                     isTraversingMaze = true;
                     setMode("BFS");
-                    console.log("BFS");
                 }
                 else if (key === "d") {
                     clearVisited();
                     putInitPointer();
                     isTraversingMaze = true;
                     setMode("DFS");
-                    console.log("DFS");
                 }
                 else if (key === "1") {
                     clearVisited();
                     putInitPointer();
                     isTraversingMaze = true;
                     setMode("1-0");
-                    console.log("1-0");
                 }
                 else if (key === "a") {
                     clearVisited();
                     putInitPointer();
                     isTraversingMaze = true;
                     setMode("A*");
-                    console.log("A*");
                 }
                 else if (key === "r") {
                     setMazeSize(Telemetry.entries["maze/size"]);
@@ -481,7 +471,6 @@ export function initBackground(ctx, currentBackgroundMode) {
                     isTraversingMaze = false;
                     putInitPointer();
                     clearVisited();
-                    console.log("Reset Pointers");
                 }
                 else if (key === "`") {
                     navigator.clipboard.writeText(seed + "");
@@ -575,8 +564,6 @@ export function initBackground(ctx, currentBackgroundMode) {
                     isTraversingMaze = false;
                     putInitPointer();
                     clearVisited();
-                    console.log("Reset Pointers");
-                    console.log("visited empty: " + isVisitedEmpty());
                 }
             },
             keyUp(key) {
@@ -674,7 +661,6 @@ export function drawBackground(canvas, ctx, currentBackgroundMode) {
                 isTraversingMaze = false;
             }
         }
-        console.log(isTraversingMaze);
     }
 }
 //# sourceMappingURL=background.js.map
