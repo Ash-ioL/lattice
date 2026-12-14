@@ -202,7 +202,7 @@ Simply open the website and mess around with the settings panel to the right, an
 
 ### W7: "Lattice (WIP)"
 
-**Demo Link:** [ash-iol.github.io/lattice/versions/w6](https://ash-iol.github.io/lattice/versions/w7)
+**Demo Link:** [ash-iol.github.io/lattice/versions/w7](https://ash-iol.github.io/lattice/versions/w7)
 
 **Update overview:**
 
@@ -243,3 +243,47 @@ Simply open the website and mess around with the settings panel to the right, an
 
 <img width="1463" height="794" alt="image" src="https://github.com/user-attachments/assets/89a011e7-4672-4945-80aa-d1c76f9a5675" />
 
+### W8: "Lattice (WIP 2)"
+
+**Demo Link:** [ash-iol.github.io/lattice/versions/w8](https://ash-iol.github.io/lattice/versions/w8)
+
+**Update overview:**
+
+This update builds apon the previous update, adds a lot more customization to certain background like the maze and bridson's algorithm, and most importantly makes the pen tool usable, featuring interpolation and natural thickness when drawing. Additionally, it adds an essential notifications functionality to the app that looks smart and clean and makes it very easy to notify the users from any code file.
+
+**How to test:**
+
+Simply open the website and mess around with the settings panel to the right, and the cursor options panel in the top left corner. Click around, see what you can do! To test what this specific update adds: 
+
+- try hovering over each of the cursor options to test out the notifications. 
+- Select the paintbrush tool to draw. 
+- And try messing around with the new bindings for bridson's algorithm and the maze.
+
+**New changes from previous week:**
+
+- Upon finishing the maze, the path from start to end is now displayed.
+- Maze no longer has a strict square restriction and will be rectanglular as space allows it.
+- Added a "draw weird maze" option to draw a weird maze that uses an accidental algorithm to create the maze.
+- Added option to resize maze
+- Added option to contorl the maze interval
+- Added option to resize the bridson frequency
+- Added option to control the size of the cursor stuff using the scroll bar
+- Added a notifications system that smoothly dsplays notifications
+- Worked on the drawing tool
+  - Currently, you are able to draw stuff, which use interpolation and dynamic size adjustment to have natural smooth lines
+  - However, you cannot erase, fill, color-pick, etc. (Which I will add during the next update).
+
+P.S. I did experiment with like bell curves and stuff for the size adjustment but it seemed to not be the best option to I used a simple inverse proportional scale with the average velocity.
+
+**Bug Fixes**:
+- Maze wasn't using the proper randomization manager so i updated that to make it deterministic.
+- Maze wasn't using the proper set seed
+- The scrolling feature to control the flashlight size was just really messy so I cleaned that up.
+- RNG was used in both the cursor and the background, which was bad because they can interleave and ruin the deterministic aspect. So I changed the cursor stuff to Math.random().
+- Recursive DFS seemed to cause issues when the maze size is big so I changed it to recursive
+  - While doing this, I accidentally messed up and made a funny algorithm but I left it in just for fun
+- Fixed some stutters and hops and stuff with the notificaiton system
+- There were a lot of debuggin logs that were flooding up teh console so removed those.
+
+
+**Examples:**
