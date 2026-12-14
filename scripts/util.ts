@@ -100,7 +100,7 @@ export class MouseUtil {
         y: undefined,
     }
     static #speed: number = 0; // pixels per second
-    static #prevTime: number = Date.now() / 1000;
+    static #prevTime: number = performance.now() / 1000;
     static #idleTimeout: number | undefined = undefined;
     
     static initMouseListener() {
@@ -116,7 +116,7 @@ export class MouseUtil {
             const newPosX: number = event.x;
             const newPosY: number = event.y;
 
-            const curTime = Date.now() / 1000;
+            const curTime = performance.now() / 1000;
             const dt = curTime - MouseUtil.#prevTime;
             MouseUtil.#prevTime = curTime;
 

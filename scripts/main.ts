@@ -8,6 +8,7 @@ import { readBackground, readCursor, resetBackgroundAndCursor } from "./input.js
 import { setMainLoop, type LoopSet } from "./taskScheduler.js";
 import { DrawUtil } from "./util.js";
 import { cursorMover } from "./cursorBar.js";
+import { DrawingTool } from "./components/DrawingTool.js";
 
 
 export const canvas: HTMLCanvasElement = document.getElementById("whiteboard") as HTMLCanvasElement;

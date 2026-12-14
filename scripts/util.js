@@ -92,7 +92,7 @@ export class MouseUtil {
         y: undefined,
     };
     static #speed = 0; // pixels per second
-    static #prevTime = Date.now() / 1000;
+    static #prevTime = performance.now() / 1000;
     static #idleTimeout = undefined;
     static initMouseListener() {
         window.addEventListener("mousemove", (event) => {
@@ -104,7 +104,7 @@ export class MouseUtil {
             }, 100);
             const newPosX = event.x;
             const newPosY = event.y;
-            const curTime = Date.now() / 1000;
+            const curTime = performance.now() / 1000;
             const dt = curTime - MouseUtil.#prevTime;
             MouseUtil.#prevTime = curTime;
             if (MouseUtil.#pos.x == undefined || MouseUtil.#pos.y == undefined || dt < 0.00005) {

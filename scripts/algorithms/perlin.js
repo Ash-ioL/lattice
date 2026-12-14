@@ -5,11 +5,11 @@ const ctx = canvas.getContext("2d");
 canvas.height = window.innerHeight;
 canvas.width = window.innerWidth;
 draw();
-window.addEventListener("resize", () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    draw();
-});
+// window.addEventListener("resize", () => {
+//     canvas.width = window.innerWidth;
+//     canvas.height = window.innerHeight;
+//     draw();
+// });
 function draw() {
     RNG.setSeed();
     //fullPerlinNoise(1);
@@ -70,7 +70,6 @@ export function drawIslands() {
             //ctx.strokeRect(j * blockSize, i*blockSize, blockSize, blockSize);
         }
     }
-    console.log(grid);
 }
 export function drawCaves() {
     class TunnelCarver {
@@ -167,7 +166,6 @@ export function drawCaves() {
             let pointers = [];
             let batch = [];
             pointers.push([tunnel.y, tunnel.x, tunnel.direction]);
-            console.log([tunnel.x, tunnel.y, tunnel.direction]);
             if (!(tunnel.x < 0 || tunnel.y < 0 || tunnel.x >= grid[0].length || tunnel.y >= grid.length)) {
                 grid[tunnel.y][tunnel.x] = true;
             }
@@ -207,7 +205,6 @@ export function drawCaves() {
             //ctx.strokeRect(j * blockSize, i*blockSize, blockSize, blockSize);
         }
     }
-    console.log(grid);
 }
 function singleBox() {
     let box = new PerlinBox();
@@ -319,7 +316,6 @@ export function getPerlinGrid(octaves) {
         }
         newGrid.push(row);
     }
-    console.log("total range" + totalRange);
     return newGrid;
 }
 getPerlinGrid(4);

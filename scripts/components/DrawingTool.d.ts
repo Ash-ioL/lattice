@@ -3,6 +3,7 @@ export declare class DrawingTool {
     private ctx;
     private board;
     private stroke;
+    private prevTime;
     constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D);
     newSize(): void;
     recordStrokePoint(): void;
@@ -11,6 +12,7 @@ export declare class DrawingTool {
     eyeDrop(primary?: boolean): null | undefined;
     circle(x: number, y: number, radius: number, primary?: boolean): void;
     finishStroke(size: number): void;
+    clearStroke(): void;
     containsNotDefault(): boolean;
     putImageData(): void;
 }

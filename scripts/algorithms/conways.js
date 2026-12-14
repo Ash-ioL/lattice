@@ -8,7 +8,7 @@ let isLoading = false;
 // 3 live neighbors cause a new cell to be born
 // 4 r more neighbors = deadd
 // 128, 64, 32, 16, 8, 4, 2, 1
-let prevTime = Date.now();
+let prevTime = performance.now();
 let prevUpdates = 0;
 let updateStreak = 1;
 let n; // rows
@@ -151,8 +151,8 @@ export function toggleAtMouse() {
 }
 export function updateGridIfTime() {
     if (prevTime === -1)
-        prevTime = Date.now();
-    let curTime = Date.now();
+        prevTime = performance.now();
+    let curTime = performance.now();
     let deltaTime = curTime - prevTime;
     if (deltaTime > getInterval() && !Telemetry.entries["conways/paused"]) {
         prevTime = curTime;

@@ -14,10 +14,10 @@ let ctx: CanvasRenderingContext2D = canvas.getContext('2d') as CanvasRenderingCo
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-window.addEventListener("resize", () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-});
+// window.addEventListener("resize", () => {
+//     canvas.width = window.innerWidth;
+//     canvas.height = window.innerHeight;
+// });
 
 function getNewPoint(x: number, y: number, vec: Array<number>): Array<number> { // bruh i forgot i made this so i didn't use it lol
     let mag: number = vec[0]!;
@@ -98,7 +98,6 @@ export function drawPoints(points: Array<Array<number>>, rad: number, color: str
     let width = window.innerWidth;
     let height = window.innerHeight;
     let basis = Math.max(width, height);
-    console.log(points);
     ctx.fillStyle = color;
     for (const [x, y] of points) {
         ctx.beginPath();

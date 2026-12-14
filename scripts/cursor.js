@@ -15,6 +15,7 @@ let cursorManager = new ParticleManager(getCtx());
 let drawingTool = new DrawingTool(getCtx().canvas, getCtx());
 export function initCursor(ctx, currentCursorMode) {
     cursorManager.clearAll();
+    drawingTool.newSize();
     resetForeverEvent();
     resetMouseEvents1();
     resetKeyboardEvents2();
@@ -43,7 +44,6 @@ export function initCursor(ctx, currentCursorMode) {
             }
             dScroll += scaledProporton;
             Telemetry.entries["cursor/size"] = dScroll / scrollScale;
-            console.log("cursor size: " + Telemetry.entries["cursor/size"]);
         }
     };
     setForeverEvent(newForeverEvent);
@@ -58,14 +58,14 @@ export function initCursor(ctx, currentCursorMode) {
             },
             hold() {
                 drawingTool.recordStrokePoint();
+                drawingTool.finishStroke(Telemetry.entries["cursor/size"] * 50);
             },
             scroll() { },
             up() {
-                drawingTool.finishStroke(Telemetry.entries["cursor/size"]);
+                drawingTool.clearStroke();
             }
         };
         setMouseEvents(newMouseEvents);
-        resetForeverEvent();
     }
     else if (currentCursorMode === CursorMode.Flashlight) {
     }

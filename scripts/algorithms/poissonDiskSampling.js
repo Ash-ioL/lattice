@@ -10,10 +10,10 @@ let canvas = document.getElementById("whiteboard");
 let ctx = canvas.getContext('2d');
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
-window.addEventListener("resize", () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-});
+// window.addEventListener("resize", () => {
+//     canvas.width = window.innerWidth;
+//     canvas.height = window.innerHeight;
+// });
 function getNewPoint(x, y, vec) {
     let mag = vec[0];
     let theta = vec[1];
@@ -79,7 +79,6 @@ export function drawPoints(points, rad, color = "black") {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let basis = Math.max(width, height);
-    console.log(points);
     ctx.fillStyle = color;
     for (const [x, y] of points) {
         ctx.beginPath();

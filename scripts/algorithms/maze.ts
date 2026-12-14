@@ -251,7 +251,7 @@ function findEnd(): boolean {
 }
 
 function traverseIfTime() {
-    const currentTime = Date.now();
+    const currentTime = performance.now();
     if (currentTime - prevTime >= Telemetry.entries["maze/interval"]) {
         prevTime = currentTime;
         return findEnd();

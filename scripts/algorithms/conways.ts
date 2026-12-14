@@ -15,7 +15,7 @@ let isLoading = false;
 
 
 
-let prevTime: number = Date.now();
+let prevTime: number = performance.now();
 let prevUpdates = 0;
 let updateStreak = 1;
 let n: number; // rows
@@ -169,8 +169,8 @@ export function toggleAtMouse() {
 }
 
 export function updateGridIfTime() {
-    if (prevTime === -1) prevTime = Date.now();
-    let curTime = Date.now();
+    if (prevTime === -1) prevTime = performance.now();
+    let curTime = performance.now();
     let deltaTime = curTime - prevTime;
     if (deltaTime > getInterval() && !Telemetry.entries["conways/paused"]) {
         prevTime = curTime;

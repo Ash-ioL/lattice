@@ -125,7 +125,6 @@ export function drawIslands() {
         grid[y]![x] = true;
         pointers.push([y, x]);
     }
-    console.log(grid);
     let batch: Array<Array<number>> = []; 
     while (pointers.length > 0) {
         let pointer = pointers.pop();
@@ -159,8 +158,6 @@ export function drawIslands() {
             //ctx.strokeRect(j * blockSize, i*blockSize, blockSize, blockSize);
         }
     }
-
-    console.log(grid);
 }
 
 
@@ -258,7 +255,6 @@ export function drawCaves() {
             let pointers: Array<Array<number>> = [];
             let batch: Array<Array<number>> = [];
             pointers.push([tunnel.y, tunnel.x, tunnel.direction]);
-            console.log([tunnel.x, tunnel.y, tunnel.direction])
             if (!(tunnel.x < 0 || tunnel.y < 0 || tunnel.x >= grid[0]!.length || tunnel.y >= grid.length)) {
                 grid[tunnel.y]![tunnel.x] = true;
             } else {
@@ -298,7 +294,6 @@ export function drawCaves() {
             //ctx.strokeRect(j * blockSize, i*blockSize, blockSize, blockSize);
         }
     }
-    console.log(grid);
 }
 
 
@@ -432,7 +427,6 @@ export function getPerlinGrid(octaves: number) {
         }
         newGrid.push(row);
     }
-    console.log("total range" + totalRange)
     return newGrid;
     
 }

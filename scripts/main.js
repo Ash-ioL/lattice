@@ -7,6 +7,7 @@ import { readBackground, readCursor, resetBackgroundAndCursor } from "./input.js
 import { setMainLoop } from "./taskScheduler.js";
 import { DrawUtil } from "./util.js";
 import { cursorMover } from "./cursorBar.js";
+import { DrawingTool } from "./components/DrawingTool.js";
 export const canvas = document.getElementById("whiteboard");
 export const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;

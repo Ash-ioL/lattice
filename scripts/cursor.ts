@@ -17,10 +17,9 @@ let cursorModeVars = {
 let cursorManager = new ParticleManager(getCtx());
 let drawingTool = new DrawingTool(getCtx().canvas, getCtx());
 
-
-
 export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: CursorMode) {
     cursorManager.clearAll();
+    drawingTool.newSize();
     resetForeverEvent();
     resetMouseEvents1();
     resetKeyboardEvents2();
@@ -58,7 +57,6 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
             dScroll += scaledProporton;
 
             Telemetry.entries["cursor/size"] = dScroll / scrollScale;
-            console.log("cursor size: " + Telemetry.entries["cursor/size"]);
         }
     }
     setForeverEvent (
@@ -77,16 +75,16 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
             },
             hold() {
                 drawingTool.recordStrokePoint();
+                drawingTool.finishStroke(Telemetry.entries["cursor/size"]*50);
             },
             scroll() {},
             up() {
-                drawingTool.finishStroke(Telemetry.entries["cursor/size"]);
+                drawingTool.clearStroke();
             }
         };
         setMouseEvents(
             newMouseEvents
         );
-        resetForeverEvent();
     } else if (currentCursorMode === CursorMode.Flashlight) {
         
     } else if (currentCursorMode === CursorMode.Expel) {

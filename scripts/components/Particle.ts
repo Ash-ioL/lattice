@@ -15,7 +15,7 @@ export default class Particle {
     occilationStart: number = 0;
 
     prevTime: number = -1;
-    bornTime: number = Date.now() / 1000;
+    bornTime: number = performance.now() / 1000;
 
     constructor(ctx: CanvasRenderingContext2D, x: number, y: number, vx: number = 0, vy: number = 0, rad: number, vSize: number = 0, bounce: boolean = true, occilation: number = 0, occilationStart: number = 0) {
         this.ctx = ctx;
@@ -32,11 +32,11 @@ export default class Particle {
 
     update() {
         if (this.prevTime === -1) {
-            this.prevTime = Date.now() / 1000;
+            this.prevTime = performance.now() / 1000;
             return;
         }
-        let dt = Date.now() / 1000 - this.prevTime;
-        this.prevTime = Date.now() / 1000;
+        let dt = performance.now() / 1000 - this.prevTime;
+        this.prevTime = performance.now() / 1000;
 
         let seconds = dt;
 
@@ -67,7 +67,7 @@ export default class Particle {
             }
 
             if (this.occilation > 0) {
-                const timeSinceBorn = Date.now() / 1000 - this.bornTime;
+                const timeSinceBorn = performance.now() / 1000 - this.bornTime;
                 this.rad += this.occilation * Math.sin(timeSinceBorn + this.occilationStart);
                 this.rad = Math.max(0, this.rad);
             }

@@ -1,4 +1,5 @@
-import { getPrimaryColor, getSecondaryColor, setPaintbrushPrimaryColor, setPaintbrushSecondaryColor } from "../input.js";
+import { getPaintbrushPrimaryColor, getPaintbrushSecondaryColor, getPrimaryColor, getSecondaryColor, setPaintbrushPrimaryColor, setPaintbrushSecondaryColor } from "../input.js";
+import { Notifications } from "../notifications.js";
 import { MouseUtil } from "../util.js";
 import { Deque } from "./Deque.js";
 export class DrawingTool {
@@ -6,6 +7,7 @@ export class DrawingTool {
     ctx;
     board;
     stroke = new Deque();
+    prevTime = -1;
     constructor(canvas, ctx) {
         this.canvas = canvas;
         this.ctx = ctx;
@@ -36,6 +38,7 @@ export class DrawingTool {
             }
         }
         this.board = newBoard;
+        this.prevTime = -1;
     }
     recordStrokePoint() {
         let x = MouseUtil.x();
@@ -124,6 +127,8 @@ export class DrawingTool {
         }
     }
     circle(x, y, radius, primary = true) {
+        radius = Math.ceil(radius);
+        let somethingChanged = false;
         for (let i = y - radius; i <= y + radius; i++) {
             for (let j = x - radius; j <= x + radius; j++) {
                 if (i < 0 || i >= this.canvas.height || j < 0 || j >= this.canvas.width) {
@@ -131,7 +136,7 @@ export class DrawingTool {
                 }
                 let dx = j - x;
                 let dy = i - y;
-                let colorHex = primary ? getPrimaryColor() : getSecondaryColor();
+                let colorHex = primary ? getPaintbrushPrimaryColor() : getPaintbrushSecondaryColor();
                 let r = parseInt(colorHex.slice(1, 3), 16);
                 let g = parseInt(colorHex.slice(3, 5), 16);
                 let b = parseInt(colorHex.slice(5, 7), 16);
@@ -142,25 +147,55 @@ export class DrawingTool {
                     this.board.data[compressed * 4 + 1] = g;
                     this.board.data[compressed * 4 + 2] = b;
                     this.board.data[compressed * 4 + 3] = a;
+                    somethingChanged = true;
                 }
             }
         }
     }
     finishStroke(size) {
+        let dt;
+        if (this.prevTime == -1) {
+            let currentTime = performance.now();
+            dt = 0;
+            this.prevTime = currentTime;
+        }
+        else {
+            let currentTime = performance.now();
+            dt = currentTime - this.prevTime;
+            this.prevTime = currentTime;
+        }
         while (this.stroke.size() > 1) {
             let point1 = this.stroke.popleft();
             let point2 = this.stroke.left();
             let dist = Math.sqrt(Math.pow((point2 % this.canvas.width) - (point1 % this.canvas.width), 2) + Math.pow(Math.floor(point2 / this.canvas.width) - Math.floor(point1 / this.canvas.width), 2));
             let steps = Math.ceil(dist);
+            // let bellAmp = Math.max(1, dist / 1000);
+            // let bellFunc = (x: number) => bellAmp * Math.exp(-x*x);
+            // let bellStep = 4/steps;
             let yGap = (point2 / this.canvas.width - point1 / this.canvas.width) / steps;
             let xGap = (point2 % this.canvas.width - point1 % this.canvas.width) / steps;
             for (let j = 0; j <= steps; j++) {
                 let x = Math.floor((point1 % this.canvas.width) + j * xGap);
                 let y = Math.floor(Math.floor(point1 / this.canvas.width) + j * yGap);
-                this.circle(x, y, size);
+                // let r = size - size * bellFunc(j * bellStep - 2);
+                let r = size;
+                if (dt > 0) {
+                    let v = dist / dt;
+                    console.log("v: " + v);
+                    v = Math.min(v, 10);
+                    r -= r * 0.5 * (1 - v / 10);
+                }
+                else {
+                    r -= r * 0.5;
+                }
+                r = Math.max(1, r);
+                this.circle(x, y, r);
             }
         }
-        console.log("finishStroke called");
+    }
+    clearStroke() {
+        this.stroke.clear();
+        this.prevTime = -1;
     }
     containsNotDefault() {
         for (let i = 0; i < this.board.data.length; i += 4) {
@@ -176,7 +211,6 @@ export class DrawingTool {
     }
     putImageData() {
         this.ctx.putImageData(this.board, 0, 0);
-        //console.log("putImageData called");
     }
 }
 //# sourceMappingURL=DrawingTool.js.map

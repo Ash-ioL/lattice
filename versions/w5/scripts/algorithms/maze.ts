@@ -100,7 +100,7 @@ function dfs(i: number, j: number) {
 }
 
 function findEnd(): boolean {
-    console.log(visited);
+    // console.log(visited);
     if (pointers.isEmpty()) return true;
     const idx = pointers.pop()!;
     const [i, j] = expandIdx(idx);

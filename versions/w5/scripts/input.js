@@ -66,7 +66,7 @@ export function readBackground() {
         const enumValues = Object.values(BackgroundMode);
         const randomIndex = Math.floor(Math.random() * enumValues.length);
         newBackgroundMode = enumValues[randomIndex];
-        console.log(newBackgroundMode);
+        // console.log(newBackgroundMode);
     }
     else if (curVal === "primary") {
         newBackgroundMode = BackgroundMode.Primary;

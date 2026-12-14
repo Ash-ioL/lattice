@@ -4,11 +4,11 @@ let ctx: CanvasRenderingContext2D = canvas.getContext('2d') as CanvasRenderingCo
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
-window.addEventListener("resize", () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    redraw = true;
-});
+// window.addEventListener("resize", () => {
+//     canvas.width = window.innerWidth;
+//     canvas.height = window.innerHeight;
+//     redraw = true;
+// });
 
 let center: Array<number> = [0, 0];
 let stepSize = 0.05;

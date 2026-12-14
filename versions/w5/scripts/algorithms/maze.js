@@ -87,7 +87,7 @@ function dfs(i, j) {
     }
 }
 function findEnd() {
-    console.log(visited);
+    // console.log(visited);
     if (pointers.isEmpty())
         return true;
     const idx = pointers.pop();

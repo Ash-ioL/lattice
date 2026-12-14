@@ -113,7 +113,7 @@ function dfs(i: number, j: number) {
 }
 
 function findEnd(): boolean {
-    console.log(visited);
+    // console.log(visited);
     let idx: number;
     if (mode != "A*") {
         if (pointers.isEmpty()) return true;

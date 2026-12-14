@@ -13,12 +13,12 @@ icon.addEventListener("pointerdown", () => {
     isHeld = true;
     offset[0] = rect.left - MouseUtil.x()!;
     offset[1] = rect.top - MouseUtil.y()!;
-    prevTime = Date.now();
+    prevTime = performance.now();
 });
 
 function clickOff() {
     isHeld = false;
-    let elapsed = Date.now() - prevTime;
+    let elapsed = performance.now() - prevTime;
     if (elapsed < 200) {
         cursorContainer.classList.toggle("open");
         adjustPosition();

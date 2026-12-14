@@ -96,7 +96,7 @@ function dfs(i, j) {
     }
 }
 function findEnd() {
-    console.log(visited);
+    // console.log(visited);
     let idx;
     if (mode != "A*") {
         if (pointers.isEmpty())

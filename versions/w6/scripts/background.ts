@@ -151,28 +151,28 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     putInitPointer();
                     isTraversingMaze = true;
                     setMode("BFS");
-                    console.log("BFS");
+                    // console.log("BFS");
                 } else if (key === "d") {
                     clearVisited();
                     putInitPointer();
                     isTraversingMaze = true;
                     setMode("DFS");
-                    console.log("DFS");
+                    // console.log("DFS");
                 } else if (key === "1") {
                     clearVisited();
                     putInitPointer();
                     isTraversingMaze = true;
                     setMode("1-0");
-                    console.log("1-0");
+                    // console.log("1-0");
                 } else if (key === "a") {
                     clearVisited();
                     putInitPointer();
                     isTraversingMaze = true;
                     setMode("A*");
-                    console.log("A*");
+                    // console.log("A*");
                 } else if (key === "r"){
                     isTraversingMaze = false;
-                    console.log("Reset Pointers");
+                    // console.log("Reset Pointers");
                 }
             },
             keyUp(key: string) {
@@ -241,6 +241,6 @@ export function drawBackground(canvas: HTMLCanvasElement, ctx: CanvasRenderingCo
                 isTraversingMaze = false;
             }
         }
-        console.log(isTraversingMaze);
+        // console.log(isTraversingMaze);
     }
 }

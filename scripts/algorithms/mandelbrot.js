@@ -2,11 +2,11 @@ let canvas = document.getElementById("whiteboard");
 let ctx = canvas.getContext('2d');
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
-window.addEventListener("resize", () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    redraw = true;
-});
+// window.addEventListener("resize", () => {
+//     canvas.width = window.innerWidth;
+//     canvas.height = window.innerHeight;
+//     redraw = true;
+// });
 let center = [0, 0];
 let stepSize = 0.05;
 let zoom = 2.25;
