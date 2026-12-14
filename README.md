@@ -20,10 +20,6 @@ Scroll down to versions section for different instructions for different checkpo
 - CSS
 - TypeScript
 
-## Credit
-
-- https://juliocacko.itch.io/free-input-prompts - controls icons
-
 ## Versions
 ### W1: "HTML Canvas Whiteboard"
 
