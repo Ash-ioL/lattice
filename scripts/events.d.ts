@@ -3,6 +3,7 @@ export interface MouseEvents {
     move(): void;
     hold(): void;
     scroll(): void;
+    up?(): void;
 }
 export interface KeyboardEvents {
     keyHold(keys: Record<string, boolean | undefined>): void;

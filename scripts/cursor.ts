@@ -8,12 +8,14 @@ import Particle from "./components/Particle.js";
 import ParticleManager from "./components/ParticleManager.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
+import { DrawingTool } from "./components/DrawingTool.js";
 
 let cursorModeVars = {
     prevScroll: window.scrollY
 }
 
 let cursorManager = new ParticleManager(getCtx());
+let drawingTool = new DrawingTool(getCtx().canvas, getCtx());
 
 
 
@@ -36,7 +38,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
 
     const newForeverEvent: ForeverEvent = {
         run() {
-            let scrollScale = 1000; // bigger scale means finer
+            let scrollScale = 10000; // bigger scale means finer
             let startProporton = 0.2;
             let scaledProporton = startProporton * scrollScale;
 
@@ -65,38 +67,21 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
 
     if (currentCursorMode === CursorMode.None) {
         // Nothing
-    } else if (currentCursorMode === CursorMode.ClickDots) {
+    } else if (currentCursorMode === CursorMode.Paintbrush) {
         const newMouseEvents: MouseEvents = {
             click() {
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
-                cursorManager.add(dot);
+
             },
             move() {
 
             },
             hold() {
-
+                drawingTool.recordStrokePoint();
             },
             scroll() {},
-        };
-        setMouseEvents(
-            newMouseEvents
-        );
-        resetForeverEvent();
-    } else if (currentCursorMode === CursorMode.HoldDots) {
-        const newMouseEvents: MouseEvents = {
-            click() {
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
-                cursorManager.add(dot);
-            },
-            move() {
-               
-            },
-            hold() {
-                const dot = new Particle(ctx, MouseUtil.x()!, MouseUtil.y()!, 0, 0, RandomUtil.randInt(10, 15) * (Telemetry.entries["cursor/size"] + 0.1), 0, false);
-                cursorManager.add(dot);
-            },
-            scroll() {},
+            up() {
+                drawingTool.finishStroke(Telemetry.entries["cursor/size"]);
+            }
         };
         setMouseEvents(
             newMouseEvents
@@ -168,7 +153,12 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
 }
 
 export function drawCursor() {
-    if (currentCursorMode == CursorMode.Constellations) {
+    if (currentCursorMode == CursorMode.None) {
+        // Nothing
+    } else if (currentCursorMode == CursorMode.Paintbrush) {
+        drawingTool.putImageData();
+    }
+    else if (currentCursorMode == CursorMode.Constellations) {
         cursorManager.drawAllLines(getSecondaryColor());
         cursorManager.drawAll(getPaintbrushPrimaryColor(), getPaintbrushSecondaryColor());
     } else if (currentCursorMode == CursorMode.Flashlight) {

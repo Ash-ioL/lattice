@@ -3,8 +3,7 @@ export declare const canvas: HTMLCanvasElement;
 export declare const ctx: CanvasRenderingContext2D;
 declare enum CursorMode {
     None = "none",
-    ClickDots = "click-dots",
-    HoldDots = "hold-dots",
+    Paintbrush = "paintbrush",
     Flashlight = "flashlight",
     Expel = "expel",
     SlowDrift = "slow-drift",

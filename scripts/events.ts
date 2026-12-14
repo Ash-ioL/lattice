@@ -6,6 +6,7 @@ export interface MouseEvents {
     move(): void;
     hold(): void;
     scroll(): void;
+    up?(): void;
 }
 
 export interface KeyboardEvents {
@@ -93,6 +94,8 @@ export function initMouseEvents(canvas: HTMLCanvasElement) {
     });
     canvas.addEventListener("mouseup", () => {
         mouseIsDown = false;
+        currentMouseEvents.up?.();
+        currentMouseEvents2.up?.();
     });
     canvas.addEventListener("wheel", () => {
         currentMouseEvents.scroll();

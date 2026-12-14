@@ -21,8 +21,7 @@ window.addEventListener("resize", () => {
 var CursorMode;
 (function (CursorMode) {
     CursorMode["None"] = "none";
-    CursorMode["ClickDots"] = "click-dots";
-    CursorMode["HoldDots"] = "hold-dots";
+    CursorMode["Paintbrush"] = "paintbrush";
     //Debug = "debug",
     CursorMode["Flashlight"] = "flashlight";
     CursorMode["Expel"] = "expel";

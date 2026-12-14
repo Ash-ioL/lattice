@@ -72,7 +72,7 @@ export function readCursor() {
     if (curVal === "none") {
         // Nothing
     } else if (curVal === "paintbrush") {
-        newCursorMode = CursorMode.ClickDots;
+        newCursorMode = CursorMode.Paintbrush;
     } else if (curVal === "flashlight") {
         newCursorMode = CursorMode.Flashlight;
     } else if (curVal === "expel") {
@@ -168,6 +168,14 @@ export function getBackgroundColor() {
 
 export function getPaintbrushPrimaryColor() {
     return (paintbrushPrimary! as HTMLInputElement).value;
+}
+
+export function setPaintbrushPrimaryColor(color: string) {
+    (paintbrushPrimary! as HTMLInputElement).value = color;
+}
+
+export function setPaintbrushSecondaryColor(color: string) {
+    (paintbrushSecondary! as HTMLInputElement).value = color;
 }
 
 export function getPaintbrushSecondaryColor() {

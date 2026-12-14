@@ -1,0 +1,161 @@
+import { getPrimaryColor, getSecondaryColor, setPaintbrushPrimaryColor, setPaintbrushSecondaryColor } from "../input.js";
+import { MouseUtil } from "../util.js";
+import { Deque } from "./Deque.js";
+export class DrawingTool {
+    canvas;
+    ctx;
+    board;
+    stroke = new Deque();
+    constructor(canvas, ctx) {
+        this.canvas = canvas;
+        this.ctx = ctx;
+        this.board = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    }
+    newSize() {
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        this.canvas.width = w;
+        this.canvas.height = h;
+        let newBoard = this.ctx.getImageData(0, 0, w, h);
+        for (let i = 0; i < newBoard.height; i++) {
+            for (let j = 0; j < newBoard.width; j++) {
+                let newIndex = (i * newBoard.width + j) * 4;
+                let oldIndex = (i * this.board.width + j) * 4;
+                if (i < this.board.height && j < this.board.width) {
+                    newBoard.data[newIndex] = this.board.data[oldIndex];
+                    newBoard.data[newIndex + 1] = this.board.data[oldIndex + 1];
+                    newBoard.data[newIndex + 2] = this.board.data[oldIndex + 2];
+                    newBoard.data[newIndex + 3] = this.board.data[oldIndex + 3];
+                }
+                else {
+                    newBoard.data[newIndex] = 0;
+                    newBoard.data[newIndex + 1] = 0;
+                    newBoard.data[newIndex + 2] = 0;
+                    newBoard.data[newIndex + 3] = 0;
+                }
+            }
+        }
+        this.board = newBoard;
+    }
+    recordStrokePoint() {
+        let x = MouseUtil.x();
+        let y = MouseUtil.y();
+        if (!x || !y)
+            return;
+        this.stroke.push(y * this.canvas.width + x);
+    }
+    fill(x, y, r, g, b, a) {
+        let pointers = [];
+        pointers.push(y * this.canvas.width + x);
+        let batch = [];
+        let visited = new Map();
+        let initCompressed = y * this.canvas.width + x;
+        let initR = this.board.data[initCompressed * 4];
+        let initG = this.board.data[initCompressed * 4 + 1];
+        let initB = this.board.data[initCompressed * 4 + 2];
+        let initA = this.board.data[initCompressed * 4 + 3];
+        while (pointers.length > 0) {
+            let pointer = pointers.pop();
+            let px = pointer % this.canvas.width;
+            let py = Math.floor(pointer / this.canvas.width);
+            const dirs = [
+                [-1, 0],
+                [1, 0],
+                [0, -1],
+                [0, 1]
+            ];
+            for (let i = 0; i < dirs.length; i++) {
+                const [dx, dy] = dirs[i];
+                let newX = px + dx;
+                let newY = py + dy;
+                if (newX < 0 || newX >= this.canvas.width || newY < 0 || newY >= this.canvas.height) {
+                    continue;
+                }
+                let compressed = newY * this.canvas.width + newX;
+                if (visited.has(compressed)) {
+                    continue;
+                }
+                let red = this.board.data[compressed * 4];
+                let green = this.board.data[compressed * 4 + 1];
+                let blue = this.board.data[compressed * 4 + 2];
+                let alpha = this.board.data[compressed * 4 + 3];
+                if (red !== initR || green !== initG || blue !== initB || alpha !== initA) {
+                    continue;
+                }
+                this.board.data[compressed * 4] = r;
+                this.board.data[compressed * 4 + 1] = g;
+                this.board.data[compressed * 4 + 2] = b;
+                this.board.data[compressed * 4 + 3] = a;
+                visited.set(pointer, true);
+                batch.push(compressed);
+            }
+            if (pointers.length === 0) {
+                pointers = batch;
+                batch = [];
+            }
+        }
+    }
+    rgbToHex(r, g, b) {
+        const toHex = (n) => n.toString(16).padStart(2, "0");
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+    eyeDrop(primary = true) {
+        let x = MouseUtil.x();
+        let y = MouseUtil.y();
+        if (!x || !y)
+            return null;
+        let compressed = y * this.canvas.width + x;
+        let r = this.board.data[compressed * 4];
+        let g = this.board.data[compressed * 4 + 1];
+        let b = this.board.data[compressed * 4 + 2];
+        let a = this.board.data[compressed * 4 + 3];
+        if (primary) {
+            setPaintbrushPrimaryColor(this.rgbToHex(r, g, b));
+        }
+        else {
+            setPaintbrushSecondaryColor(this.rgbToHex(r, g, b));
+        }
+    }
+    circle(x, y, radius, primary = true) {
+        for (let i = y - radius; i <= y + radius; i++) {
+            for (let j = x - radius; j <= x + radius; j++) {
+                if (i < 0 || i >= this.canvas.height || j < 0 || j >= this.canvas.width) {
+                    continue;
+                }
+                let dx = j - x;
+                let dy = i - y;
+                let colorHex = primary ? getPrimaryColor() : getSecondaryColor();
+                let r = parseInt(colorHex.slice(1, 3), 16);
+                let g = parseInt(colorHex.slice(3, 5), 16);
+                let b = parseInt(colorHex.slice(5, 7), 16);
+                let a = 255;
+                if (dx * dx + dy * dy <= radius * radius) {
+                    let compressed = i * this.canvas.width + j;
+                    this.board.data[compressed * 4] = r;
+                    this.board.data[compressed * 4 + 1] = g;
+                    this.board.data[compressed * 4 + 2] = b;
+                    this.board.data[compressed * 4 + 3] = a;
+                }
+            }
+        }
+    }
+    finishStroke(size) {
+        while (this.stroke.size() > 1) {
+            let point1 = this.stroke.popleft();
+            let point2 = this.stroke.popleft();
+            let dist = Math.sqrt(Math.pow((point2 % this.canvas.width) - (point1 % this.canvas.width), 2) + Math.pow(Math.floor(point2 / this.canvas.width) - Math.floor(point1 / this.canvas.width), 2));
+            let steps = Math.ceil(dist);
+            let yGap = Math.abs(point1 / this.canvas.width - point2 / this.canvas.width) / steps;
+            let xGap = Math.abs(point1 % this.canvas.width - point2 % this.canvas.width) / steps;
+            for (let j = 0; j <= steps; j++) {
+                let x = Math.floor((point1 % this.canvas.width) + j * xGap);
+                let y = Math.floor(Math.floor(point1 / this.canvas.width) + j * yGap);
+                this.circle(x, y, size);
+            }
+        }
+    }
+    putImageData() {
+        this.ctx.putImageData(this.board, 0, 0);
+    }
+}
+//# sourceMappingURL=DrawingTool.js.map

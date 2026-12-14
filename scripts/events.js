@@ -57,6 +57,8 @@ export function initMouseEvents(canvas) {
     });
     canvas.addEventListener("mouseup", () => {
         mouseIsDown = false;
+        currentMouseEvents.up?.();
+        currentMouseEvents2.up?.();
     });
     canvas.addEventListener("wheel", () => {
         currentMouseEvents.scroll();

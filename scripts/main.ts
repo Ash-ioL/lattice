@@ -27,8 +27,7 @@ window.addEventListener("resize", () => {
 
 enum CursorMode {
     None = "none",
-    ClickDots = "click-dots",
-    HoldDots = "hold-dots",
+    Paintbrush = "paintbrush",
     //Debug = "debug",
     Flashlight = "flashlight",
     Expel = "expel",
