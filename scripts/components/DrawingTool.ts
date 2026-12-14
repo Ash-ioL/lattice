@@ -1,7 +1,15 @@
 import { getPaintbrushPrimaryColor, getPaintbrushSecondaryColor, getPrimaryColor, getSecondaryColor, setPaintbrushPrimaryColor, setPaintbrushSecondaryColor } from "../input.js";
 import { Notifications } from "../notifications.js";
+import { Telemetry } from "../telemetryManager.js";
 import { MouseUtil } from "../util.js";
 import { Deque } from "./Deque.js";
+
+export class DrawingStates {
+    static Idle = "idle";
+    static Drawing = "drawing";
+    static Filling = "filling";
+    static EyeDropping = "eye-dropping";
+}
 
 export class DrawingTool {
     private canvas: HTMLCanvasElement;
@@ -11,6 +19,7 @@ export class DrawingTool {
     private prevTime = -1;
     private hiddenCanvas: HTMLCanvasElement;
     private hiddenCtx: CanvasRenderingContext2D;
+    private state: string = DrawingStates.Idle;
 
 
     constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
@@ -22,6 +31,14 @@ export class DrawingTool {
         this.hiddenCanvas.width = canvas.width;
         this.hiddenCanvas.height = canvas.height;
         this.hiddenCtx = this.hiddenCanvas.getContext("2d")!;
+    }
+
+    public getState(): string {
+        return this.state;
+    }
+
+    public setState(newState: string) {
+        this.state = newState;
     }
 
     public newSize() {
@@ -63,7 +80,13 @@ export class DrawingTool {
         this.stroke.push(y * this.canvas.width + x);
     }
 
-    public fill(x: number, y: number, r: number, g: number, b: number, a: number) {
+    public fill(x: number = MouseUtil.x()!, y: number = MouseUtil.y()!, primary: boolean = true) {
+        if (x === undefined || y === undefined) return;
+        let colorHex = primary ? getPaintbrushPrimaryColor() : getPaintbrushSecondaryColor();
+        let r = parseInt(colorHex.slice(1, 3), 16);
+        let g = parseInt(colorHex.slice(3, 5), 16);
+        let b = parseInt(colorHex.slice(5, 7), 16);
+        let a = 255;
         let pointers: number[] = [];
         pointers.push(y * this.canvas.width + x);
         let batch: number[] = [];
@@ -156,6 +179,12 @@ export class DrawingTool {
         } else {
             setPaintbrushSecondaryColor(this.rgbToHex(r, g, b));
         }
+
+        navigator.clipboard.writeText(this.rgbToHex(r, g, b)).then(() => {
+            Notifications.notify(`Copied ${this.rgbToHex(r, g, b)} to clipboard`, 2000, "darkgreen");
+        }).catch((err) => {
+            console.error('Copy no work: ', err);
+        });
     }
 
     public circle(x: number, y: number, radius: number, primary: boolean = true) {
@@ -254,4 +283,28 @@ export class DrawingTool {
     //     this.ctx.putImageData(this.board, 0, 0);
     //     //console.log("putImageData called");
     // }
+
+    public mouseDown() {
+        if (this.state === DrawingStates.EyeDropping) {
+            this.eyeDrop();
+        } else if (this.state === DrawingStates.Filling) {
+            this.fill();
+        }
+    }
+
+    public mouseMove() {
+        
+    }
+
+    public mouseHold() {
+        if (this.state === DrawingStates.Drawing) {
+            this.recordStrokePoint();
+        }
+    }
+
+    public mouseUp() {
+        if (this.state === DrawingStates.Drawing) {
+            this.finishStroke(Telemetry.entries["cursor/size"] * 50);
+        }
+    }
 }
