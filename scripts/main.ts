@@ -1,3 +1,5 @@
+import { Notifications } from "./notifications.js";
+
 import { drawBackground } from "./background.js";
 import ParticleManager from "./components/ParticleManager.js";
 import { drawCursor } from "./cursor.js";
@@ -6,6 +8,7 @@ import { readBackground, readCursor, resetBackgroundAndCursor } from "./input.js
 import { setMainLoop, type LoopSet } from "./taskScheduler.js";
 import { DrawUtil } from "./util.js";
 import { cursorMover } from "./cursorBar.js";
+
 
 export const canvas: HTMLCanvasElement = document.getElementById("whiteboard") as HTMLCanvasElement;
 export const ctx: CanvasRenderingContext2D = canvas.getContext("2d") as CanvasRenderingContext2D;
@@ -17,6 +20,7 @@ window.addEventListener("resize", () => {
     canvas.height = window.innerHeight;
     resetBackgroundAndCursor(currentBackgroundMode, currentCursorMode);
 })
+
 
 // console.log(canvas); 
 // console.log(ctx)

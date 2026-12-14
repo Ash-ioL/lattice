@@ -3,10 +3,11 @@ import { Deque } from "./components/Deque.js";
 export class Notifications {
     static notificationContainer: HTMLDivElement = document.getElementById("notos") as HTMLDivElement;
     static notificationQueue: Deque<HTMLDivElement> = new Deque();
-    static notify(message: string, duration: number = 3000) {
+    static notify(message: string, duration: number = 3000, color: string = "darkblue") {
         const notification = document.createElement("div");
         notification.classList.add("noto");
         notification.textContent = message;
+        notification.style.backgroundColor = color;
         Notifications.notificationQueue.push(notification);
         Notifications.notificationContainer.appendChild(notification);
         Notifications.notificationContainer.style.height = `${Notifications.notificationQueue.size() * 50}px`;
@@ -23,7 +24,3 @@ export class Notifications {
         }, duration + 5000);
     }
 }
-
-window.addEventListener("click", () => {
-    Notifications.notify("Notification", 3000);
-});

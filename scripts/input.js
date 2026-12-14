@@ -5,6 +5,7 @@ import { drawBackground, initBackground, updateInputSeed } from "./background.js
 import { drawCursor, initCursor } from "./cursor.js";
 import { resetForeverEvent, resetMouseEvents1, resetMouseEvents2, resetKeyboardEvents1, resetKeyboardEvents2 } from "./events.js";
 import { Icons } from "./components/Icons.js";
+import { Notifications } from "./notifications.js";
 let sidePanel = document.getElementById("side-panel");
 let arrow = document.getElementById("arrow");
 let seedInput = document.getElementById("seed-input");
@@ -38,6 +39,11 @@ let paintbrushPrimary = document.getElementById("paintbrush-primary");
 let paintbrushSecondary = document.getElementById("paintbrush-secondary");
 cursorRadios[0].checked = true;
 backgroundRadios[0].checked = true;
+document.querySelectorAll('.cursor-radio-option').forEach(option => {
+    option.addEventListener('mouseenter', () => {
+        Notifications.notify(`HOVERING: ${option.querySelector('input[type="radio"]').getAttribute("value")}`, 1000, "darkgreen");
+    });
+});
 cursorRadios.forEach(radio => {
     radio.addEventListener("change", () => {
         readCursor();

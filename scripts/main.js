@@ -1,3 +1,4 @@
+import { Notifications } from "./notifications.js";
 import { drawBackground } from "./background.js";
 import ParticleManager from "./components/ParticleManager.js";
 import { drawCursor } from "./cursor.js";

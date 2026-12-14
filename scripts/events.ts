@@ -1,4 +1,5 @@
 let keys: Record<string, boolean> = {};
+let canvas = document.getElementById("whiteboard") as HTMLCanvasElement;
 
 export interface MouseEvents {
     click(): void;
@@ -121,7 +122,10 @@ export function mouseTasks() {
 }
 
 function recordWheel() {
-    window.addEventListener("wheel", (e) => {
+    canvas.addEventListener("wheel", (e) => {
+        if (e.target !== canvas) {
+            return;
+        }
         scrollY += e.deltaY;
     })
 }

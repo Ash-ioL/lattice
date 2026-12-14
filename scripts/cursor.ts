@@ -22,7 +22,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
     resetForeverEvent();
     resetMouseEvents1();
     resetKeyboardEvents2();
-    cursorModeVars.prevScroll = window.scrollY;
+    cursorModeVars.prevScroll = scrollY;
     let prevDx = -1;
 
     //if (currentCursorMode === CursorMode.Debug) {

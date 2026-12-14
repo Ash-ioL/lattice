@@ -1,4 +1,5 @@
 let keys = {};
+let canvas = document.getElementById("whiteboard");
 let currentMouseEvents = {
     click() {
     },
@@ -82,7 +83,10 @@ export function mouseTasks() {
     currentForeverEvent.run();
 }
 function recordWheel() {
-    window.addEventListener("wheel", (e) => {
+    canvas.addEventListener("wheel", (e) => {
+        if (e.target !== canvas) {
+            return;
+        }
         scrollY += e.deltaY;
     });
 }
