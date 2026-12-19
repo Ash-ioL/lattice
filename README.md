@@ -284,3 +284,5 @@ P.S. I did experiment with like bell curves and stuff for the size adjustment bu
 And I am aware that not all the cursors work beautifully and that changing the cursors causes annoying quirks but they will be fixed in a future update!
 
 **Examples:**
+
+<img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/87a25206-aa50-4035-8636-a71a071d5508" />
