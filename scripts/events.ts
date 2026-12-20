@@ -87,6 +87,9 @@ export function initMouseEvents(canvas: HTMLCanvasElement) {
         MouseUtil.setPosition(event.clientX, event.clientY);
         currentMouseEvents.move();
         currentMouseEvents2.move();
+
+        // hold
+        mouseIsDown = (event.buttons & 1) === 1;
     });
     canvas.addEventListener("mousedown", (event) => {
         MouseUtil.setPosition(event.clientX, event.clientY);
@@ -105,7 +108,7 @@ export function initMouseEvents(canvas: HTMLCanvasElement) {
         mouseIsDown = false;
         currentMouseEvents.up?.();
         currentMouseEvents2.up?.();
-    };
+    });
     recordWheel();
 }
 

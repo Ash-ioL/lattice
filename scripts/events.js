@@ -64,6 +64,11 @@ export function initMouseEvents(canvas) {
         currentMouseEvents.scroll();
         currentMouseEvents2.scroll();
     });
+    canvas.addEventListener("mouseleave", () => {
+        mouseIsDown = false;
+        currentMouseEvents.up?.();
+        currentMouseEvents2.up?.();
+    });
     recordWheel();
 }
 export function initKeyboardEvents() {
