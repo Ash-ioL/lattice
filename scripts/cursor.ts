@@ -151,6 +151,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
 }
 
 export function drawCursor() {
+    drawingTool.putImageData();
     if (currentCursorMode == CursorMode.None) {
         // Nothing
     } else if (currentCursorMode == CursorMode.Paintbrush) {
@@ -169,8 +170,6 @@ export function drawCursor() {
     } else {
         cursorManager.drawAll(getPaintbrushPrimaryColor());
     }
-
-    drawingTool.putImageData()
 }
 
 export function switchCursor() {
