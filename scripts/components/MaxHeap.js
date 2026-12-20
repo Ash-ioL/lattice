@@ -43,7 +43,7 @@ export class MaxHeap {
     }
     siftDown(i) {
         const n = this.heap.length;
-        if (i > (n >> 1))
+        if (i > ((n - 1) >> 1))
             return;
         let left = i << 1;
         let right = left + 1;

@@ -96,13 +96,13 @@ function clearVisited() {
 
 function putInitPointer() {
     pointers.clear();
-    pointers.push(0);
-
     pQueue.clear();
-    pQueue.push(0);
 
     visited[0]![0]! = true;
     gScore[0]![0]! = 0;
+
+    pQueue.push(0);
+    pointers.push(0);
 }
 
 function randPoint(): [number, number] {
