@@ -154,7 +154,7 @@ export function drawCursor() {
     if (currentCursorMode == CursorMode.None) {
         // Nothing
     } else if (currentCursorMode == CursorMode.Paintbrush) {
-        drawingTool.putImageData();
+        
     }
     else if (currentCursorMode == CursorMode.Constellations) {
         cursorManager.drawAllLines(getSecondaryColor());
@@ -169,6 +169,8 @@ export function drawCursor() {
     } else {
         cursorManager.drawAll(getPaintbrushPrimaryColor());
     }
+
+    drawingTool.putImageData()
 }
 
 export function switchCursor() {

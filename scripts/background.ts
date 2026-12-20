@@ -1,4 +1,4 @@
-import { BackgroundMode, ctx, getCtx, getParticleManager } from "./main.js";
+import { BackgroundMode, ctx, getCtx, getParticleManager, CursorMode, currentCursorMode } from "./main.js";
 import { ColorUtil, DrawUtil, MouseUtil, RandomUtil } from "./util.js";
 import { getBackgroundColor, getColor, getPrimaryColor, getSecondaryColor } from "./input.js";
 import Particle from "./components/Particle.js";
@@ -6,7 +6,7 @@ import ParticleManager from "./components/ParticleManager.js";
 import { getPerlinGrid, drawMap, drawCaves, drawIslands, drawRawPerlinGrid } from "./algorithms/perlin.js";
 import { RNG } from "./util.js";
 import type { KeyboardEvents, MouseEvents } from "./events.js";
-import { resetKeyboardEvents1, resetMouseEvents2, setKeyboardEvents, setMouseEvents } from "./events.js";
+import { resetKeyboardEvents1, resetMouseEvents2, setKeyboardEvents, setMouseEvents, setMouseEvents2 } from "./events.js";
 import { requestFrame, type BrotVars } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
@@ -572,7 +572,9 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             click() {
                 if (Telemetry.entries["conways/paused"]) {
                     if (MouseUtil.x() === undefined || MouseUtil.y() === undefined) return;
-                    toggleAtMouse();
+                    if (currentCursorMode === CursorMode.None) {
+                        toggleAtMouse();
+                    }
                 }
             },
             move() {
@@ -583,7 +585,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             },
             scroll() {},
         };
-        setMouseEvents(
+        setMouseEvents2(
             newMouseEvents
         );
     } else if (currentBackgroundMode === BackgroundMode.Maze) {
