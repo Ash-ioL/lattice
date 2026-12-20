@@ -75,7 +75,8 @@ export function readCursor() {
     else if (curVal === "constellations") {
         newCursorMode = CursorMode.Constellations;
     }
-    resetBackgroundAndCursor(currentBackgroundMode, newCursorMode);
+    //resetBackgroundAndCursor(currentBackgroundMode, newCursorMode);
+    resetCursor(newCursorMode);
 }
 export function readBackground() {
     let newBackgroundMode = BackgroundMode.Primary;
@@ -189,6 +190,17 @@ export function resetBackgroundAndCursor(newBackgroundMode, newCursorMode) {
     Icons.clearMetrics();
     initCursor(ctx, newCursorMode);
     initBackground(ctx, newBackgroundMode);
+}
+export function resetCursor(newCursorMode) {
+    DrawUtil.clearScreen(ctx);
+    resetForeverEvent();
+    resetMouseEvents1();
+    resetKeyboardEvents2();
+    setCurrentModes(newCursorMode, currentBackgroundMode);
+    setBackgroundColor(getBackgroundColor());
+    // Icons.clearControls();
+    // Icons.clearMetrics();
+    initCursor(ctx, newCursorMode);
 }
 function setBackgroundColor(color) {
     document.getElementById("whiteboard").style.background = color;

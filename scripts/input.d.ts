@@ -10,4 +10,5 @@ export declare function setPaintbrushPrimaryColor(color: string): void;
 export declare function setPaintbrushSecondaryColor(color: string): void;
 export declare function getPaintbrushSecondaryColor(): string;
 export declare function resetBackgroundAndCursor(newBackgroundMode: BackgroundMode, newCursorMode: CursorMode): void;
+export declare function resetCursor(newCursorMode: CursorMode): void;
 //# sourceMappingURL=input.d.ts.map

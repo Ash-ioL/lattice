@@ -83,7 +83,8 @@ export function readCursor() {
         newCursorMode = CursorMode.Constellations;
     } 
 
-    resetBackgroundAndCursor(currentBackgroundMode, newCursorMode);
+    //resetBackgroundAndCursor(currentBackgroundMode, newCursorMode);
+    resetCursor(newCursorMode);
 }
 
 export function readBackground() {
@@ -194,6 +195,18 @@ export function resetBackgroundAndCursor(newBackgroundMode: BackgroundMode, newC
     Icons.clearMetrics();
     initCursor(ctx, newCursorMode);
     initBackground(ctx, newBackgroundMode);
+}
+
+export function resetCursor(newCursorMode: CursorMode) {
+    DrawUtil.clearScreen(ctx);
+    resetForeverEvent();
+    resetMouseEvents1();
+    resetKeyboardEvents2();
+    setCurrentModes(newCursorMode, currentBackgroundMode);
+    setBackgroundColor(getBackgroundColor());
+    // Icons.clearControls();
+    // Icons.clearMetrics();
+    initCursor(ctx, newCursorMode);
 }
 
 function setBackgroundColor(color: string) {
