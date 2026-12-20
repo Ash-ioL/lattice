@@ -49,7 +49,7 @@ let paintbrushSecondary: HTMLInputElement = document.getElementById("paintbrush-
 
 document.querySelectorAll('.cursor-radio-option').forEach(option => {
     option.addEventListener('mouseenter', () => {
-        Notifications.notify(`HOVERING: ${option.querySelector('input[type="radio"]')!.getAttribute("value")}`, 1000, "darkgreen");
+        Notifications.notify(`HOVERING: ${option.querySelector('input[type="radio"]')!.getAttribute("value")}`, 1000, "tan");
     });
 });
 
@@ -214,3 +214,11 @@ export function resetCursor(newCursorMode: CursorMode) {
 function setBackgroundColor(color: string) {
     document.getElementById("whiteboard")!.style.background = color;
 }
+
+sfdsfsffdsfs
+
+gdfgs
+fdzfdsfsfsdjghjhgfjkldsjklf
+
+
+kljvds  fhngfgfh

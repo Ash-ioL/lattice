@@ -12,6 +12,7 @@ import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid
 import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty, getMode } from "./algorithms/maze.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
+import { Notifications } from "./notifications.js";
 let numCircles = 50;
 let backgroundManager = new ParticleManager(getCtx());
 let perlinGrid;
@@ -33,6 +34,13 @@ export function updateInputSeed(seed) {
 function setSeed() {
     seed = inputSeed === -1 ? Math.floor(Math.random() * 2147483647) : inputSeed;
     RNG.setSeed(seed);
+}
+function copySeed() {
+    navigator.clipboard.writeText(seed + "").then(() => {
+        Notifications.notify(`Copied seed: ${seed} to clipboard`, 2000, "darkgreen");
+    }, (e) => {
+        Notifications.notify(`Copy no work: ${e}`, 2000, "darkred");
+    });
 }
 function initParticleCollisions() {
     backgroundManager.clearAll();
@@ -115,7 +123,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                         initParticles();
                 }
                 else if (key === "`") {
-                    navigator.clipboard.writeText(seed + "");
+                    copySeed();
                 }
                 else if (key === "e") {
                     if (numCircles > 1000)
@@ -157,7 +165,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                     setSeed();
                 }
                 else if (key === "`") {
-                    navigator.clipboard.writeText(seed + "");
+                    copySeed();
                 }
             },
             keyUp(key) {
@@ -190,7 +198,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                     octaves = Math.max(1, octaves);
                 }
                 else if (key === "`") {
-                    navigator.clipboard.writeText(seed + "");
+                    copySeed();
                 }
             },
             keyUp(key) {
@@ -210,7 +218,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                     setSeed();
                 }
                 else if (key === "`") {
-                    navigator.clipboard.writeText(seed + "");
+                    copySeed();
                 }
             },
             keyUp(key) {
@@ -273,7 +281,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                     bridsonPoints = getPoints();
                 }
                 else if (key === "`") {
-                    navigator.clipboard.writeText(seed + "");
+                    copySeed();
                 }
                 else if (key === "e") {
                     let curVal = Telemetry.entries["bridson/grid-size"];
@@ -390,17 +398,27 @@ export function initBackground(ctx, currentBackgroundMode) {
                 else if (key === "c") {
                     if (Telemetry.entries["conways/paused"]) {
                         let text = exportGrid();
-                        navigator.clipboard.writeText(text);
+                        navigator.clipboard.writeText(text).then(() => {
+                            Notifications.notify(`Copied grid to clipboard`, 2000, "darkgreen");
+                        }, (e) => {
+                            Notifications.notify(`Copy no work: ${e}`, 2000, "darkred");
+                        });
                     }
                 }
                 else if (key === "v") {
                     if (Telemetry.entries["conways/paused"]) {
                         let text = await navigator.clipboard.readText();
-                        importGrid(text);
+                        let s = importGrid(text);
+                        if (!s) {
+                            Notifications.notify(`Failed to import grid from clipboard`, 2000, "darkred");
+                        }
+                        else {
+                            Notifications.notify(`Imported grid from clipboard`, 2000, "darkgreen");
+                        }
                     }
                 }
                 else if (key === "`") {
-                    navigator.clipboard.writeText(seed + "");
+                    copySeed();
                 }
                 else if (key === "b") {
                     if (Telemetry.entries["conways/paused"]) {
@@ -481,7 +499,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                     clearVisited();
                 }
                 else if (key === "`") {
-                    navigator.clipboard.writeText(seed + "");
+                    copySeed();
                 }
                 else if (key === "e") {
                     let curVal = Telemetry.entries["maze/interval"];

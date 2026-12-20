@@ -20,7 +20,6 @@ export class MaxHeap {
         this.heapify();
     }
 
-
     get(): number | undefined {
         return this.heap[1];
     }

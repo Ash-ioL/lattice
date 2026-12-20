@@ -41,7 +41,7 @@ cursorRadios[0].checked = true;
 backgroundRadios[0].checked = true;
 document.querySelectorAll('.cursor-radio-option').forEach(option => {
     option.addEventListener('mouseenter', () => {
-        Notifications.notify(`HOVERING: ${option.querySelector('input[type="radio"]').getAttribute("value")}`, 1000, "darkgreen");
+        Notifications.notify(`HOVERING: ${option.querySelector('input[type="radio"]').getAttribute("value")}`, 1000, "tan");
     });
 });
 cursorRadios.forEach(radio => {

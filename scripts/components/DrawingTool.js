@@ -158,7 +158,7 @@ export class DrawingTool {
         navigator.clipboard.writeText(this.rgbToHex(r, g, b)).then(() => {
             Notifications.notify(`Copied ${this.rgbToHex(r, g, b)} to clipboard`, 2000, "darkgreen");
         }).catch((err) => {
-            console.error('Copy no work: ', err);
+            Notifications.notify(`Copy no work: ${err}`, 2000, "darkred");
         });
     }
     circle(x, y, radius, primary = true) {

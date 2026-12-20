@@ -1,5 +1,5 @@
 export declare function exportGrid(): string;
-export declare function importGrid(s: string): void;
+export declare function importGrid(s: string): boolean;
 export declare function initGrid(): void;
 export declare function toggleAtMouse(): void;
 export declare function updateGridIfTime(): void;

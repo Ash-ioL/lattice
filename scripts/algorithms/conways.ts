@@ -1,6 +1,7 @@
 import { MouseUtil, RNG } from "../util.js";
 import { Telemetry } from "../telemetryManager.js";
 import { currentCursorMode, CursorMode } from "../main.js";
+import { Notifications } from "../notifications.js";
 
 let isLoading = false;
 
@@ -65,15 +66,13 @@ export function exportGrid(): string {
     return res;
 }
 
-export function importGrid(s: string) {
+export function importGrid(s: string): boolean {
     createGrid()
     grid = [];
     let n = s.length;
 
     if (n % cols !== 0 || n / cols !== Telemetry.entries["conways/size"]) {
-        initGrid();
-        alert("Grid code might be invalid for this confiugration of rows and columns. A random grid was generated instead.");
-        return;
+        return false;
     }
 
     while (s) {
@@ -81,6 +80,7 @@ export function importGrid(s: string) {
         grid.push(BigInt("0b" + row));
         s = s.slice(cols);
     }
+    return true;
 }
 
 export function initGrid() {
