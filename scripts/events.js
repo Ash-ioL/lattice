@@ -50,6 +50,8 @@ export function initMouseEvents(canvas) {
         MouseUtil.setPosition(event.clientX, event.clientY);
         currentMouseEvents.move();
         currentMouseEvents2.move();
+        // hold
+        mouseIsDown = (event.buttons & 1) === 1;
     });
     canvas.addEventListener("mousedown", (event) => {
         MouseUtil.setPosition(event.clientX, event.clientY);

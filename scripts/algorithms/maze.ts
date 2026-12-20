@@ -32,6 +32,7 @@ let prevTime = -1;
 
 const grid: Array<Array<MazeBox>> = [];
 const visited: Array<Array<boolean>> = [];
+const gScore: Array<Array<number>> = [];
 const from: Array<Array<number>> = []
 const pointers: Deque<number> = new Deque<number>();
 
@@ -39,7 +40,11 @@ const key: Key = {
     get(num: number) {
         const i = Math.floor(num / mazeWidth);
         const j = num % mazeWidth;
-        return -((mazeHeight - i) + (mazeWidth - j));
+        return -(
+            ((mazeHeight - i - 1) + 
+            (mazeWidth - j - 1)) +
+            (gScore[i]![j]!)
+        );
     }
 }
 
@@ -56,14 +61,17 @@ function compressIdx(i: number, j: number) {
 function makeMaze(weird: boolean = false): Array<Array<MazeBox>> {
     grid.length = 0;
     visited.length = 0;
+    gScore.length = 0;
     from.length = 0;
     for (let i = 0; i < mazeHeight; i++) {
         grid.push([]);
         visited.push([]);
+        gScore.push([]);
         from.push([]);
         for (let j = 0; j < mazeWidth; j++) {
             grid[i]!.push(new MazeBox(true, true));
             visited[i]!.push(false);
+            gScore[i]!.push(Infinity);
             from[i]!.push(-1);
         }
     }
@@ -77,6 +85,7 @@ function clearVisited() {
     for (let i = 0; i < mazeHeight; i++) {
         for (let j = 0; j < mazeWidth; j++) {
             visited[i]![j]! = false;
+            gScore[i]![j]! = Infinity;
             from[i]![j]! = -1;
         }
     }
@@ -90,6 +99,7 @@ function putInitPointer() {
     pQueue.push(0);
 
     visited[0]![0]! = true;
+    gScore[0]![0]! = 0;
 }
 
 function randPoint(): [number, number] {
@@ -224,11 +234,14 @@ function findEnd(): boolean {
                 (di === -1 && dj === 0 && !grid[i!]![j!]!.top)
             ) {
                 if (ni === mazeHeight - 1 && nj === mazeWidth - 1) {
+                    gScore[ni]![nj]! = gScore[i!]![j!]! + 1;
                     visited[ni]![nj]! = true;
                     from[ni]![nj] = idx2;
                     return true;
                 }
                 visited[ni]![nj]! = true;
+                gScore[ni]![nj]! = gScore[i!]![j!]! + 1;
+
                 from[ni]![nj]! = idx2;
                 if (mode === "DFS") {
                     pointers.push(compressIdx(ni, nj));
