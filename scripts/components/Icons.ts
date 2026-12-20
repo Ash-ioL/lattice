@@ -1,10 +1,13 @@
 import type { Supplier } from "./Supplier.js";
 
 export class Icons {
-    static metricContainer: HTMLDivElement = document.getElementById("metrics") as HTMLDivElement;
-    static controlsContainer: HTMLDivElement = document.getElementById("controls") as HTMLDivElement;
+    static backgroundMetricContainer: HTMLDivElement = document.getElementById("background-metrics") as HTMLDivElement;
+    static cursorMetricContainer: HTMLDivElement = document.getElementById("cursor-metrics") as HTMLDivElement;
+    static backgroundControlsContainer: HTMLDivElement = document.getElementById("background-controls") as HTMLDivElement;
+    static cursorControlsContainer: HTMLDivElement = document.getElementById("cursor-controls") as HTMLDivElement;
 
-    static metricList: Array<Metric<any>> = [];
+    static backgroundMetricList: Array<Metric<any>> = [];
+    static cursorMetricList: Array<Metric<any>> = [];
 
     static getA() {
         return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="A" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M24 41l8-19 8 19m-13-6h10" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
@@ -68,31 +71,55 @@ export class Icons {
         return div;
     }
 
-    static addMetric(key: string, value: Supplier<string>) {
+    static addBackgroundMetric(key: string, value: Supplier<string>) {
         let div: HTMLDivElement = document.createElement('div');
         div.classList.add('metric');
         div.innerHTML = `<label class="metric-label">${key}</label><p class="metric-value">${value()}</p>`;
         const instance = new Metric(value, div);
-        this.metricList.push(instance);
-        this.metricContainer.append(div);
+        this.backgroundMetricList.push(instance);
+        this.backgroundMetricContainer.append(div);
         return div;
     }
 
-    static clearControls() {
-        this.controlsContainer.innerHTML = '<h2 class="main-header">Bindings</h2>';
+    static addCursorMetric(key: string, value: Supplier<string>) {
+        let div: HTMLDivElement = document.createElement('div');
+        div.classList.add('metric');
+        div.innerHTML = `<label class="metric-label">${key}</label><p class="metric-value">${value()}</p>`;
+        const instance = new Metric(value, div);
+        this.cursorMetricList.push(instance);
+        this.cursorMetricContainer.append(div);
+        return div;
     }
 
-    static clearMetrics() {
-        this.metricContainer.innerHTML = '<h2 class="main-header">Telemetry</h2>';
-        this.metricList = [];
+    static clearBackgroundControls() {
+        this.backgroundControlsContainer.innerHTML = '<h2 class="mini-header">Background</h2>';
     }
 
-    static addControl(div: HTMLDivElement) {
-        this.controlsContainer.append(div);
+    static clearBackgroundMetrics() {
+        this.backgroundMetricContainer.innerHTML = '<h2 class="mini-header">Background</h2>';
+        this.backgroundMetricList = [];
+    }
+
+    static clearCursorMetrics() {
+        this.cursorMetricContainer.innerHTML = '<h2 class="mini-header">Cursor</h2>';
+        this.cursorMetricList = [];
+    }
+    static clearCursorControls() {
+        this.cursorControlsContainer.innerHTML = '<h2 class="mini-header">Cursor</h2>';
+    }
+
+    static addBackgroundControl(div: HTMLDivElement) {
+        this.backgroundControlsContainer.append(div);
+    }
+    static addCursorControl(div: HTMLDivElement) {
+        this.cursorControlsContainer.append(div);
     }
 
     static updateMetrics() {
-        for (const metric of this.metricList) {
+        for (const metric of this.backgroundMetricList) {
+            metric.update();
+        }
+        for (const metric of this.cursorMetricList) {
             metric.update();
         }
     }

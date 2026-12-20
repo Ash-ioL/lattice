@@ -27,8 +27,8 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
     let prevDx = -1;
 
     //if (currentCursorMode === CursorMode.Debug) {
-    Icons.addMetric("Brush Size Scale", () => "" + Math.floor(Telemetry.entries["cursor/size"] * 100) / 100);
-    Icons.addControl(
+    Icons.addCursorMetric("Brush Size Scale", () => "" + Math.floor(Telemetry.entries["cursor/size"] * 100) / 100);
+    Icons.addCursorControl(
         Icons.getControl(
             Icons.getScroll(),
             "Adjust Size"

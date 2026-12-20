@@ -1,8 +1,11 @@
 import type { Supplier } from "./Supplier.js";
 export declare class Icons {
-    static metricContainer: HTMLDivElement;
-    static controlsContainer: HTMLDivElement;
-    static metricList: Array<Metric<any>>;
+    static backgroundMetricContainer: HTMLDivElement;
+    static cursorMetricContainer: HTMLDivElement;
+    static backgroundControlsContainer: HTMLDivElement;
+    static cursorControlsContainer: HTMLDivElement;
+    static backgroundMetricList: Array<Metric<any>>;
+    static cursorMetricList: Array<Metric<any>>;
     static getA(): string;
     static getW(): string;
     static getS(): string;
@@ -22,10 +25,14 @@ export declare class Icons {
     static getLeft(): string;
     static getRight(): string;
     static getControl(icon: string, action: string): HTMLDivElement;
-    static addMetric(key: string, value: Supplier<string>): HTMLDivElement;
-    static clearControls(): void;
-    static clearMetrics(): void;
-    static addControl(div: HTMLDivElement): void;
+    static addBackgroundMetric(key: string, value: Supplier<string>): HTMLDivElement;
+    static addCursorMetric(key: string, value: Supplier<string>): HTMLDivElement;
+    static clearBackgroundControls(): void;
+    static clearBackgroundMetrics(): void;
+    static clearCursorMetrics(): void;
+    static clearCursorControls(): void;
+    static addBackgroundControl(div: HTMLDivElement): void;
+    static addCursorControl(div: HTMLDivElement): void;
     static updateMetrics(): void;
 }
 declare class Metric<T> {

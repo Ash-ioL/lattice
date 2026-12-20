@@ -119,6 +119,14 @@ span#title {
     font-weight: 600;
     margin: 0;
 }
+.bottom-margin {
+    margin-bottom: 20px;
+}
+.mini-header {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+}
 
 .radio-group {
     display: flex;
@@ -415,7 +423,7 @@ div.radio-group div.selections {
     }
 }
 
-#metrics {
+#background-metrics, #cursor-metrics {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -441,7 +449,7 @@ div.radio-group div.selections {
     }
 }
 
-#controls {
+#background-controls, #cursor-controls {
     display: flex;
     flex-direction: column;
     gap: 8px;

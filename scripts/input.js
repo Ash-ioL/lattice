@@ -186,8 +186,10 @@ export function resetBackgroundAndCursor(newBackgroundMode, newCursorMode) {
     resetKeyboardEvents2();
     setCurrentModes(newCursorMode, newBackgroundMode);
     setBackgroundColor(getBackgroundColor());
-    Icons.clearControls();
-    Icons.clearMetrics();
+    Icons.clearBackgroundControls();
+    Icons.clearCursorControls();
+    Icons.clearBackgroundMetrics();
+    Icons.clearCursorMetrics();
     initCursor(ctx, newCursorMode);
     initBackground(ctx, newBackgroundMode);
 }
@@ -198,8 +200,8 @@ export function resetCursor(newCursorMode) {
     resetKeyboardEvents2();
     setCurrentModes(newCursorMode, currentBackgroundMode);
     setBackgroundColor(getBackgroundColor());
-    // Icons.clearControls();
-    // Icons.clearMetrics();
+    Icons.clearCursorControls();
+    Icons.clearCursorMetrics();
     initCursor(ctx, newCursorMode);
 }
 function setBackgroundColor(color) {

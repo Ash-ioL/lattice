@@ -22,8 +22,8 @@ export function initCursor(ctx, currentCursorMode) {
     cursorModeVars.prevScroll = scrollY;
     let prevDx = -1;
     //if (currentCursorMode === CursorMode.Debug) {
-    Icons.addMetric("Brush Size Scale", () => "" + Math.floor(Telemetry.entries["cursor/size"] * 100) / 100);
-    Icons.addControl(Icons.getControl(Icons.getScroll(), "Adjust Size"));
+    Icons.addCursorMetric("Brush Size Scale", () => "" + Math.floor(Telemetry.entries["cursor/size"] * 100) / 100);
+    Icons.addCursorControl(Icons.getControl(Icons.getScroll(), "Adjust Size"));
     const newForeverEvent = {
         run() {
             let scrollScale = 10000; // bigger scale means finer

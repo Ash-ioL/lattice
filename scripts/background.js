@@ -91,12 +91,12 @@ export function initBackground(ctx, currentBackgroundMode) {
             initParticleCollisions();
         else if (currentBackgroundMode === BackgroundMode.Particles)
             initParticles();
-        Icons.addMetric("Seed", () => seed + "");
-        Icons.addMetric("# Circles", () => numCircles + "");
-        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
-        Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
-        Icons.addControl(Icons.getControl(Icons.getE(), "# Circles +(x) (Redraw)"));
-        Icons.addControl(Icons.getControl(Icons.getQ(), "# Circles -(x) (Redraw)"));
+        Icons.addBackgroundMetric("Seed", () => seed + "");
+        Icons.addBackgroundMetric("# Circles", () => numCircles + "");
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getE(), "# Circles +(x) (Redraw)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getQ(), "# Circles -(x) (Redraw)"));
         const newKeyboardEvents = {
             keyHold(keys) {
             },
@@ -146,9 +146,9 @@ export function initBackground(ctx, currentBackgroundMode) {
         setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.BFSIslands) {
-        Icons.addMetric("Seed", () => seed + "");
-        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
-        Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addBackgroundMetric("Seed", () => seed + "");
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
         const newKeyboardEvents = {
             keyHold(keys) {
             },
@@ -167,12 +167,12 @@ export function initBackground(ctx, currentBackgroundMode) {
     }
     else if (currentBackgroundMode === BackgroundMode.PerlinNoise || currentBackgroundMode === BackgroundMode.Map) {
         perlinGrid = getPerlinGrid(4);
-        Icons.addMetric("Seed", () => seed + "");
-        Icons.addMetric("Octaves", () => octaves + "");
-        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
-        Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
-        Icons.addControl(Icons.getControl(Icons.getE(), "Octaves +1 (Redraw)"));
-        Icons.addControl(Icons.getControl(Icons.getQ(), "Octaves -1 (Redraw)"));
+        Icons.addBackgroundMetric("Seed", () => seed + "");
+        Icons.addBackgroundMetric("Octaves", () => octaves + "");
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getE(), "Octaves +1 (Redraw)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getQ(), "Octaves -1 (Redraw)"));
         const newKeyboardEvents = {
             keyHold(keys) {
             },
@@ -199,9 +199,9 @@ export function initBackground(ctx, currentBackgroundMode) {
         setKeyboardEvents(newKeyboardEvents);
     }
     else if (currentBackgroundMode === BackgroundMode.CaveCarving) {
-        Icons.addMetric("Seed", () => seed + "");
-        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
-        Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addBackgroundMetric("Seed", () => seed + "");
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
         const newKeyboardEvents = {
             keyHold(keys) {
             },
@@ -245,25 +245,25 @@ export function initBackground(ctx, currentBackgroundMode) {
             }
         };
         setKeyboardEvents(newKeyboardEvents);
-        Icons.addMetric("Zoom", () => mandelbrotVars.zoom.toExponential(2) + "");
-        Icons.addMetric("X", () => mandelbrotVars.center[0]?.toExponential(2) + "");
-        Icons.addMetric("Y", () => mandelbrotVars.center[1]?.toExponential(2) + "");
-        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
-        Icons.addControl(Icons.getControl(Icons.getW(), "Up"));
-        Icons.addControl(Icons.getControl(Icons.getA(), "Left"));
-        Icons.addControl(Icons.getControl(Icons.getS(), "Down"));
-        Icons.addControl(Icons.getControl(Icons.getD(), "Right"));
+        Icons.addBackgroundMetric("Zoom", () => mandelbrotVars.zoom.toExponential(2) + "");
+        Icons.addBackgroundMetric("X", () => mandelbrotVars.center[0]?.toExponential(2) + "");
+        Icons.addBackgroundMetric("Y", () => mandelbrotVars.center[1]?.toExponential(2) + "");
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getW(), "Up"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getA(), "Left"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getS(), "Down"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getD(), "Right"));
     }
     else if (currentBackgroundMode === BackgroundMode.Bridson) {
         setSeed();
         RNG.setSeed(seed);
         bridsonPoints = getPoints();
-        Icons.addMetric("Seed", () => seed + "");
-        Icons.addMetric("Dot Frequency", () => Telemetry.entries["bridson/grid-size"] + "");
-        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
-        Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
-        Icons.addControl(Icons.getControl(Icons.getE(), "Grid Size +(x) (Redraw)"));
-        Icons.addControl(Icons.getControl(Icons.getQ(), "Grid Size -(x) (Redraw)"));
+        Icons.addBackgroundMetric("Seed", () => seed + "");
+        Icons.addBackgroundMetric("Dot Frequency", () => Telemetry.entries["bridson/grid-size"] + "");
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getE(), "Grid Size +(x) (Redraw)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getQ(), "Grid Size -(x) (Redraw)"));
         const newKeyboardEvents = {
             keyHold(keys) {
             },
@@ -307,23 +307,23 @@ export function initBackground(ctx, currentBackgroundMode) {
     }
     else if (currentBackgroundMode === BackgroundMode.Conways) {
         setSeed();
-        Icons.addMetric("Seed", () => seed + "");
-        Icons.addMetric("Rows", () => Telemetry.entries["conways/size"] + "");
-        Icons.addMetric("Interval (ms)", () => Telemetry.entries["conways/interval"] + "");
-        Icons.addMetric("Paused", () => Telemetry.entries["conways/paused"] ? "Yes" : "No");
-        Icons.addMetric("Auto Reset", () => Telemetry.entries["conways/autoReset"] ? "Yes" : "No");
-        Icons.addControl(Icons.getControl(Icons.getR(), "Redraw"));
-        Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
-        Icons.addControl(Icons.getControl(Icons.getE(), "Rows +(x) (Redraw)"));
-        Icons.addControl(Icons.getControl(Icons.getQ(), "Rows -(x) (Redraw)"));
-        Icons.addControl(Icons.getControl(Icons.getA(), "Interval -(x)"));
-        Icons.addControl(Icons.getControl(Icons.getD(), "Interval +(x)"));
-        Icons.addControl(Icons.getControl(Icons.get1(), "Pause/Resume"));
-        Icons.addControl(Icons.getControl(Icons.getLClick(), "Toggle Cell (Paused & Cursor=Pointer)"));
-        Icons.addControl(Icons.getControl(Icons.getC(), "Copy Grid (Paused)"));
-        Icons.addControl(Icons.getControl(Icons.getV(), "Paste Grid (Paused)"));
-        Icons.addControl(Icons.getControl(Icons.getB(), "Clear Grid (Paused)"));
-        Icons.addControl(Icons.getControl(Icons.getW(), "Toggle Auto Reset (Paused)"));
+        Icons.addBackgroundMetric("Seed", () => seed + "");
+        Icons.addBackgroundMetric("Rows", () => Telemetry.entries["conways/size"] + "");
+        Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["conways/interval"] + "");
+        Icons.addBackgroundMetric("Paused", () => Telemetry.entries["conways/paused"] ? "Yes" : "No");
+        Icons.addBackgroundMetric("Auto Reset", () => Telemetry.entries["conways/autoReset"] ? "Yes" : "No");
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Redraw"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getE(), "Rows +(x) (Redraw)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getQ(), "Rows -(x) (Redraw)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getA(), "Interval -(x)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getD(), "Interval +(x)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.get1(), "Pause/Resume"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getLClick(), "Toggle Cell (Paused & Cursor=Pointer)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getC(), "Copy Grid (Paused)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getV(), "Paste Grid (Paused)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getB(), "Clear Grid (Paused)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getW(), "Toggle Auto Reset (Paused)"));
         const newKeyboardEvents = {
             keyHold(keys) {
             },
@@ -572,21 +572,21 @@ export function initBackground(ctx, currentBackgroundMode) {
             },
         };
         setKeyboardEvents(newKeyboardEvents);
-        Icons.addMetric("Seed", () => seed + "");
-        Icons.addMetric("Interval (ms)", () => Telemetry.entries["maze/interval"] + "");
-        Icons.addMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
-        Icons.addMetric("Size", () => Telemetry.entries["maze/size"]);
-        Icons.addControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
-        Icons.addControl(Icons.getControl(Icons.getC(), "Reset Sim (1) / Redraw WEIRD (2)"));
-        Icons.addControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
-        Icons.addControl(Icons.getControl(Icons.getB(), "Sim BFS"));
-        Icons.addControl(Icons.getControl(Icons.getD(), "Sim DFS"));
-        Icons.addControl(Icons.getControl(Icons.get1(), "Sim 1-0 BFS"));
-        Icons.addControl(Icons.getControl(Icons.getA(), "Sim A*"));
-        Icons.addControl(Icons.getControl(Icons.getE(), "Interval +(x)"));
-        Icons.addControl(Icons.getControl(Icons.getQ(), "Interval -(x)"));
-        Icons.addControl(Icons.getControl(Icons.getW(), "Size +(x) (Redraw)"));
-        Icons.addControl(Icons.getControl(Icons.getS(), "Size -(x) (Redraw)"));
+        Icons.addBackgroundMetric("Seed", () => seed + "");
+        Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["maze/interval"] + "");
+        Icons.addBackgroundMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
+        Icons.addBackgroundMetric("Size", () => Telemetry.entries["maze/size"]);
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getC(), "Reset Sim (1) / Redraw WEIRD (2)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getB(), "Sim BFS"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getD(), "Sim DFS"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.get1(), "Sim 1-0 BFS"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getA(), "Sim A*"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getE(), "Interval +(x)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getQ(), "Interval -(x)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getW(), "Size +(x) (Redraw)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getS(), "Size -(x) (Redraw)"));
     }
 }
 export function drawBackground(canvas, ctx, currentBackgroundMode) {
