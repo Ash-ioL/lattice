@@ -125,6 +125,7 @@ export function initCursor(ctx, currentCursorMode) {
     }
 }
 export function drawCursor() {
+    drawingTool.putImageData();
     if (currentCursorMode == CursorMode.None) {
         // Nothing
     }
@@ -145,7 +146,6 @@ export function drawCursor() {
     else {
         cursorManager.drawAll(getPaintbrushPrimaryColor());
     }
-    drawingTool.putImageData();
 }
 export function switchCursor() {
     cursorModeVars.prevScroll = window.scrollY;
