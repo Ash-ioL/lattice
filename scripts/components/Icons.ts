@@ -42,6 +42,9 @@ export class Icons {
     static getC() {
         return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="C" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M39 25a9.5 9.5 0 1 0 0 13" fill="none" transform="translate(0 -2)"></path></g></g></svg>'
     }
+    static getG() {
+        return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="G" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="50" rx="12" fill="#24241e"></rect><rect x="6" y="5" width="52" height="48" rx="12" fill="#fffdf4"></rect><path d="M39 25c-5-6-15-3-15 6.5S34 44 40 38v-6h-7" fill="none" transform="translate(0 -2)"></path></g></g></svg>';
+    }
     static getLClick() {
         return '<svg class="control-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g id="Left-click" transform="translate(0 0)"><g stroke="#24241e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="5" width="34" height="53" rx="17" fill="#fffdf4"></rect><path d="M15 27v-5A17 17 0 0 1 32 5v22Z" fill="#d8ee75"></path><path d="M15 27h34"></path></g></g></svg>';
     }

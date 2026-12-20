@@ -7,5 +7,6 @@ export declare function isVisitedEmpty(): boolean;
 declare function traverseIfTime(): boolean;
 declare function drawMaze(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, primaryColor?: string, secondaryColor?: string): void;
 declare function setMode(modeStr: string): void;
-export { makeMaze, drawMaze, traverseIfTime, setMode, clearVisited, putInitPointer };
+declare function getMode(): string;
+export { makeMaze, drawMaze, traverseIfTime, setMode, getMode, clearVisited, putInitPointer };
 //# sourceMappingURL=maze.d.ts.map

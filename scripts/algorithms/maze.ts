@@ -4,6 +4,7 @@ import { Deque } from "../components/Deque.js";
 import { MaxHeap } from "../components/MaxHeap.js";
 import type { Key } from "../components/MaxHeap.js";
 import { MazeBox } from "../components/MazeBox.js";
+import type { Supplier } from "../components/Supplier.js";
 import { Telemetry } from "../telemetryManager.js";
 import { RNG } from "../util.js";
 
@@ -36,7 +37,7 @@ const gScore: Array<Array<number>> = [];
 const from: Array<Array<number>> = []
 const pointers: Deque<number> = new Deque<number>();
 
-const key: Key = {
+let key: Key = {
     get(num: number) {
         const i = Math.floor(num / mazeWidth);
         const j = num % mazeWidth;
@@ -48,7 +49,9 @@ const key: Key = {
     }
 }
 
-const pQueue: MaxHeap = new MaxHeap(null, key);
+const keySupplier: Supplier<Key> = () => key;
+
+const pQueue: MaxHeap = new MaxHeap(null, keySupplier);
 
 function expandIdx(i: number) {
     return [Math.floor(i / mazeWidth), i % mazeWidth];
@@ -207,7 +210,7 @@ export function isVisitedEmpty(): boolean {
 
 function findEnd(): boolean {
     let idx: number;
-    if (mode != "A*") {
+    if (mode !== "A*" && mode !== "GBFS") {
         if (pointers.isEmpty()) return true;
         idx = pointers.pop()!;
     } else {
@@ -253,7 +256,7 @@ function findEnd(): boolean {
                     } else {
                         pointers.pushleft(compressIdx(ni, nj));
                     }
-                } else if (mode === "A*") { 
+                } else if (mode === "A*" || mode === "GBFS") { 
                     pQueue.push(compressIdx(ni, nj));
                 }
             }
@@ -337,6 +340,33 @@ function drawMaze(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, prim
 
 function setMode(modeStr: string) {
     mode = modeStr;
+    if (mode === "A*") {
+        key = {
+            get(num: number) {
+                const i = Math.floor(num / mazeWidth);
+                const j = num % mazeWidth;
+                return -(
+                    ((mazeHeight - i - 1) + 
+                    (mazeWidth - j - 1)) +
+                    (gScore[i]![j]!)
+                );
+            }
+        }
+    } else if (mode === "GBFS") {
+        key = {
+            get(num: number) {
+                const i = Math.floor(num / mazeWidth);
+                const j = num % mazeWidth;
+                return -(
+                    ((mazeHeight - i - 1) + 
+                    (mazeWidth - j - 1))
+                );
+            }
+        }
+    }
+}
+function getMode() {
+    return mode;
 }
 
-export { makeMaze, drawMaze, traverseIfTime, setMode, clearVisited, putInitPointer };
+export { makeMaze, drawMaze, traverseIfTime, setMode, getMode, clearVisited, putInitPointer };

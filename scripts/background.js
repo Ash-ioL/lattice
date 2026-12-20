@@ -9,7 +9,7 @@ import { resetKeyboardEvents1, resetMouseEvents2, setKeyboardEvents, setMouseEve
 import { requestFrame } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
-import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty } from "./algorithms/maze.js";
+import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty, getMode } from "./algorithms/maze.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
 let numCircles = 50;
@@ -459,10 +459,16 @@ export function initBackground(ctx, currentBackgroundMode) {
                     setMode("1-0");
                 }
                 else if (key === "a") {
+                    setMode("A*");
                     clearVisited();
                     putInitPointer();
                     isTraversingMaze = true;
-                    setMode("A*");
+                }
+                else if (key === "g") {
+                    setMode("GBFS");
+                    clearVisited();
+                    putInitPointer();
+                    isTraversingMaze = true;
                 }
                 else if (key === "r") {
                     setMazeSize(Telemetry.entries["maze/size"]);
@@ -576,6 +582,7 @@ export function initBackground(ctx, currentBackgroundMode) {
         Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["maze/interval"] + "");
         Icons.addBackgroundMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
         Icons.addBackgroundMetric("Size", () => Telemetry.entries["maze/size"]);
+        Icons.addBackgroundMetric("Search Mode", () => getMode());
         Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getC(), "Reset Sim (1) / Redraw WEIRD (2)"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
@@ -583,6 +590,7 @@ export function initBackground(ctx, currentBackgroundMode) {
         Icons.addBackgroundControl(Icons.getControl(Icons.getD(), "Sim DFS"));
         Icons.addBackgroundControl(Icons.getControl(Icons.get1(), "Sim 1-0 BFS"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getA(), "Sim A*"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getG(), "Sim GBFS"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getE(), "Interval +(x)"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getQ(), "Interval -(x)"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getW(), "Size +(x) (Redraw)"));

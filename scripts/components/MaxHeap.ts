@@ -1,3 +1,5 @@
+import type { Supplier } from "./Supplier";
+
 export interface Key {
     get(num: number) : number;
 }
@@ -7,13 +9,14 @@ const defaultKey: Key = {
         return num;
     }
 }
+const defaultKeySup: Supplier<Key> = () => defaultKey;
 
 export class MaxHeap {
     private heap: number[];
-    private key: Key;
-    constructor(arr?: number[] | null , key? : Key) {
+    private key: Supplier<Key>;
+    constructor(arr?: number[] | null , key? : Supplier<Key>) {
         this.heap = arr ? [-1, ...arr] : [-1];
-        this.key = key ?? defaultKey
+        this.key = key ?? defaultKeySup
         this.heapify();
     }
 
@@ -41,7 +44,7 @@ export class MaxHeap {
     siftUp(i: number) {
         if (i === 1) return;
         let p = i >> 1;
-        if (this.key.get(this.heap[p]!) >= this.key.get(this.heap[i]!)) return;
+        if (this.key().get(this.heap[p]!) >= this.key().get(this.heap[i]!)) return;
         let t = this.heap[p]!;
         this.heap[p] = this.heap[i]!;
         this.heap[i] = t;
@@ -55,15 +58,15 @@ export class MaxHeap {
         let left = i << 1;
         let right = left + 1;
 
-        if (right >= n || this.key.get(this.heap[left]!) > this.key.get(this.heap[right]!)) {
-            if (this.key.get(this.heap[left]!) > this.key.get(this.heap[i]!)) {
+        if (right >= n || this.key().get(this.heap[left]!) > this.key().get(this.heap[right]!)) {
+            if (this.key().get(this.heap[left]!) > this.key().get(this.heap[i]!)) {
                 let t = this.heap[left]!;
                 this.heap[left] = this.heap[i]!;
                 this.heap[i] = t;
                 this.siftDown(left);
             }
         } else {
-            if (this.key.get(this.heap[right]!) > this.key.get(this.heap[i]!)) {
+            if (this.key().get(this.heap[right]!) > this.key().get(this.heap[i]!)) {
                 let t = this.heap[right]!;
                 this.heap[right] = this.heap[i]!;
                 this.heap[i] = t;

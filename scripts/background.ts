@@ -10,7 +10,7 @@ import { resetKeyboardEvents1, resetMouseEvents2, setKeyboardEvents, setMouseEve
 import { requestFrame, type BrotVars } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
-import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty } from "./algorithms/maze.js";
+import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty, getMode } from "./algorithms/maze.js";
 import type { MazeBox } from "./components/MazeBox.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
@@ -611,10 +611,15 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     isTraversingMaze = true;
                     setMode("1-0");
                 } else if (key === "a") {
+                    setMode("A*");
                     clearVisited();
                     putInitPointer();
                     isTraversingMaze = true;
-                    setMode("A*");
+                } else if (key === "g") {
+                    setMode("GBFS");
+                    clearVisited();
+                    putInitPointer();
+                    isTraversingMaze = true;
                 } else if (key === "r"){
                     setMazeSize(Telemetry.entries["maze/size"]);
                     if (isTraversingMaze === false) {
@@ -692,6 +697,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
         Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["maze/interval"] + "");
         Icons.addBackgroundMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
         Icons.addBackgroundMetric("Size", () => Telemetry.entries["maze/size"]);
+        Icons.addBackgroundMetric("Search Mode", () => getMode());
         Icons.addBackgroundControl(
             Icons.getControl(
                 Icons.getR(),
@@ -732,6 +738,12 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             Icons.getControl(
                 Icons.getA(),
                 "Sim A*"
+            )
+        )
+        Icons.addBackgroundControl(
+            Icons.getControl(
+                Icons.getG(),
+                "Sim GBFS"
             )
         )
         Icons.addBackgroundControl(

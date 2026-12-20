@@ -17,6 +17,7 @@ export declare class Icons {
     static getQ(): string;
     static getR(): string;
     static getC(): string;
+    static getG(): string;
     static getLClick(): string;
     static getV(): string;
     static getBackTick(): string;

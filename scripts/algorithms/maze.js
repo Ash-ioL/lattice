@@ -26,7 +26,7 @@ const visited = [];
 const gScore = [];
 const from = [];
 const pointers = new Deque();
-const key = {
+let key = {
     get(num) {
         const i = Math.floor(num / mazeWidth);
         const j = num % mazeWidth;
@@ -35,7 +35,8 @@ const key = {
             (gScore[i][j]));
     }
 };
-const pQueue = new MaxHeap(null, key);
+const keySupplier = () => key;
+const pQueue = new MaxHeap(null, keySupplier);
 function expandIdx(i) {
     return [Math.floor(i / mazeWidth), i % mazeWidth];
 }
@@ -182,7 +183,7 @@ export function isVisitedEmpty() {
 }
 function findEnd() {
     let idx;
-    if (mode != "A*") {
+    if (mode !== "A*" && mode !== "GBFS") {
         if (pointers.isEmpty())
             return true;
         idx = pointers.pop();
@@ -231,7 +232,7 @@ function findEnd() {
                         pointers.pushleft(compressIdx(ni, nj));
                     }
                 }
-                else if (mode === "A*") {
+                else if (mode === "A*" || mode === "GBFS") {
                     pQueue.push(compressIdx(ni, nj));
                 }
             }
@@ -316,6 +317,30 @@ function drawMaze(canvas, ctx, primaryColor = "white", secondaryColor = "white")
 }
 function setMode(modeStr) {
     mode = modeStr;
+    if (mode === "A*") {
+        key = {
+            get(num) {
+                const i = Math.floor(num / mazeWidth);
+                const j = num % mazeWidth;
+                return -(((mazeHeight - i - 1) +
+                    (mazeWidth - j - 1)) +
+                    (gScore[i][j]));
+            }
+        };
+    }
+    else if (mode === "GBFS") {
+        key = {
+            get(num) {
+                const i = Math.floor(num / mazeWidth);
+                const j = num % mazeWidth;
+                return -(((mazeHeight - i - 1) +
+                    (mazeWidth - j - 1)));
+            }
+        };
+    }
 }
-export { makeMaze, drawMaze, traverseIfTime, setMode, clearVisited, putInitPointer };
+function getMode() {
+    return mode;
+}
+export { makeMaze, drawMaze, traverseIfTime, setMode, getMode, clearVisited, putInitPointer };
 //# sourceMappingURL=maze.js.map
