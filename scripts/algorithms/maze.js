@@ -2,6 +2,7 @@
 import { Deque } from "../components/Deque.js";
 import { MaxHeap } from "../components/MaxHeap.js";
 import { MazeBox } from "../components/MazeBox.js";
+import { Notifications } from "../notifications.js";
 import { Telemetry } from "../telemetryManager.js";
 import { RNG } from "../util.js";
 // Perfect Maze - Every point has exactly one path tha tcan be reached form any other point, no loops
@@ -338,6 +339,7 @@ function setMode(modeStr) {
             }
         };
     }
+    Notifications.notify("Maze mode set to " + mode, 2000, "teal");
 }
 function getMode() {
     return mode;

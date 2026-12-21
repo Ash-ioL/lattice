@@ -5,6 +5,7 @@ import { MaxHeap } from "../components/MaxHeap.js";
 import type { Key } from "../components/MaxHeap.js";
 import { MazeBox } from "../components/MazeBox.js";
 import type { Supplier } from "../components/Supplier.js";
+import { Notifications } from "../notifications.js";
 import { Telemetry } from "../telemetryManager.js";
 import { RNG } from "../util.js";
 
@@ -364,6 +365,7 @@ function setMode(modeStr: string) {
             }
         }
     }
+    Notifications.notify("Maze mode set to " + mode, 2000, "teal");
 }
 function getMode() {
     return mode;

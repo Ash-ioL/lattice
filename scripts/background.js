@@ -430,7 +430,12 @@ export function initBackground(ctx, currentBackgroundMode) {
                 }
                 else if (key === "1") {
                     Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
-                    Notifications.notify("Paused!", 2000, "teal");
+                    if (Telemetry.entries["conways/paused"]) {
+                        Notifications.notify("Paused!", 2000, "teal");
+                    }
+                    else {
+                        Notifications.notify("Unpaused!", 2000, "teal");
+                    }
                 }
                 else if (key === "c") {
                     if (Telemetry.entries["conways/paused"]) {
@@ -493,6 +498,9 @@ export function initBackground(ctx, currentBackgroundMode) {
     else if (currentBackgroundMode === BackgroundMode.Maze) {
         setSeed();
         makeMaze();
+        clearVisited();
+        putInitPointer();
+        isTraversingMaze = false;
         const newKeyboardEvents = {
             keyHold(keys) {
             },

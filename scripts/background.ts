@@ -577,7 +577,11 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     Notifications.notify(`Increasing interval to ${Telemetry.entries["conways/interval"]}`, 2000, "darkviolet");
                 } else if (key === "1") {
                     Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
-                    Notifications.notify("Paused!", 2000, "teal");
+                    if (Telemetry.entries["conways/paused"]) {
+                        Notifications.notify("Paused!", 2000, "teal");
+                    } else {
+                        Notifications.notify("Unpaused!", 2000, "teal");
+                    }
                 } else if (key === "c") {
                     if (Telemetry.entries["conways/paused"]) {
                         let text = exportGrid();
@@ -637,6 +641,9 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
     } else if (currentBackgroundMode === BackgroundMode.Maze) {
         setSeed();
         makeMaze();
+        clearVisited();
+        putInitPointer();
+        isTraversingMaze = false;
         const newKeyboardEvents: KeyboardEvents = {
             keyHold(keys: Record<string, boolean | undefined>) {
             },
