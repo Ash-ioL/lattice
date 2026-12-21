@@ -69,3 +69,5 @@ export function cursorMover() {
         icon.style.cursor = "grab";
     }
 }
+
+let drawingToolBar: HTMLDivElement = document.getElementById("drawing-tool-bar") as HTMLDivElement;

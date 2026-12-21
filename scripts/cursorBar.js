@@ -62,4 +62,5 @@ export function cursorMover() {
         icon.style.cursor = "grab";
     }
 }
+let drawingToolBar = document.getElementById("drawing-tool-bar");
 //# sourceMappingURL=cursorBar.js.map
