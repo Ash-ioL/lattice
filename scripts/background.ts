@@ -191,6 +191,8 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     copySeed();
                 }
                 else if (key === "e") {
+                    if (numCircles === 5000) return;
+                    Notifications.notify(`Increasing number of circles to ${numCircles}`, 2000, "darkviolet");
                     if (numCircles > 1000) numCircles += 100;
                     else if (numCircles > 100) numCircles += 50;
                     else if (numCircles > 10) numCircles += 10;
@@ -198,6 +200,8 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     numCircles = Math.min(5000, numCircles);
                 }
                 else if (key === "q") {
+                    if (numCircles === 1) return;
+                    Notifications.notify(`Decreasing number of circles to ${numCircles}`, 2000, "darkviolet");
                     if (numCircles > 1000) numCircles -= 100;
                     else if (numCircles > 100) numCircles -= 50;
                     else if (numCircles > 10) numCircles -= 10;
@@ -230,6 +234,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             keyDown(key) {
                 if (key === "r") {
                     setSeed();
+                    Notifications.notify("Resetting!", 2000, "black");
                 }
                 else if (key === "`") {
                     copySeed();
@@ -274,12 +279,17 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 if (key === "r") {
                     setSeed()
                     perlinGrid = getPerlinGrid(octaves);
+                    Notifications.notify("Resetting!", 2000, "black");
                 } else if (key === "e") {
+                    if (octaves === 10) return;
                     octaves += 1
                     octaves = Math.min(10, octaves);
+                    Notifications.notify(`Increasing octaves to ${octaves}`, 2000, "darkviolet");
                 } else if (key === "q") {
+                    if (octaves === 1) return;
                     octaves -= 1
                     octaves = Math.max(1, octaves);
+                    Notifications.notify(`Decreasing octaves to ${octaves}`, 2000, "darkviolet");
                 } else if (key === "`") {
                     copySeed();
                 }
@@ -308,6 +318,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             keyDown(key) {
                 if (key === "r") {
                     setSeed();
+                    Notifications.notify("Resetting!", 2000, "black");
                 }
                 else if (key === "`") {
                     copySeed();
@@ -332,6 +343,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     mandelbrotVars.center[0] = 0;
                     mandelbrotVars.center[1] = 0;
                     mandelbrotVars.zoom = 2.25;
+                    Notifications.notify("Resetting!", 2000, "black");
                 }
             },
             keyUp(key: string) {
@@ -410,23 +422,28 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 if (key === "r") {
                     setSeed();
                     bridsonPoints = getPoints();
+                    Notifications.notify("Resetting!", 2000, "black");
                 }
                 else if (key === "`") {
                     copySeed();
                 } else if (key === "e") {
+                    if (Telemetry.entries["bridson/grid-size"] === 500) return;
                     let curVal = Telemetry.entries["bridson/grid-size"];
                     if (curVal < 15) Telemetry.entries["bridson/grid-size"] += 1;
                     else if (curVal < 80) Telemetry.entries["bridson/grid-size"] += 5;
                     else if (curVal < 200) Telemetry.entries["bridson/grid-size"] += 10;
                     else if (curVal < 500) Telemetry.entries["bridson/grid-size"] += 20;
-                    Telemetry.entries["bridson/grid-size"] = Math.max(2, Math.min(500, Telemetry.entries["bridson/grid-size"]));
+                    Telemetry.entries["bridson/grid-size"] = Math.min(500, Telemetry.entries["bridson/grid-size"]);
+                    Notifications.notify(`Increasing grid size to ${Telemetry.entries["bridson/grid-size"]}`, 2000, "darkviolet");
                 } else if (key === "q") {
+                    if (Telemetry.entries["bridson/grid-size"] === 2) return;
                     let curVal = Telemetry.entries["bridson/grid-size"];
                     if (curVal > 200) Telemetry.entries["bridson/grid-size"] -= 10;
                     else if (curVal > 80) Telemetry.entries["bridson/grid-size"] -= 5;
                     else if (curVal > 15) Telemetry.entries["bridson/grid-size"] -= 2;
                     else Telemetry.entries["bridson/grid-size"] -= 1;
-                    Telemetry.entries["bridson/grid-size"] = Math.max(2, Math.min(500, Telemetry.entries["bridson/grid-size"]));
+                    Telemetry.entries["bridson/grid-size"] = Math.max(2, Telemetry.entries["bridson/grid-size"]);
+                    Notifications.notify(`Decreasing grid size to ${Telemetry.entries["bridson/grid-size"]}`, 2000, "darkviolet");
                 }
             },
             keyUp(key) {
@@ -519,38 +536,48 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 if (key === "r") {
                     setSeed();
                     initGrid();
+                    Notifications.notify("Resetting!", 2000, "black");
                 } else if (key === "q") {
                     let size = Telemetry.entries["conways/size"];
+                    if (size === 3) return;
                     if (size < 15 && size > 2) Telemetry.entries["conways/size"] -= 1;
                     else if (size < 80) Telemetry.entries["conways/size"] -= 5;
                     else if (size < 200) Telemetry.entries["conways/size"] -= 10;
                     else Telemetry.entries["conways/size"] -= 20;
-                    Telemetry.entries["conways/size"] = Math.max(3, Math.min(300, Telemetry.entries["conways/size"]));
+                    Telemetry.entries["conways/size"] = Math.max(3, Telemetry.entries["conways/size"]);
+                    Notifications.notify(`Decreasing grid size to ${Telemetry.entries["conways/size"]}`, 2000, "darkviolet");
                 } else if (key === "e") {
                     let size = Telemetry.entries["conways/size"];
+                    if (size === 300) return;
                     if (size < 15) Telemetry.entries["conways/size"] += 1;
                     else if (size < 80) Telemetry.entries["conways/size"] += 5;
                     else if (size < 200) Telemetry.entries["conways/size"] += 10;
                     else Telemetry.entries["conways/size"] += 20;
-                    Telemetry.entries["conways/size"] = Math.max(3, Math.min(300, Telemetry.entries["conways/size"]));
+                    Telemetry.entries["conways/size"] = Math.min(300, Telemetry.entries["conways/size"]);
+                    Notifications.notify(`Increasing grid size to ${Telemetry.entries["conways/size"]}`, 2000, "darkviolet");
                 } else if (key === "a") {
                     let size = Telemetry.entries["conways/interval"];
+                    if (size === 0) return;
                     if (size < 15) Telemetry.entries["conways/interval"] -= 1;
                     else if (size < 80) Telemetry.entries["conways/interval"] -= 5;
                     else if (size < 200) Telemetry.entries["conways/interval"] -= 10;
                     else if (size < 1000) Telemetry.entries["conways/interval"] -= 20;
                     else Telemetry.entries["conways/interval"] -= 50;
                     Telemetry.entries["conways/interval"] = Math.max(0, Math.min(5000, Telemetry.entries["conways/interval"]));
+                    Notifications.notify(`Decreasing interval to ${Telemetry.entries["conways/interval"]}`, 2000, "darkviolet");
                 } else if (key === "d") {
                     let size = Telemetry.entries["conways/interval"];
+                    if (size === 5000) return;
                     if (size < 15) Telemetry.entries["conways/interval"] += 1;
                     else if (size < 80) Telemetry.entries["conways/interval"] += 5;
                     else if (size < 200) Telemetry.entries["conways/interval"] += 10;
                     else if (size < 1000) Telemetry.entries["conways/interval"] += 20;
                     else Telemetry.entries["conways/interval"] += 50;
                     Telemetry.entries["conways/interval"] = Math.max(0, Math.min(5000, Telemetry.entries["conways/interval"]));
+                    Notifications.notify(`Increasing interval to ${Telemetry.entries["conways/interval"]}`, 2000, "darkviolet");
                 } else if (key === "1") {
                     Telemetry.entries["conways/paused"] = !Telemetry.entries["conways/paused"];
+                    Notifications.notify("Paused!", 2000, "teal");
                 } else if (key === "c") {
                     if (Telemetry.entries["conways/paused"]) {
                         let text = exportGrid();
@@ -559,7 +586,6 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                         }, (e) => {
                             Notifications.notify(`Copy no work: ${e}`, 2000, "darkred");
                         });
-                        
                     }
                 } else if (key === "v") {
                     if (Telemetry.entries["conways/paused"]) {
@@ -577,8 +603,10 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     if (Telemetry.entries["conways/paused"]) {
                         clearGrid();
                     }
+                    Notifications.notify("Cleared grid!", 2000, "teal");
                 } else if (key === "w") {
                     Telemetry.entries["conways/autoReset"] = !Telemetry.entries["conways/autoReset"];
+                    Notifications.notify(`Auto Reset: ${Telemetry.entries["conways/autoReset"] ? "On" : "Off"}`, 2000, "teal");
                 }
             },
             keyUp(key) {
@@ -643,14 +671,18 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     if (isTraversingMaze === false) {
                         setSeed();
                         makeMaze();
+                        Notifications.notify("Resetting Animation!", 2000, "black");
+                        return;
                     }
                     isTraversingMaze = false;
                     putInitPointer();
                     clearVisited();
+                    Notifications.notify("Resetting Maze to Default Maze!", 2000, "black");
                 } else if (key === "`") {
                     copySeed();
                 } else if (key === "e") {
                     let curVal = Telemetry.entries["maze/interval"];
+                    if (curVal === 250) return;
                     if (curVal < 10) Telemetry.entries["maze/interval"] += 1;
                     else if (curVal < 20) Telemetry.entries["maze/interval"] += 2;
                     else if (curVal < 50) Telemetry.entries["maze/interval"] += 5;
@@ -660,7 +692,9 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (curVal < 1000) Telemetry.entries["maze/interval"] += 100;
                     else Telemetry.entries["maze/interval"] += 200;
                     Telemetry.entries["maze/interval"] = Math.min(250, Telemetry.entries["maze/interval"]);
+                    Notifications.notify("Increasing animation interval to " + Telemetry.entries["maze/interval"], 2000, "darkviolet");
                 } else if (key === "q") {
+                    if (Telemetry.entries["maze/interval"] === 0) return;
                     let curVal = Telemetry.entries["maze/interval"];
                     if (curVal <= 10) Telemetry.entries["maze/interval"] -= 1;
                     else if (curVal <= 20) Telemetry.entries["maze/interval"] -= 2;
@@ -671,8 +705,10 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (curVal <= 1000) Telemetry.entries["maze/interval"] -= 100;
                     else Telemetry.entries["maze/interval"] -= 200;
                     Telemetry.entries["maze/interval"] = Math.max(0, Telemetry.entries["maze/interval"]);
+                    Notifications.notify("Decreasing animation interval to " + Telemetry.entries["maze/interval"], 2000, "darkviolet");
                 } else if (key === "w") {
                     let curVal = Telemetry.entries["maze/size"];
+                    if (curVal === 3000) return;
                     if (curVal < 10) Telemetry.entries["maze/size"] += 1;
                     else if (curVal < 20) Telemetry.entries["maze/size"] += 2;
                     else if (curVal < 50) Telemetry.entries["maze/size"] += 5;
@@ -682,8 +718,10 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (curVal < 1000) Telemetry.entries["maze/size"] += 100;
                     else Telemetry.entries["maze/size"] += 200;
                     Telemetry.entries["maze/size"] = Math.min(3000, Telemetry.entries["maze/size"]);
+                    Notifications.notify("Increasing maze size to " + Telemetry.entries["maze/size"], 2000, "darkviolet");
                 } else if (key === "s") {
                     let curVal = Telemetry.entries["maze/size"];
+                    if (curVal === 2) return;
                     if (curVal <= 10) Telemetry.entries["maze/size"] -= 1;
                     else if (curVal <= 20) Telemetry.entries["maze/size"] -= 2;
                     else if (curVal <= 50) Telemetry.entries["maze/size"] -= 5;
@@ -693,18 +731,21 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (curVal <= 1000) Telemetry.entries["maze/size"] -= 100;
                     else Telemetry.entries["maze/size"] -= 200;
                     Telemetry.entries["maze/size"] = Math.max(2, Telemetry.entries["maze/size"]);
+                    Notifications.notify("Decreasing maze size to " + Telemetry.entries["maze/size"], 2000, "darkviolet");
                 } else if (key === "c") {
                     setMazeSize(Telemetry.entries["maze/size"]);
                     if (isTraversingMaze === false) {
                         setSeed();
+                        Notifications.notify("Resetting Animation!", 2000, "black");
                         makeMaze(true);
+                        return;
                     }
                     isTraversingMaze = false;
                     putInitPointer();
                     clearVisited();
+                    Notifications.notify("Resetting Maze to Weird Maze!", 2000, "black");
                 }
             },
-
             keyUp(key: string) {
             },
         }

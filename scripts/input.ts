@@ -214,11 +214,3 @@ export function resetCursor(newCursorMode: CursorMode) {
 function setBackgroundColor(color: string) {
     document.getElementById("whiteboard")!.style.background = color;
 }
-
-sfdsfsffdsfs
-
-gdfgs
-fdzfdsfsfsdjghjhgfjkldsjklf
-
-
-kljvds  fhngfgfh
