@@ -47,6 +47,8 @@ let paintbrushSecondary: HTMLInputElement = document.getElementById("paintbrush-
 (cursorRadios[0] as HTMLInputElement)!.checked = true;
 (backgroundRadios[0] as HTMLInputElement)!.checked = true;
 
+let drawingToolBar: HTMLDivElement = document.getElementById("drawing-tool-options") as HTMLDivElement;
+
 document.querySelectorAll('.cursor-radio-option').forEach(option => {
     option.addEventListener('mouseenter', () => {
         Notifications.notify(`HOVERING: ${option.querySelector('input[type="radio"]')!.getAttribute("value")}`, 1000, "tan");
@@ -68,7 +70,11 @@ backgroundRadios.forEach(radio => {
 export function readCursor() {
     let newCursorMode = CursorMode.None;
     let curVal: string = cursorRadios.find(radio => (radio as HTMLInputElement).checked)!.getAttribute("value")!;
-
+    if (curVal === "paintbrush") {
+        drawingToolBar.classList.add("show");
+    } else {
+        drawingToolBar.classList.remove("show");
+    }
     if (curVal === "none") {
         // Nothing
     } else if (curVal === "paintbrush") {

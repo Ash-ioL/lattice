@@ -23,7 +23,7 @@ body {
     height: 100dvh;
     font-family: 'Inter', Arial, sans-serif;
     color: white;
-    z-index: 100009090909;
+    z-index: 2;
     display: flex;
     flex-direction: row;
     gap: 1vw;
@@ -148,7 +148,7 @@ span#title {
     cursor: pointer;
 }
 
-input[type="radio"] {
+input[type="radio"], input[type="checkbox"] {
     width: 15px;
     height: 15px;
     margin: 5px 0;
@@ -160,7 +160,7 @@ input[type="radio"] {
 input[type="search"]::-webkit-search-cancel-button:hover {
     cursor: pointer;
 }
-.radio-option:has(input[type="radio"]:checked) {
+.radio-option:has(input[type="radio"]:checked), .radio-option:has(input[type="checkbox"]:checked) {
     outline: 2px solid rgb(77, 77, 179);
     border-radius: 100000px;
 }
@@ -248,38 +248,29 @@ div.radio-group div.selections {
     scrollbar-color: #ffffff #010101; 
 }
 
-#loading-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    z-index: 9999;
-}
 
 #cursor-options {
     position: fixed;
-    height: 3rem;
-    z-index: 100000000;
+    height: 48px;
+    z-index: 3;
     display: flex;
     flex-direction: row;
     gap: 0;
     align-items: center;
     background-color: #5a5a5a;
     border-radius: 1000000px;
-    padding: 0.5rem 0;
-    overflow: hidden;
+    padding: 8px 0;
+    /* overflow: hidden; */
     transition: gap 0.4s ease, padding 0.4s ease;
 
     &.open {
-        gap: 0.1rem;
+        gap: 1.6px;
         padding-right: 2rem;
     }
 
     & #pencil-icon {
-        width: 3rem;
-        padding: 0.5rem;
+        width: 48px;
+        padding: 8px;
         height: auto;
         background-color: transparent;
         aspect-ratio: 1 / 1;
@@ -304,17 +295,18 @@ div.radio-group div.selections {
         height: 100%;
         max-width: 0;
         opacity: 0;
-        overflow: hidden;
+        /* overflow: hidden; */
         white-space: nowrap; 
         pointer-events: none; 
         transition: max-width 0.4s ease, opacity 0.3s ease;
 
         & #cursor-radios {
+            z-index: 1;
             display: flex;
             align-items: center;
             flex-direction: row;
             height: 100%;
-            padding: 0 0rem;
+            padding: 0 0;
             margin: 0;
             overflow: hidden !important;
 
@@ -326,10 +318,10 @@ div.radio-group div.selections {
             & .selections {
                 display: flex;
                 flex-direction: row;
-                gap: 0.5rem;
+                gap: 8px;
                 height: 100%;
                 align-items: center;
-                padding: 0 0.5rem;
+                padding: 0 8px;
                 margin: 0;
                 box-sizing: border-box;
                 overflow: hidden;
@@ -341,7 +333,7 @@ div.radio-group div.selections {
                     height: 88%;
                     width: auto;
                     aspect-ratio: 1 / 1;
-                    padding: 0.5rem 0.5rem;
+                    padding: 8px 8px;
                     margin: 0;
                     box-sizing: border-box;
                     cursor: pointer;
@@ -358,7 +350,7 @@ div.radio-group div.selections {
                         aspect-ratio: 1 / 1;
                     }
 
-                    &:has(input[type="radio"]:checked) {
+                    &:has(input[type="radio"]:checked), &:has(input[type="checkbox"]:checked) {
                         outline: 2px solid rgb(255, 255, 255);
                     }
                 }
@@ -375,12 +367,11 @@ div.radio-group div.selections {
                 height: 88%;
                 width: auto;
                 aspect-ratio: 1 / 1;
-                padding: 0.5rem 0.5rem;
+                padding: 8px 8px;
                 margin: 0;
                 box-sizing: border-box;
                 cursor: pointer;
                 transition: background-color 0.2s ease;
-                
                 & input[type="color"] {
                     width: 40px;
                     height: 40px;
@@ -417,7 +408,7 @@ div.radio-group div.selections {
     }
 
     &.open #expanded-cursor-options {
-        max-width: 70rem;
+        max-width: 1120px;
         opacity: 1;
         pointer-events: auto;
     }
@@ -527,45 +518,67 @@ div.radio-group div.selections {
 }
 
 #drawing-tool-options {
-    display: none;
-    flex-direction: column;
-    gap: 8px;
-    position: fixed;
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    position: absolute;
+    bottom: 0;
+    transform: translateY(0) translateX(55px);
+    background-color: rgb(41, 41, 41);
+    border-radius: 10px;
+    padding: 5px;
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+
 
     & .radio-option {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 100%;
-        height: 100%;
+        padding: 0;
+        height: 40px;
+        aspect-ratio: 1 / 1;
         background-color: rgb(41, 41, 41);
-        border-radius: 4px;
+        border-radius: 10px;
         cursor: pointer;
         transition: background-color 0.2s ease;
 
         &:hover {
-            background-color: red;
+            background-color: rgba(255, 255, 255, 0.1);
         }
 
         & svg {
-            width: 60px;
-            height: 60px;
+            width: 70%;
+            height: auto;
             aspect-ratio: 1 / 1;
         }
 
         &:has(input[name="erase"]) {
             input {
+                display: none;
+            }
+            margin-left: 10px;
+            position: relative;
+            &:before {
+                content: '';
                 position: absolute;
-                opacity: 0;
-                width: 100%;
-                height: 100%;
-                margin: 0;
-                cursor: pointer;
+                left: -7px;
+                width: 3px;
+                border-radius: 100000px;
+                height: 70%;
+                background-color: rgb(255, 255, 255);
+                user-select: none;
+                pointer-events: none;
+                
+                /* transform: translateX(-50%)  */
             }
         }
     }
 }
 
 #drawing-tool-options.show {
-    display: flex;
+    transform: translateY(100%) translateX(55px);
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
 }

@@ -70,4 +70,5 @@ export function cursorMover() {
     }
 }
 
-let drawingToolBar: HTMLDivElement = document.getElementById("drawing-tool-bar") as HTMLDivElement;
+
+
