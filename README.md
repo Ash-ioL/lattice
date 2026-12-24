@@ -10,9 +10,11 @@ Hi! This project stems from my interest to learn to use a modern rendering tool 
 
 NOTE: **SOME OF THE ALGORITHMS LIKE PERLIN NOISE ARE COMPUTATIONALLY HEAVY SO IT'S NORMAL IF IT TAKES A COUPLE SECONDS TO INTIALIZE**
 
-## How To Test
+## Report Bugs
 
-Scroll down to versions section for different instructions for different checkpoints/weeks. 
+Bug Report Forms: [forms.gle/XKHftqe2zWnnmZyv7](https://forms.gle/XKHftqe2zWnnmZyv7)
+
+Reporting bugs really helps me improve my project and is greatly appreciated.
 
 ## Tech Stack
 
