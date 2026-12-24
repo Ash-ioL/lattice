@@ -3,11 +3,18 @@ import { Notifications } from "../notifications.js";
 import { Telemetry } from "../telemetryManager.js";
 import { MouseUtil } from "../util.js";
 import { Deque } from "./Deque.js";
+let options = document.getElementById("drawing-tool-options");
 export class DrawingStates {
     static Idle = "idle";
     static Drawing = "drawing";
     static Filling = "filling";
     static EyeDropping = "eye-dropping";
+}
+export class ToggleStates {
+    static Erasing = "erasing";
+    static NotErasing = "not erasing";
+    static Mirroring = "mirroring";
+    static NotMirroring = "not mirroring";
 }
 export class DrawingTool {
     canvas;
@@ -18,6 +25,9 @@ export class DrawingTool {
     hiddenCanvas;
     hiddenCtx;
     state = DrawingStates.Idle;
+    erasing = false;
+    mirroring = false;
+    mirrorCnt = 1;
     constructor(canvas, ctx) {
         this.canvas = canvas;
         this.ctx = ctx;
@@ -27,6 +37,13 @@ export class DrawingTool {
         this.hiddenCanvas.width = canvas.width;
         this.hiddenCanvas.height = canvas.height;
         this.hiddenCtx = this.hiddenCanvas.getContext("2d");
+        options.addEventListener("change", () => {
+            this.setStates();
+        });
+        this.setStates();
+    }
+    getMirrorSides() {
+        return this.mirrorCnt;
     }
     getState() {
         return this.state;
@@ -37,8 +54,6 @@ export class DrawingTool {
     newSize() {
         let w = window.innerWidth;
         let h = window.innerHeight;
-        this.canvas.width = w;
-        this.canvas.height = h;
         this.hiddenCanvas.width = w;
         this.hiddenCanvas.height = h;
         let newBoard = this.ctx.getImageData(0, 0, w, h);
@@ -70,14 +85,14 @@ export class DrawingTool {
             return;
         this.stroke.push(y * this.canvas.width + x);
     }
-    fill(x = MouseUtil.x(), y = MouseUtil.y(), primary = true) {
+    fill(erasing = false, x = MouseUtil.x(), y = MouseUtil.y(), primary = true) {
         if (x === undefined || y === undefined)
             return;
         let colorHex = primary ? getPaintbrushPrimaryColor() : getPaintbrushSecondaryColor();
         let r = parseInt(colorHex.slice(1, 3), 16);
         let g = parseInt(colorHex.slice(3, 5), 16);
         let b = parseInt(colorHex.slice(5, 7), 16);
-        let a = 255;
+        let a = erasing ? 0 : 255;
         let pointers = [];
         pointers.push(y * this.canvas.width + x);
         let batch = [];
@@ -161,7 +176,7 @@ export class DrawingTool {
             Notifications.notify(`Copy no work: ${err}`, 2000, "darkred");
         });
     }
-    circle(x, y, radius, primary = true) {
+    circle(x, y, radius, primary = true, erasing = false) {
         radius = Math.ceil(radius);
         let somethingChanged = false;
         for (let i = y - radius; i <= y + radius; i++) {
@@ -175,7 +190,7 @@ export class DrawingTool {
                 let r = parseInt(colorHex.slice(1, 3), 16);
                 let g = parseInt(colorHex.slice(3, 5), 16);
                 let b = parseInt(colorHex.slice(5, 7), 16);
-                let a = 255;
+                let a = erasing ? 0 : 255;
                 if (dx * dx + dy * dy <= radius * radius) {
                     let compressed = i * this.canvas.width + j;
                     this.board.data[compressed * 4] = r;
@@ -187,7 +202,7 @@ export class DrawingTool {
             }
         }
     }
-    finishStroke(size) {
+    finishStroke(size, erasing = false) {
         let dt;
         if (this.prevTime == -1) {
             let currentTime = performance.now();
@@ -224,9 +239,40 @@ export class DrawingTool {
                     r -= r * 0.5;
                 }
                 r = Math.max(1, r);
-                this.circle(x, y, r);
+                if (!this.mirroring) {
+                    this.circle(x, y, r, true, erasing);
+                }
+                else {
+                    let secAngle = Math.PI * 2 / this.mirrorCnt;
+                    let [mag, theta] = this.getPolar(x, y);
+                    for (let i = 0; i < this.mirrorCnt; i++) {
+                        let ntheta = theta + i * secAngle;
+                        let [nx, ny] = this.getCartesian(mag, ntheta);
+                        nx = Math.max(0, Math.min(this.hiddenCanvas.width - 1, nx));
+                        ny = Math.max(0, Math.min(this.hiddenCanvas.height - 1, ny));
+                        this.circle(nx, ny, r, true, erasing);
+                    }
+                }
             }
         }
+    }
+    getCartesian(mag, theta) {
+        let w = this.hiddenCanvas.width;
+        let h = this.hiddenCanvas.height;
+        let center = [Math.floor(w / 2), Math.floor(h / 2)];
+        let dx = mag * Math.cos(theta);
+        let dy = mag * Math.sin(theta);
+        return [Math.round(center[0] + dx), Math.round(center[1] + dy)];
+    }
+    getPolar(x, y) {
+        let w = this.hiddenCanvas.width;
+        let h = this.hiddenCanvas.height;
+        let center = [Math.floor(w / 2), Math.floor(h / 2)];
+        let dx = x - center[0];
+        let dy = y - center[1];
+        let mag = Math.hypot(dx, dy);
+        let theta = Math.atan2(dy, dx);
+        return [mag, theta];
     }
     clearStroke() {
         this.stroke.clear();
@@ -244,32 +290,76 @@ export class DrawingTool {
         }
         return false;
     }
+    clearBoard() {
+        for (let i = 0; i < this.board.data.length; i++) {
+            this.board.data[i] = 0;
+        }
+    }
     putImageData() {
         this.hiddenCtx.putImageData(this.board, 0, 0);
         this.ctx.drawImage(this.hiddenCanvas, 0, 0);
+    }
+    setStates() {
+        const selectedTool = document.querySelector('input[name="drawing"]:checked').value;
+        if (selectedTool === "pencil") {
+            this.state = DrawingStates.Drawing;
+        }
+        else if (selectedTool === "color-picker") {
+            this.state = DrawingStates.EyeDropping;
+        }
+        else if (selectedTool === "fill") {
+            this.state = DrawingStates.Filling;
+        }
+        else {
+            this.state = DrawingStates.Idle;
+        }
+        const erasing = document.getElementById("eraser-checkbox").checked;
+        const mirror = document.getElementById("mirror-checkbox").checked;
+        this.erasing = erasing;
+        this.mirroring = mirror;
     }
     // public putImageData() {
     //     this.ctx.putImageData(this.board, 0, 0);
     //     //console.log("putImageData called");
     // }
-    mouseDown() {
-        if (this.state === DrawingStates.EyeDropping) {
-            this.eyeDrop();
-        }
-        else if (this.state === DrawingStates.Filling) {
-            this.fill();
-        }
-    }
     mouseMove() {
     }
     mouseHold() {
         if (this.state === DrawingStates.Drawing) {
             this.recordStrokePoint();
+            this.finishStroke(Telemetry.entries["cursor/size"] * 50, this.erasing);
         }
     }
     mouseUp() {
         if (this.state === DrawingStates.Drawing) {
-            this.finishStroke(Telemetry.entries["cursor/size"] * 50);
+            this.clearStroke();
+        }
+    }
+    mouseClick() {
+        if (this.state === DrawingStates.EyeDropping) {
+            this.eyeDrop();
+        }
+        else if (this.state === DrawingStates.Filling) {
+            this.fill(this.erasing);
+        }
+    }
+    keyPress(key) {
+        if (this.mirroring) {
+            if (key === "ArrowUp") {
+                if (this.mirrorCnt == 16)
+                    return;
+                this.mirrorCnt++;
+                Notifications.notify("Mirror sides increased!");
+            }
+            else if (key === "ArrowDown") {
+                if (this.mirrorCnt == 1)
+                    return;
+                this.mirrorCnt--;
+                Notifications.notify("Mirror sides decreased!");
+            }
+        }
+        if (key === "r") {
+            this.clearBoard();
         }
     }
 }

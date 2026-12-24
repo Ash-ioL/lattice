@@ -4,11 +4,19 @@ import { Telemetry } from "../telemetryManager.js";
 import { MouseUtil } from "../util.js";
 import { Deque } from "./Deque.js";
 
+let options: HTMLElement = document.getElementById("drawing-tool-options") as HTMLElement;
 export class DrawingStates {
     static Idle = "idle";
     static Drawing = "drawing";
     static Filling = "filling";
     static EyeDropping = "eye-dropping";
+}
+
+export class ToggleStates {
+    static Erasing = "erasing";
+    static NotErasing = "not erasing";
+    static Mirroring = "mirroring";
+    static NotMirroring = "not mirroring";
 }
 
 export class DrawingTool {
@@ -20,6 +28,9 @@ export class DrawingTool {
     private hiddenCanvas: HTMLCanvasElement;
     private hiddenCtx: CanvasRenderingContext2D;
     private state: string = DrawingStates.Idle;
+    private erasing = false;
+    private mirroring = false;
+    private mirrorCnt: number = 1;
 
 
     constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
@@ -31,6 +42,14 @@ export class DrawingTool {
         this.hiddenCanvas.width = canvas.width;
         this.hiddenCanvas.height = canvas.height;
         this.hiddenCtx = this.hiddenCanvas.getContext("2d")!;
+        options.addEventListener("change", () => {
+            this.setStates();
+        })
+        this.setStates();
+    }
+
+    public getMirrorSides() {
+        return this.mirrorCnt;
     }
 
     public getState(): string {
@@ -44,8 +63,6 @@ export class DrawingTool {
     public newSize() {
         let w = window.innerWidth;
         let h = window.innerHeight;
-        this.canvas.width = w;
-        this.canvas.height = h;
         this.hiddenCanvas.width = w;
         this.hiddenCanvas.height = h;
         let newBoard = this.ctx.getImageData(0, 0, w, h);
@@ -80,13 +97,13 @@ export class DrawingTool {
         this.stroke.push(y * this.canvas.width + x);
     }
 
-    public fill(x: number = MouseUtil.x()!, y: number = MouseUtil.y()!, primary: boolean = true) {
+    public fill(erasing: boolean = false, x: number = MouseUtil.x()!, y: number = MouseUtil.y()!, primary: boolean = true) {
         if (x === undefined || y === undefined) return;
         let colorHex = primary ? getPaintbrushPrimaryColor() : getPaintbrushSecondaryColor();
         let r = parseInt(colorHex.slice(1, 3), 16);
         let g = parseInt(colorHex.slice(3, 5), 16);
         let b = parseInt(colorHex.slice(5, 7), 16);
-        let a = 255;
+        let a = erasing ? 0 : 255;
         let pointers: number[] = [];
         pointers.push(y * this.canvas.width + x);
         let batch: number[] = [];
@@ -187,7 +204,7 @@ export class DrawingTool {
         });
     }
 
-    public circle(x: number, y: number, radius: number, primary: boolean = true) {
+    public circle(x: number, y: number, radius: number, primary: boolean = true, erasing: boolean = false) {
         radius = Math.ceil(radius);
         let somethingChanged = false;
         for (let i = y - radius; i <= y + radius; i++) {
@@ -201,7 +218,7 @@ export class DrawingTool {
                 let r = parseInt(colorHex.slice(1, 3), 16);
                 let g = parseInt(colorHex.slice(3, 5), 16);
                 let b = parseInt(colorHex.slice(5, 7), 16);
-                let a = 255;
+                let a = erasing ? 0 : 255;
                 if (dx * dx + dy * dy <= radius * radius) {
                     let compressed = i * this.canvas.width + j;
                     this.board.data[compressed * 4] = r;
@@ -214,7 +231,7 @@ export class DrawingTool {
         }
     }
 
-    public finishStroke(size: number) {
+    public finishStroke(size: number, erasing: boolean = false) {
         let dt;
         if (this.prevTime == -1) {
             let currentTime = performance.now();
@@ -249,9 +266,46 @@ export class DrawingTool {
                     r -= r * 0.5;
                 }
                 r = Math.max(1, r);
-                this.circle(x, y, r);
+
+                if (!this.mirroring) {
+                    this.circle(x, y, r, true, erasing);
+                } else {
+                    let secAngle = Math.PI * 2 / this.mirrorCnt;
+                    let [mag, theta] = this.getPolar(x, y);
+                    for (let i = 0; i < this.mirrorCnt; i++) {
+                        let ntheta = theta + i*secAngle;
+                        let [nx, ny] = this.getCartesian(mag, ntheta);
+                        nx = Math.max(0, Math.min(this.hiddenCanvas.width - 1, nx));
+                        ny = Math.max(0, Math.min(this.hiddenCanvas.height - 1, ny));
+                        this.circle(nx, ny, r, true, erasing);
+                    }
+                }
             }
         }
+    }
+
+    public getCartesian(mag: number, theta: number): [number, number] {
+        let w = this.hiddenCanvas.width;
+        let h = this.hiddenCanvas.height;
+
+        let center = [Math.floor(w/2), Math.floor(h/2)];
+        let dx = mag * Math.cos(theta);
+        let dy = mag * Math.sin(theta);
+        return [Math.round(center[0]! + dx), Math.round(center[1]! + dy)];
+    }
+
+    public getPolar(x: number, y: number): [number, number] {
+        let w = this.hiddenCanvas.width;
+        let h = this.hiddenCanvas.height;
+
+        let center = [Math.floor(w/2), Math.floor(h/2)];
+        let dx = x - center[0]!;
+        let dy = y - center[1]!;
+
+        let mag = Math.hypot(dx, dy);
+        let theta = Math.atan2(dy, dx);
+
+        return [mag, theta];
     }
 
     public clearStroke() {
@@ -273,10 +327,35 @@ export class DrawingTool {
         return false;
     }
 
+    public clearBoard() {
+        for (let i = 0; i < this.board.data.length; i++) {
+            this.board.data[i] = 0;
+        }
+    }
+
 
     public putImageData() {
         this.hiddenCtx.putImageData(this.board, 0, 0);
         this.ctx.drawImage(this.hiddenCanvas, 0, 0);
+    }
+
+    public setStates() {
+        const selectedTool = (document.querySelector('input[name="drawing"]:checked') as HTMLInputElement).value;
+        if (selectedTool === "pencil") {
+            this.state = DrawingStates.Drawing;
+        } else if (selectedTool === "color-picker") {
+            this.state = DrawingStates.EyeDropping;
+        } else if (selectedTool === "fill") {
+            this.state = DrawingStates.Filling;
+        } else {
+            this.state = DrawingStates.Idle;
+        }
+
+        const erasing = (document.getElementById("eraser-checkbox") as HTMLInputElement).checked;
+        const mirror = (document.getElementById("mirror-checkbox") as HTMLInputElement).checked;
+
+        this.erasing = erasing;
+        this.mirroring = mirror;
     }
 
     // public putImageData() {
@@ -284,13 +363,6 @@ export class DrawingTool {
     //     //console.log("putImageData called");
     // }
 
-    public mouseDown() {
-        if (this.state === DrawingStates.EyeDropping) {
-            this.eyeDrop();
-        } else if (this.state === DrawingStates.Filling) {
-            this.fill();
-        }
-    }
 
     public mouseMove() {
         
@@ -299,12 +371,38 @@ export class DrawingTool {
     public mouseHold() {
         if (this.state === DrawingStates.Drawing) {
             this.recordStrokePoint();
+            this.finishStroke(Telemetry.entries["cursor/size"] * 50, this.erasing);
         }
     }
 
     public mouseUp() {
         if (this.state === DrawingStates.Drawing) {
-            this.finishStroke(Telemetry.entries["cursor/size"] * 50);
+            this.clearStroke();
+        }
+    }
+
+    public mouseClick() {
+        if (this.state === DrawingStates.EyeDropping) {
+            this.eyeDrop();
+        } else if (this.state === DrawingStates.Filling) {
+            this.fill(this.erasing);
+        }
+    }
+
+    public keyPress(key: string) {
+        if (this.mirroring) {
+            if (key === "ArrowUp") {
+                if (this.mirrorCnt == 16) return;
+                this.mirrorCnt++;
+                Notifications.notify("Mirror sides increased!");
+            } else if (key === "ArrowDown") {
+                if (this.mirrorCnt == 1) return;
+                this.mirrorCnt--;
+                Notifications.notify("Mirror sides decreased!")
+            }
+        }
+        if (key === "r") {
+            this.clearBoard();
         }
     }
 }

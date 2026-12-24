@@ -20,7 +20,7 @@
             <div id="cursor-radios" class="radio-group">
                 <div class="selections">
                     <label class="radio-option cursor-radio-option">
-                        <input type="radio" name="cursor" value="none">
+                        <input type="radio" name="cursor" value="none" checked>
                         <svg class="cursor-icon"width="186" height="223" viewBox="0 0 186 223" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.799072 1.18503L185.285 132.927L175.545 157.033L140.672 157.859L140.671 157.859L105.695 158.685L79.7991 221.685H53.7991L0.799072 1.18503Z" fill="white"/>
                             <path d="M140.672 157.859L175.545 157.033L185.285 132.927L0.799072 1.18503L53.7991 221.685H79.7991L105.695 158.685L140.671 157.859M105.695 158.685C119.383 158.424 130.079 158.142 140.671 157.859L140.672 157.859C151.264 157.577 161.856 157.294 175.545 157.033" stroke="white"/>
@@ -73,7 +73,7 @@
             </div>
             <div id="drawing-tool-options" class="show">
                 <label class="radio-option">
-                    <input type="radio" name="drawing" value="pencil">
+                    <input type="radio" name="drawing" value="pencil" checked>
                     <svg width="475" height="475" viewBox="0 0 475 475" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <mask id="stroke0_678_15" fill="white">
                         <path d="M58.864 324.692L323.972 59.5838L415.047 152.797L149.939 417.905L47.678 428.022L58.864 324.692Z"/>
@@ -100,14 +100,14 @@
                     </svg>
                 </label>
                 <label class="radio-option">
-                    <input type="checkbox" name="erase">
+                    <input type="checkbox" name="erase" id="eraser-checkbox">
                     <svg width="432" height="432" viewBox="0 0 432 432" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M377.999 377.999H143.999C139.252 378.01 134.55 377.082 130.164 375.269C125.777 373.455 121.792 370.792 118.439 367.433L46.5469 295.451C39.7979 288.7 36.0066 279.545 36.0066 269.999C36.0066 260.453 39.7979 251.298 46.5469 244.547L226.547 64.5471C229.89 61.2027 233.859 58.5496 238.228 56.7395C242.597 54.9295 247.279 53.9978 252.008 53.9978C256.737 53.9978 261.419 54.9295 265.788 56.7395C270.157 58.5496 274.126 61.2027 277.469 64.5471L385.451 172.547C392.2 179.298 395.991 188.453 395.991 197.999C395.991 207.545 392.2 216.7 385.451 223.451L231.011 377.999" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
                         <path d="M91.4766 199.619L250.381 358.523" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
                     </svg>
                 </label>
-                <label class="radio-option cursor-radio-option">
-                    <input type="radio" name="cursor" value="mirror">
+                <label class="radio-option">
+                    <input type="checkbox" name="mirror" id="mirror-checkbox">
                     <svg class="cursor-icon" width="662" height="662" viewBox="0 0 662 662" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect x="323.926" y="96.926" width="14" height="468" fill="white"/>
                         <rect x="96.926" y="323.926" width="468" height="14" fill="white"/>
@@ -167,7 +167,7 @@
                 <input type="search" id="background-search" placeholder="Search backgrounds...">
                 <div class="selections">
                     <label class="radio-option">
-                        <input type="radio" name="background" value="none"> None
+                        <input type="radio" name="background" value="none" checked> None
                     </label>
                     <label class="radio-option">
                         <input type="radio" name="background" value="random"> Random

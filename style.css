@@ -527,9 +527,9 @@ div.radio-group div.selections {
     background-color: rgb(41, 41, 41);
     border-radius: 10px;
     padding: 5px;
-    clip-path: inset(100% 0 0 0);
+    clip-path: inset(100% 0 -100% 0);
     opacity: 0;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: transform 0.3s ease, opacity 0.3s ease, clip-path 0.3s ease;
 
 
     & .radio-option {

@@ -1,8 +1,8 @@
 import { CursorMode, ctx, currentCursorMode, getCtx, getParticleManager } from "./main.js";
 import { ColorUtil, DrawUtil, RandomUtil, MouseUtil} from "./util.js";
-import { setForeverEvent, setMouseEvents, resetForeverEvent, isMouseDown, resetKeyboardEvents2, resetMouseEvents1 } from "./events.js";
+import { setForeverEvent, setMouseEvents, resetForeverEvent, isMouseDown, resetKeyboardEvents2, resetMouseEvents1, setKeyBoardEvents2 } from "./events.js";
 import { scrollY } from "./events.js";
-import type { ForeverEvent, MouseEvents } from "./events.js";
+import type { ForeverEvent, KeyboardEvents, MouseEvents } from "./events.js";
 import { getColor, getPaintbrushPrimaryColor, getPaintbrushSecondaryColor, getPrimaryColor, getSecondaryColor } from "./input.js";
 import Particle from "./components/Particle.js";
 import ParticleManager from "./components/ParticleManager.js";
@@ -66,24 +66,54 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
     if (currentCursorMode === CursorMode.None) {
         // Nothing
     } else if (currentCursorMode === CursorMode.Paintbrush) {
+        Icons.addCursorMetric("Mirror Sides (Mirror Mode)", () => ""+drawingTool.getMirrorSides());
+        Icons.addCursorControl(
+            Icons.getControl(
+                Icons.getUp(),
+                "Inc Mirror Sides (Mirror Mode)"
+            )
+        );
+        Icons.addCursorControl(
+            Icons.getControl(
+                Icons.getDown(),
+                "Dec Mirror Sides (Mirror Mode)"
+            )
+        );
+        Icons.addCursorControl(
+            Icons.getControl(
+                Icons.getR(),
+                "Clear Drawing Board"
+            )
+        )
         const newMouseEvents: MouseEvents = {
             click() {
-
+                drawingTool.mouseClick();
             },
             move() {
-
+                drawingTool.mouseMove();
             },
             hold() {
-                drawingTool.recordStrokePoint();
-                drawingTool.finishStroke(Telemetry.entries["cursor/size"]*50);
+                drawingTool.mouseHold();
             },
             scroll() {},
             up() {
-                drawingTool.clearStroke();
+                drawingTool.mouseUp();
             }
         };
+        const newKeyboardEvents: KeyboardEvents = {
+            keyHold(keys: Record<string, boolean | undefined>) {
+            },
+            keyDown(key) {
+                drawingTool.keyPress(key);
+            },
+            keyUp(key) {
+            }
+        }
         setMouseEvents(
             newMouseEvents
+        );
+        setKeyBoardEvents2(
+            newKeyboardEvents
         );
     } else if (currentCursorMode === CursorMode.Flashlight) {
         

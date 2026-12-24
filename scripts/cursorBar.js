@@ -1,6 +1,5 @@
 import { MouseUtil } from "./util.js";
 let cursorContainer = document.getElementById("cursor-options");
-let options = document.getElementById("expanded-cursor-options");
 let icon = document.getElementById("pencil-icon");
 let isHeld = false;
 let offset = [0, 0];
