@@ -32,7 +32,8 @@ export declare class DrawingTool {
     private rgbToHex;
     eyeDrop(primary?: boolean): null | undefined;
     circle(x: number, y: number, radius: number, primary?: boolean, erasing?: boolean): void;
-    finishStroke(size: number, erasing?: boolean): void;
+    finishStroke(size?: number, erasing?: boolean): void;
+    flushStroke(): void;
     getCartesian(mag: number, theta: number): [number, number];
     getPolar(x: number, y: number): [number, number];
     clearStroke(): void;

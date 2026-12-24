@@ -176,7 +176,7 @@ export class DrawingTool {
             Notifications.notify(`Copy no work: ${err}`, 2000, "darkred");
         });
     }
-    circle(x, y, radius, primary = true, erasing = false) {
+    circle(x, y, radius, primary = true, erasing = this.erasing) {
         radius = Math.ceil(radius);
         let somethingChanged = false;
         for (let i = y - radius; i <= y + radius; i++) {
@@ -202,7 +202,7 @@ export class DrawingTool {
             }
         }
     }
-    finishStroke(size, erasing = false) {
+    finishStroke(size = Telemetry.entries["cursor/size"] * 50, erasing = false) {
         let dt;
         if (this.prevTime == -1) {
             let currentTime = performance.now();
@@ -225,8 +225,8 @@ export class DrawingTool {
             let yGap = (point2 / this.canvas.width - point1 / this.canvas.width) / steps;
             let xGap = (point2 % this.canvas.width - point1 % this.canvas.width) / steps;
             for (let j = 0; j <= steps; j++) {
-                let x = Math.floor((point1 % this.canvas.width) + j * xGap);
-                let y = Math.floor(Math.floor(point1 / this.canvas.width) + j * yGap);
+                let x = Math.floor((point1 % this.hiddenCanvas.width) + j * xGap);
+                let y = Math.floor(Math.floor(point1 / this.hiddenCanvas.width) + j * yGap);
                 // let r = size - size * bellFunc(j * bellStep - 2);
                 let r = size;
                 if (dt > 0) {
@@ -248,11 +248,34 @@ export class DrawingTool {
                     for (let i = 0; i < this.mirrorCnt; i++) {
                         let ntheta = theta + i * secAngle;
                         let [nx, ny] = this.getCartesian(mag, ntheta);
-                        nx = Math.max(0, Math.min(this.hiddenCanvas.width - 1, nx));
-                        ny = Math.max(0, Math.min(this.hiddenCanvas.height - 1, ny));
+                        if (nx < 0 || nx > this.hiddenCanvas.width - 1 || ny < 0 || ny > this.hiddenCanvas.height - 1)
+                            continue;
                         this.circle(nx, ny, r, true, erasing);
                     }
                 }
+            }
+        }
+    }
+    flushStroke() {
+        let w = this.hiddenCanvas.width;
+        let h = this.hiddenCanvas.height;
+        this.finishStroke();
+        let point = this.stroke.popleft();
+        let x = Math.floor(point % w);
+        let y = Math.floor(point / w);
+        let r = 25 * Telemetry.entries["cursor/size"];
+        if (!this.mirroring) {
+            this.circle(x, y, r);
+        }
+        else {
+            let secAngle = Math.PI * 2 / this.mirrorCnt;
+            let [mag, theta] = this.getPolar(x, y);
+            for (let i = 0; i < this.mirrorCnt; i++) {
+                let ntheta = theta + i * secAngle;
+                let [nx, ny] = this.getCartesian(mag, ntheta);
+                if (nx < 0 || nx > this.hiddenCanvas.width - 1 || ny < 0 || ny > this.hiddenCanvas.height - 1)
+                    continue;
+                this.circle(nx, ny, r);
             }
         }
     }
@@ -327,11 +350,12 @@ export class DrawingTool {
     mouseHold() {
         if (this.state === DrawingStates.Drawing) {
             this.recordStrokePoint();
-            this.finishStroke(Telemetry.entries["cursor/size"] * 50, this.erasing);
+            this.finishStroke();
         }
     }
     mouseUp() {
         if (this.state === DrawingStates.Drawing) {
+            this.flushStroke();
             this.clearStroke();
         }
     }
@@ -341,6 +365,9 @@ export class DrawingTool {
         }
         else if (this.state === DrawingStates.Filling) {
             this.fill(this.erasing);
+        }
+        else if (this.state === DrawingStates.Drawing) {
+            // this.flushStroke();
         }
     }
     keyPress(key) {
