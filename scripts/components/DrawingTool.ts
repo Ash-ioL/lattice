@@ -275,8 +275,7 @@ export class DrawingTool {
                     for (let i = 0; i < this.mirrorCnt; i++) {
                         let ntheta = theta + i*secAngle;
                         let [nx, ny] = this.getCartesian(mag, ntheta);
-                        nx = Math.max(0, Math.min(this.hiddenCanvas.width - 1, nx));
-                        ny = Math.max(0, Math.min(this.hiddenCanvas.height - 1, ny));
+                        if (nx < 0 || nx > this.hiddenCanvas.width -1 || ny < 0 || ny > this.hiddenCanvas.height - 1) continue;
                         this.circle(nx, ny, r, true, erasing);
                     }
                 }
