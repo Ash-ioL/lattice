@@ -334,6 +334,7 @@ Simply open the website and mess around with the settings panel to the right, an
 
 **Examples:**
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/cfc4a5f6-1dbd-4347-b62e-717cc258630a" />
+<img width="1470" height="920" alt="image" src="https://github.com/user-attachments/assets/635a4b8f-d89c-40cc-a22a-a2e467139cea" />
+
 
 
