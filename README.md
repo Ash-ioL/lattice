@@ -6,7 +6,7 @@ Lattice is a custom-built procedural generation and algorithm visualization play
 
 ## Desc
 
-Hi! This project stems from my interest to learn to use a modern rendering tool like HTML Canvas. I'm developing this as checkpoints of mini projects and eventually build up to an advanced stunning infinite background generator that can export backgrounds and implemented in other projects.
+Hi! This project stems from my interest to learn to use a modern rendering tool like HTML Canvas. I've been making a bunch of random stuff--whatever my interests lead me to--and throwing them into this project. Check it out!
 
 NOTE: **SOME OF THE ALGORITHMS LIKE PERLIN NOISE ARE COMPUTATIONALLY HEAVY SO IT'S NORMAL IF IT TAKES A COUPLE SECONDS TO INTIALIZE**
 
