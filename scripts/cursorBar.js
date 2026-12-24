@@ -2,6 +2,7 @@ import { Telemetry } from "./telemetryManager.js";
 import { MouseUtil } from "./util.js";
 let cursorContainer = document.getElementById("cursor-options");
 let icon = document.getElementById("pencil-icon");
+let toolOptions = document.getElementById("drawing-tool-options");
 let isHeld = false;
 let offset = [0, 0];
 let prevTime = -1;
@@ -33,7 +34,9 @@ function adjustPosition(x, y) {
     let rect = cursorContainer.getBoundingClientRect();
     let width = rect.width;
     let height = rect.height;
-    console.log("grabbing: heigth = " + height);
+    if (toolOptions.classList.contains("show")) {
+        height += toolOptions.getBoundingClientRect().height;
+    }
     if (x === undefined || y === undefined) {
         x = rect.left;
         y = rect.top;
