@@ -426,7 +426,7 @@ export class DrawingTool {
                 Notifications.notify("Mirror sides decreased!")
             }
         }
-        if (key === "r") {
+        if (key === "\\") {
             this.clearBoard();
         }
     }

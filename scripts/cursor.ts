@@ -81,7 +81,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
         );
         Icons.addCursorControl(
             Icons.getControl(
-                Icons.getR(),
+                Icons.getBackslash(),
                 "Clear Drawing Board"
             )
         )
