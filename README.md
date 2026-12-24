@@ -286,3 +286,52 @@ And I am aware that not all the cursors work beautifully and that changing the c
 **Examples:**
 
 <img width="1470" height="956" alt="image" src="https://github.com/user-attachments/assets/87a25206-aa50-4035-8636-a71a071d5508" />
+
+### W9: "Lattice (WIP 3)"
+
+**Demo Link:** [ash-iol.github.io/lattice/versions/w9](https://ash-iol.github.io/lattice/versions/w9)
+
+**Update overview:**
+
+This update builds apon the previous update, adding a new algorithm to the maze and adding a bunch of new drawing features like fill, erase, color-pick, and mirror. 
+
+**How to test:**
+
+Simply open the website and mess around with the settings panel to the right, and the cursor options panel in the top left corner. Click around, see what you can do! To test what this specific update adds: 
+
+- Try random backgrounds and try clicking different controls to see the notifications at the bottom left
+- Try pressing g with teh maze background to test the GBFS
+- Try messing around with thedrawing tool in the top right, click it open then select the painbrush tool (itll then open another options set that lets you pick between tools)
+- Try the mirror feaure, the up and down arrow buttons increase / decrease the mirror cnt.
+
+**New changes from previous week:**
+
+- Eraser toggle
+- Mirror toggle
+- Inc/dec mirror cnt
+- Strokes also appear when cursor don't move
+- Drawing tool selection interface, styled and made sure its responsive and clean w/ animations
+- New icons for drawing tool options
+- Made maze reset properly
+- Added notifcatinos for coying and adjusting settings for abckgrounds and cursor
+- Added a GBFS (greedy bfs) mode to the maze
+- Imporved mouseholdd etection
+- Seperated backgorund and cursor metrics so its organized
+
+**Bug Fixes**:
+- Fixed a bug where the deployment wasn't able to find the files.
+- Fixed a bug where A* wasn't working properly
+- Fixed a bug where metrics wren't cleared properly
+- Fixed a bug where it doesn't count mouse-ups properly
+- Fixed a bug in my Heap class where it used the wrong leaf index for sift-down
+- Fixed floating-point interpolation errors in drawing tool
+- Fixed the pressure feature int he brush tool being ivnersed
+- Fixed a bug wth erasing not erasing
+
+**And currently in this version you will also see a toggle option that has a circle for its icon, it is planned to be complete idn the future and doesn't current work. It's to toggle the pressure for the drawing tool.**
+
+**Examples:**
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/cfc4a5f6-1dbd-4347-b62e-717cc258630a" />
+
+
