@@ -1,7 +1,9 @@
+import { Telemetry } from "./telemetryManager.js";
 import { MouseUtil } from "./util.js";
 
 let cursorContainer: HTMLDivElement = document.getElementById("cursor-options") as HTMLDivElement;
 let icon: HTMLElement = document.getElementById("pencil-icon") as HTMLElement;
+let toolOptions: HTMLDivElement = document.getElementById("drawing-tool-options") as HTMLDivElement;
 let isHeld: boolean = false;
 let offset: number[] = [0, 0];
 let prevTime = -1;
@@ -39,6 +41,10 @@ function adjustPosition(x?: number, y?: number): void {
     let width = rect.width;
     let height = rect.height;
 
+    if (toolOptions.classList.contains("show")) {
+        height += toolOptions.getBoundingClientRect().height;
+    }
+
     if (x === undefined || y === undefined) {
         x = rect.left;
         y = rect.top;
@@ -63,11 +69,11 @@ export function cursorMover() {
         let newY = MouseUtil.y()! + offset[1]!;
         adjustPosition(newX, newY);
         icon.style.cursor = "grabbing";
+        Telemetry.entries["cursor-bar/grabbing"] = true;
     } else {
         adjustPosition();
         icon.style.cursor = "grab";
+        Telemetry.entries["cursor-bar/grabbing"] = false;
     }
 }
-
-
-
+// grtabbing should not trigger click events

@@ -25,6 +25,7 @@ export declare class Icons {
     static getDown(): string;
     static getLeft(): string;
     static getRight(): string;
+    static getBackslash(): string;
     static getControl(icon: string, action: string): HTMLDivElement;
     static addBackgroundMetric(key: string, value: Supplier<string>): HTMLDivElement;
     static addCursorMetric(key: string, value: Supplier<string>): HTMLDivElement;

@@ -54,7 +54,7 @@ export function initCursor(ctx, currentCursorMode) {
         Icons.addCursorMetric("Mirror Sides (Mirror Mode)", () => "" + drawingTool.getMirrorSides());
         Icons.addCursorControl(Icons.getControl(Icons.getUp(), "Inc Mirror Sides (Mirror Mode)"));
         Icons.addCursorControl(Icons.getControl(Icons.getDown(), "Dec Mirror Sides (Mirror Mode)"));
-        Icons.addCursorControl(Icons.getControl(Icons.getR(), "Clear Drawing Board"));
+        Icons.addCursorControl(Icons.getControl(Icons.getBackslash(), "Clear Drawing Board"));
         const newMouseEvents = {
             click() {
                 drawingTool.mouseClick();

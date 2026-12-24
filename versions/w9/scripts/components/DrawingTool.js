@@ -27,6 +27,7 @@ export class DrawingTool {
     state = DrawingStates.Idle;
     erasing = false;
     mirroring = false;
+    pressure = false;
     mirrorCnt = 1;
     constructor(canvas, ctx) {
         this.canvas = canvas;
@@ -202,7 +203,7 @@ export class DrawingTool {
             }
         }
     }
-    finishStroke(size = Telemetry.entries["cursor/size"] * 50, erasing = false) {
+    finishStroke(size = Telemetry.entries["cursor/size"] * 50, erasing = this.erasing) {
         let dt;
         if (this.prevTime == -1) {
             let currentTime = performance.now();
@@ -335,8 +336,10 @@ export class DrawingTool {
         }
         const erasing = document.getElementById("eraser-checkbox").checked;
         const mirror = document.getElementById("mirror-checkbox").checked;
+        const pressure = document.getElementById("pressure-checkbox").checked;
         this.erasing = erasing;
         this.mirroring = mirror;
+        this.pressure = pressure;
     }
     // public putImageData() {
     //     this.ctx.putImageData(this.board, 0, 0);

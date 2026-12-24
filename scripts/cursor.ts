@@ -84,7 +84,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
                 Icons.getBackslash(),
                 "Clear Drawing Board"
             )
-        )
+        ); 
         const newMouseEvents: MouseEvents = {
             click() {
                 drawingTool.mouseClick();

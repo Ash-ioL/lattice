@@ -21,6 +21,7 @@ export declare class DrawingTool {
     private state;
     private erasing;
     private mirroring;
+    private pressure;
     private mirrorCnt;
     constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D);
     getMirrorSides(): number;
