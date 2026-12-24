@@ -30,6 +30,7 @@ export class DrawingTool {
     private state: string = DrawingStates.Idle;
     private erasing = false;
     private mirroring = false;
+    private pressure = false;
     private mirrorCnt: number = 1;
 
 
@@ -231,7 +232,7 @@ export class DrawingTool {
         }
     }
 
-    public finishStroke(size: number = Telemetry.entries["cursor/size"] * 50, erasing: boolean = false) {
+    public finishStroke(size: number = Telemetry.entries["cursor/size"] * 50, erasing: boolean = this.erasing) {
         let dt;
         if (this.prevTime == -1) {
             let currentTime = performance.now();
@@ -372,9 +373,11 @@ export class DrawingTool {
 
         const erasing = (document.getElementById("eraser-checkbox") as HTMLInputElement).checked;
         const mirror = (document.getElementById("mirror-checkbox") as HTMLInputElement).checked;
+        const pressure = (document.getElementById("pressure-checkbox") as HTMLInputElement).checked;
 
         this.erasing = erasing;
         this.mirroring = mirror;
+        this.pressure = pressure;
     }
 
     // public putImageData() {

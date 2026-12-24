@@ -233,10 +233,7 @@ export class DrawingTool {
                     let v = dist / dt;
                     console.log("v: " + v);
                     v = Math.min(v, 10);
-                    r -= r * 0.5 * (1 - v / 10);
-                }
-                else {
-                    r -= r * 0.5;
+                    r -= r * 0.5 * (v / 10);
                 }
                 r = Math.max(1, r);
                 if (!this.mirroring) {
@@ -263,7 +260,7 @@ export class DrawingTool {
         let point = this.stroke.popleft();
         let x = Math.floor(point % w);
         let y = Math.floor(point / w);
-        let r = 25 * Telemetry.entries["cursor/size"];
+        let r = 50 * Telemetry.entries["cursor/size"];
         if (!this.mirroring) {
             this.circle(x, y, r);
         }
