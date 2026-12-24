@@ -1,6 +1,3 @@
 To Do:
 
-- Finish up the other options in the drawing tool
-- - Fill
-- - Eyedrop
-- - erase toggle
+the reset for the drawing tool overlaps with backgorunds
