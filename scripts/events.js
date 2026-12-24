@@ -48,8 +48,10 @@ export function initMouseEvents(canvas) {
     });
     canvas.addEventListener("mousemove", (event) => {
         MouseUtil.setPosition(event.clientX, event.clientY);
-        currentMouseEvents.move();
-        currentMouseEvents2.move();
+        if (!Telemetry.entries["cursor-bar/grabbing"]) {
+            currentMouseEvents.move();
+            currentMouseEvents2.move();
+        }
         // hold
         mouseIsDown = (event.buttons & 1) === 1;
     });
@@ -85,7 +87,7 @@ export function initKeyboardEvents() {
     });
 }
 export function mouseTasks() {
-    if (mouseIsDown) {
+    if (mouseIsDown && !Telemetry.entries["cursor-bar/grabbing"]) {
         currentMouseEvents.hold();
         currentMouseEvents2.hold();
     }
@@ -167,5 +169,6 @@ export function resetForeverEvent() {
         run() { },
     };
 }
+import { Telemetry } from "./telemetryManager.js";
 import { MouseUtil } from "./util.js";
 //# sourceMappingURL=events.js.map

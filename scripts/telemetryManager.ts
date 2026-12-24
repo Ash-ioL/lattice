@@ -9,6 +9,7 @@ export class Telemetry {
         "maze/size": 50,
         "bridson/grid-size": 200,
         "cursor/size": 1,
+        "cursor-bar/grabbing": false,
     };
 
     static setDefault() {
@@ -22,6 +23,7 @@ export class Telemetry {
             "maze/size": 50,
             "bridson/grid-size": 200,
             "cursor/size": 1,
+            "cursor-bar/grabbing": false,
         };
     }
 }

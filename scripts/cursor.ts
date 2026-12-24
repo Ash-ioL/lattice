@@ -28,6 +28,7 @@ export function initCursor(ctx: CanvasRenderingContext2D, currentCursorMode: Cur
 
     //if (currentCursorMode === CursorMode.Debug) {
     Icons.addCursorMetric("Brush Size Scale", () => "" + Math.floor(Telemetry.entries["cursor/size"] * 100) / 100);
+    Icons.addCursorMetric("Grabbing", () => Telemetry.entries["cursor-bar/grabbing"] + "")
     Icons.addCursorControl(
         Icons.getControl(
             Icons.getScroll(),
