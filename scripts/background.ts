@@ -10,7 +10,7 @@ import { resetKeyboardEvents1, resetMouseEvents2, setKeyboardEvents, setMouseEve
 import { requestFrame, type BrotVars } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
-import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty, getMode } from "./algorithms/maze.js";
+import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, getMode } from "./algorithms/maze.js";
 import type { MazeBox } from "./components/MazeBox.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
