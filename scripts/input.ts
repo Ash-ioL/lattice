@@ -133,9 +133,11 @@ export function readBackground() {
         newBackgroundMode = BackgroundMode.Conways;
     } else if (curVal == "maze") {
         newBackgroundMode = BackgroundMode.Maze;
+    } else if (curVal =="circular-maze") {
+        newBackgroundMode = BackgroundMode.CircularMaze;  
     } else {
         newBackgroundMode = BackgroundMode.None;
-    }
+    } 
 
     resetBackgroundAndCursor(newBackgroundMode, currentCursorMode);
 }

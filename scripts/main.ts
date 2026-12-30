@@ -55,6 +55,7 @@ enum BackgroundMode {
     Mandelbrot = "mandelbrot",
     Conways = "conways",
     Maze = "maze",
+    CircularMaze = "circular-maze",
 }
 
 export let currentCursorMode: CursorMode = CursorMode.Flashlight as CursorMode;

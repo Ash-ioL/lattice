@@ -5,7 +5,7 @@ import { MaxHeap, type Key } from "../components/MaxHeap";
 import type { Supplier } from "../components/Supplier";
 import { RNG } from "../util";
 
-class CircMaze {
+export class CircMaze {
     static zeroChildren: Array<number> = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
 
     static getCells(level: number) {
@@ -155,7 +155,10 @@ class CircMaze {
 
                         nu = start + cur;
                     } else  {  
-                        if (dir === 0) nu = u >> 1;
+                        if (dir === 0) {
+                            if (u < 32) nu = 1;
+                            else nu = u >> 1;
+                        }
                         else if (dir === 1) nu = u << 1;
                         else nu = (u << 1) + 1;
                     }
@@ -218,7 +221,10 @@ class CircMaze {
 
                 nu = start + cur;
             } else  {  
-                if (dir === 0) nu = u >> 1;
+                if (dir === 0) {
+                    if (u >= 32) nu = u >> 1;
+                    else nu = 1;
+                } 
                 else if (dir === 1) nu = u << 1;
                 else nu = (u << 1) + 1;
             }
@@ -232,7 +238,7 @@ class CircMaze {
                     if (nu === 1) {
                         this.gScore[nu] = this.gScore[u]! + 1;
                         this.visited[nu] = true;
-                        this.from[nu] = dir;
+                        this.from[nu] = u;
                         return true;
                     }
                     this.visited[nu] = true;
@@ -261,7 +267,7 @@ class CircMaze {
 
     traverseIfTime() {
         const currentTime = performance.now();
-        if (currentTime - this.prevTime >= Telemetry.entries["maze/interval"]) {
+        if (currentTime - this.prevTime >= Telemetry.entries["circ-maze/interval"]) {
             this.prevTime = currentTime;
             return this.findEnd();
         }
@@ -332,16 +338,22 @@ class CircMaze {
             if (fill) ctx.fill();
         }
 
-        // 0 = nu >> 1
-        // 1 = nu << 1
-        // 2 = nu << 1 + 1
-        // 3 = left
-        // 4 = right
         let p = 1;
-        while (this.visited[p]) {
-            let f = this.from[p];
-            
+        ctx.beginPath();
+        ctx.moveTo(center[0]!, center[1]!);
+        while (this.from[p]) {
+            let f = this.from[p]!;
+            let level = Math.floor(Math.log2(f)) - 3;
+            let numCells = CircMaze.getCells(level);
+            let theta = Math.PI * 2 / numCells;
+            let cell = f - (2**(level+3));
+            let rad = levelHeight * level + 0.5 * levelHeight;
+            let x = rad * Math.cos(theta * cell);
+            let y = rad * Math.sin(theta * cell);
+            ctx.lineTo(x, y);
+            p = f
         }
+        ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(center[0]!, center[1]!, maxRad, 0, Math.PI * 2);

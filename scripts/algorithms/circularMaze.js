@@ -1,6 +1,8 @@
-// import { Telemetry } from "../telemetryManager";
-let numLevelsThing = 14;
-class CircMaze {
+import { Telemetry } from "../telemetryManager";
+import { Deque } from "../components/Deque";
+import { MaxHeap } from "../components/MaxHeap";
+import { RNG } from "../util";
+export class CircMaze {
     static zeroChildren = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
     static getCells(level) {
         if (level == 0)
@@ -38,8 +40,48 @@ class CircMaze {
         return a;
     }
     arr;
+    numLevelsThing = 14;
+    visited;
+    gScore;
+    from;
+    pointers = new Deque();
+    mode = "DFS";
+    prevTime = -1;
+    key = {
+        get: (num) => {
+            const level = Math.floor(Math.log2(num)) - 3;
+            return -(level +
+                this.gScore[num]);
+        }
+    };
+    keySupplier = () => this.key;
+    pQueue = new MaxHeap(null, this.keySupplier);
     constructor() {
-        this.arr = CircMaze.getPreallocArr(numLevelsThing); // Telemetry.entries["circ-maze/levels"]); TODO: Replace with telemetry
+        this.numLevelsThing = Telemetry.entries["circ-maze/levels"];
+        this.arr = CircMaze.getPreallocArr(this.numLevelsThing); // Telemetry.entries["circ-maze/levels"]); : Replace with telemetry
+        this.visited = new Array(this.arr.length).fill(false);
+        this.gScore = new Array(this.arr.length);
+        this.from = CircMaze.getPreallocArr(this.numLevelsThing);
+    }
+    makeMaze(levels) {
+        this.numLevelsThing = levels;
+        this.arr = CircMaze.getPreallocArr(this.numLevelsThing);
+        this.visited = new Array(this.arr.length).fill(false);
+        this.gScore = new Array(this.arr.length);
+        this.from = CircMaze.getPreallocArr(this.numLevelsThing);
+        this.dfs();
+    }
+    clearPathStuff() {
+        this.visited = new Array(this.arr.length).fill(false);
+        this.gScore = new Array(this.arr.length);
+        this.from = CircMaze.getPreallocArr(this.numLevelsThing);
+        this.pQueue.clear();
+        this.pointers.clear();
+        let start = 2 ** (this.numLevelsThing + 2);
+        this.visited[start] = true;
+        this.gScore[start] = 0;
+        this.pQueue.push(start);
+        this.pointers.push(start);
     }
     dfs() {
         let p = [1];
@@ -51,7 +93,7 @@ class CircMaze {
             if (u == 1) {
                 let dirs = [...CircMaze.zeroChildren];
                 for (let i = 0; i < dirs.length; i++) {
-                    let rand = Math.floor(Math.random() * (dirs.length - i)) + i; // TODO: Swap to RNG
+                    let rand = Math.floor(RNG.getRandom() * (dirs.length - i)) + i; // : Swap to RNG
                     let t = dirs[i];
                     dirs[i] = dirs[rand];
                     dirs[rand] = t;
@@ -75,7 +117,7 @@ class CircMaze {
                     0, 1, 2, 3, 4
                 ];
                 for (let i = 0; i < 5; i++) {
-                    let rand = Math.floor(Math.random() * (5 - i)) + i; // TODO: Swap to RNG
+                    let rand = Math.floor(RNG.getRandom() * (5 - i)) + i; // : Swap to RNG
                     let t = dirs[i];
                     dirs[i] = dirs[rand];
                     dirs[rand] = t;
@@ -94,8 +136,12 @@ class CircMaze {
                         nu = start + cur;
                     }
                     else {
-                        if (dir === 0)
-                            nu = u >> 1;
+                        if (dir === 0) {
+                            if (u < 32)
+                                nu = 1;
+                            else
+                                nu = u >> 1;
+                        }
                         else if (dir === 1)
                             nu = u << 1;
                         else
@@ -129,14 +175,106 @@ class CircMaze {
                 p.pop();
         }
     }
-    draw(ctx) {
+    findEnd() {
+        let u;
+        if (this.mode !== "A*" && this.mode !== "GBFS") {
+            if (this.pointers.isEmpty())
+                return true;
+            u = this.pointers.pop();
+        }
+        else {
+            if (this.pQueue.size() === 0)
+                return true;
+            u = this.pQueue.pop();
+        }
+        // 0 = nu >> 1
+        // 1 = nu << 1
+        // 2 = nu << 1 + 1
+        // 3 = left
+        // 4 = right
+        let dirs = [
+            0, 1, 2, 3, 4
+        ];
+        for (const dir of dirs) {
+            let nu;
+            if (dir === 3 || dir === 4) {
+                let row = Math.floor(Math.log2(u));
+                let start = 2 ** row;
+                let end = 2 ** (row + 1);
+                let cur = u - start;
+                let mod = end - start;
+                do {
+                    cur = ((mod + cur) + (dir === 3 ? -1 : 1)) % mod;
+                } while (this.arr[start + cur] == -1);
+                nu = start + cur;
+            }
+            else {
+                if (dir === 0) {
+                    if (u >= 32)
+                        nu = u >> 1;
+                    else
+                        nu = 1;
+                }
+                else if (dir === 1)
+                    nu = u << 1;
+                else
+                    nu = (u << 1) + 1;
+            }
+            if (nu > 0 && nu < this.visited.length && !this.visited[nu] && nu !== u && this.arr[nu] != -1) {
+                if ((dir === 0 && (this.arr[u] & 4) === 1) ||
+                    ((dir === 1 || dir === 2) && (this.arr[nu] & 4) === 1) ||
+                    (dir === 3 && (this.arr[u] & 8) === 1) ||
+                    (dir === 4 && (this.arr[u] & 2) === 1)) {
+                    if (nu === 1) {
+                        this.gScore[nu] = this.gScore[u] + 1;
+                        this.visited[nu] = true;
+                        this.from[nu] = u;
+                        return true;
+                    }
+                    this.visited[nu] = true;
+                    this.gScore[nu] = this.gScore[u] + 1;
+                    this.from[nu] = dir;
+                    if (this.mode === "DFS") {
+                        this.pointers.push(nu);
+                    }
+                    else if (this.mode === "BFS") {
+                        this.pointers.pushleft(nu);
+                    }
+                    else if (this.mode === "1-0") {
+                        if (dir === 0 || dir === 3 || dir === 4) {
+                            this.pointers.push(nu);
+                        }
+                        else {
+                            this.pointers.pushleft(nu);
+                        }
+                    }
+                    else if (this.mode === "A*" || this.mode === "GBFS") {
+                        this.pQueue.push(nu);
+                    }
+                }
+            }
+            // idx2++;
+        }
+        return false;
+    }
+    traverseIfTime() {
+        const currentTime = performance.now();
+        if (currentTime - this.prevTime >= Telemetry.entries["circ-maze/interval"]) {
+            this.prevTime = currentTime;
+            return this.findEnd();
+        }
+        return false;
+    }
+    draw(ctx, primaryColor = "white", secondaryColor = "white") {
         let canvas = ctx.canvas;
         let smaller = Math.min(canvas.height, canvas.width);
         let center = [smaller / 2, smaller / 2];
-        let maxRad = smaller / 2;
-        let levelHeight = maxRad / numLevelsThing; // TODO: Replace with telementry
+        let maxRad = smaller / 2 * 0.8;
+        let levelHeight = maxRad / this.numLevelsThing; // : Replace with telementry
         let prevLevel = -1;
         let cellsSeen = 0;
+        ctx.strokeStyle = primaryColor;
+        ctx.lineWidth = 3 / this.numLevelsThing;
         for (let i = 16; i < this.arr.length; i++) {
             if (this.arr[i] === -1)
                 continue;
@@ -152,6 +290,7 @@ class CircMaze {
             let startRad = levelHeight * level;
             let endRad = startRad + levelHeight;
             let startTheta = theta * pos;
+            let endTheta = startTheta + theta;
             let val = this.arr[i];
             if ((val & 2) === 0) { // right
                 ctx.beginPath();
@@ -170,7 +309,40 @@ class CircMaze {
                 ctx.lineTo(center[0] + endRad * Math.cos(startTheta), center[1] + endRad * Math.sin(startTheta));
                 ctx.stroke();
             }
+            ctx.beginPath();
+            ctx.moveTo(center[0] + endRad * Math.cos(endTheta), center[1] + endRad * Math.sin(endTheta));
+            ctx.lineTo(center[0] + startRad * Math.cos(endTheta), center[1] + startRad * Math.sin(endTheta));
+            ctx.arcTo(center[0] + startRad * Math.cos(endTheta), center[1] + startRad * Math.sin(endTheta), center[0] + startRad * Math.cos(startTheta), center[1] + startRad * Math.sin(startTheta), startRad);
+            ctx.lineTo(center[0] + endRad * Math.cos(startTheta), center[1] + endRad * Math.sin(startTheta));
+            ctx.arcTo(center[0] + endRad * Math.cos(startTheta), center[1] + endRad * Math.sin(startTheta), center[0] + endRad * Math.cos(endTheta), center[1] + endRad * Math.sin(endTheta), endRad);
+            let fill = true;
+            if (i === 1)
+                ctx.fillStyle = "red";
+            else if (i === (2 ** (this.numLevelsThing + 2)))
+                ctx.fillStyle = "green";
+            else if (this.visited[i])
+                ctx.fillStyle = secondaryColor;
+            else
+                fill = false;
+            if (fill)
+                ctx.fill();
         }
+        let p = 1;
+        ctx.beginPath();
+        ctx.moveTo(center[0], center[1]);
+        while (this.from[p]) {
+            let f = this.from[p];
+            let level = Math.floor(Math.log2(f)) - 3;
+            let numCells = CircMaze.getCells(level);
+            let theta = Math.PI * 2 / numCells;
+            let cell = f - (2 ** (level + 3));
+            let rad = levelHeight * level + 0.5 * levelHeight;
+            let x = rad * Math.cos(theta * cell);
+            let y = rad * Math.sin(theta * cell);
+            ctx.lineTo(x, y);
+            p = f;
+        }
+        ctx.stroke();
         ctx.beginPath();
         ctx.arc(center[0], center[1], maxRad, 0, Math.PI * 2);
         ctx.stroke();
@@ -183,5 +355,4 @@ let canvas = ctx.canvas;
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 maze.draw(ctx);
-export {};
 //# sourceMappingURL=circularMaze.js.map

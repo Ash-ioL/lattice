@@ -141,6 +141,9 @@ export function readBackground() {
     else if (curVal == "maze") {
         newBackgroundMode = BackgroundMode.Maze;
     }
+    else if (curVal == "circular-maze") {
+        newBackgroundMode = BackgroundMode.CircularMaze;
+    }
     else {
         newBackgroundMode = BackgroundMode.None;
     }

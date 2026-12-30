@@ -49,6 +49,7 @@ var BackgroundMode;
     BackgroundMode["Mandelbrot"] = "mandelbrot";
     BackgroundMode["Conways"] = "conways";
     BackgroundMode["Maze"] = "maze";
+    BackgroundMode["CircularMaze"] = "circular-maze";
 })(BackgroundMode || (BackgroundMode = {}));
 export let currentCursorMode = CursorMode.Flashlight;
 export let currentBackgroundMode = BackgroundMode.Particles;

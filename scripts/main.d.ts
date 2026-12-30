@@ -27,7 +27,8 @@ declare enum BackgroundMode {
     Bridson = "bridson",
     Mandelbrot = "mandelbrot",
     Conways = "conways",
-    Maze = "maze"
+    Maze = "maze",
+    CircularMaze = "circular-maze"
 }
 export declare let currentCursorMode: CursorMode;
 export declare let currentBackgroundMode: BackgroundMode;

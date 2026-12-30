@@ -9,10 +9,11 @@ import { resetKeyboardEvents1, resetMouseEvents2, setKeyboardEvents, setMouseEve
 import { requestFrame } from "./algorithms/mandelbrot.js";
 import { drawPoints, getPoints } from "./algorithms/poissonDiskSampling.js";
 import { drawGrid, updateGridIfTime, initGrid, exportGrid, importGrid, clearGrid, toggleAtMouse } from "./algorithms/conways.js";
-import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, isVisitedEmpty, getMode } from "./algorithms/maze.js";
+import { drawMaze, makeMaze, clearVisited, setMode, traverseIfTime, putInitPointer, setMazeSize, getMode } from "./algorithms/maze.js";
 import { Icons } from "./components/Icons.js";
 import { Telemetry } from "./telemetryManager.js";
 import { Notifications } from "./notifications.js";
+import { CircMaze } from "./algorithms/circularMaze.js";
 let numCircles = 50;
 let backgroundManager = new ParticleManager(getCtx());
 let perlinGrid;
@@ -28,6 +29,7 @@ let maze = [];
 let isTraversingMaze = false;
 let octaves = 4;
 let inputSeed = -1;
+let circMaze = new CircMaze();
 export function updateInputSeed(seed) {
     inputSeed = seed;
 }
@@ -668,6 +670,169 @@ export function initBackground(ctx, currentBackgroundMode) {
         Icons.addBackgroundMetric("Search Mode", () => getMode());
         Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getC(), "Reset Sim (1) / Redraw WEIRD (2)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getB(), "Sim BFS"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getD(), "Sim DFS"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.get1(), "Sim 1-0 BFS"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getA(), "Sim A*"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getG(), "Sim GBFS"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getE(), "Interval +(x)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getQ(), "Interval -(x)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getW(), "Size +(x) (Redraw)"));
+        Icons.addBackgroundControl(Icons.getControl(Icons.getS(), "Size -(x) (Redraw)"));
+    }
+    else if (currentBackgroundMode === BackgroundMode.CircularMaze) {
+        setSeed();
+        circMaze.makeMaze(Telemetry.entries["circ-maze/levels"]);
+        circMaze.clearPathStuff();
+        isTraversingMaze = false;
+        const newKeyboardEvents = {
+            keyHold(keys) {
+            },
+            keyDown(key) {
+                if (key === "b") {
+                    circMaze.clearPathStuff();
+                    isTraversingMaze = true;
+                    setMode("BFS");
+                }
+                else if (key === "d") {
+                    circMaze.clearPathStuff();
+                    isTraversingMaze = true;
+                    setMode("DFS");
+                }
+                else if (key === "1") {
+                    circMaze.clearPathStuff();
+                    isTraversingMaze = true;
+                    setMode("1-0");
+                }
+                else if (key === "a") {
+                    setMode("A*");
+                    circMaze.clearPathStuff();
+                    isTraversingMaze = true;
+                }
+                else if (key === "g") {
+                    setMode("GBFS");
+                    circMaze.clearPathStuff();
+                    isTraversingMaze = true;
+                }
+                else if (key === "r") {
+                    setMazeSize(Telemetry.entries["maze/size"]);
+                    if (isTraversingMaze === false) {
+                        setSeed();
+                        circMaze.makeMaze(Telemetry.entries["circ-maze/levels"]);
+                        Notifications.notify("Resetting Animation!", 2000, "black");
+                        return;
+                    }
+                    isTraversingMaze = false;
+                    circMaze.clearPathStuff();
+                    Notifications.notify("Resetting Maze to Default Maze!", 2000, "black");
+                }
+                else if (key === "`") {
+                    copySeed();
+                }
+                else if (key === "e") {
+                    let curVal = Telemetry.entries["circ-maze/interval"];
+                    if (curVal === 250)
+                        return;
+                    if (curVal < 10)
+                        Telemetry.entries["circ-maze/interval"] += 1;
+                    else if (curVal < 20)
+                        Telemetry.entries["circ-maze/interval"] += 2;
+                    else if (curVal < 50)
+                        Telemetry.entries["circ-maze/interval"] += 5;
+                    else if (curVal < 100)
+                        Telemetry.entries["circ-maze/interval"] += 10;
+                    else if (curVal < 200)
+                        Telemetry.entries["circ-maze/interval"] += 20;
+                    else if (curVal < 500)
+                        Telemetry.entries["circ-maze/interval"] += 50;
+                    else if (curVal < 1000)
+                        Telemetry.entries["circ-maze/interval"] += 100;
+                    else
+                        Telemetry.entries["circ-maze/interval"] += 200;
+                    Telemetry.entries["circ-maze/interval"] = Math.min(250, Telemetry.entries["circ-maze/interval"]);
+                    Notifications.notify("Increasing animation interval to " + Telemetry.entries["circ-maze/interval"], 2000, "darkviolet");
+                }
+                else if (key === "q") {
+                    if (Telemetry.entries["circ-maze/interval"] === 0)
+                        return;
+                    let curVal = Telemetry.entries["circ-maze/interval"];
+                    if (curVal <= 10)
+                        Telemetry.entries["circ-maze/interval"] -= 1;
+                    else if (curVal <= 20)
+                        Telemetry.entries["circ-maze/interval"] -= 2;
+                    else if (curVal <= 50)
+                        Telemetry.entries["circ-maze/interval"] -= 5;
+                    else if (curVal <= 100)
+                        Telemetry.entries["circ-maze/interval"] -= 10;
+                    else if (curVal <= 200)
+                        Telemetry.entries["circ-maze/interval"] -= 20;
+                    else if (curVal <= 500)
+                        Telemetry.entries["circ-maze/interval"] -= 50;
+                    else if (curVal <= 1000)
+                        Telemetry.entries["circ-maze/interval"] -= 100;
+                    else
+                        Telemetry.entries["circ-maze/interval"] -= 200;
+                    Telemetry.entries["circ-maze/interval"] = Math.max(0, Telemetry.entries["circ-maze/interval"]);
+                    Notifications.notify("Decreasing animation interval to " + Telemetry.entries["circ-maze/interval"], 2000, "darkviolet");
+                }
+                else if (key === "w") {
+                    let curVal = Telemetry.entries["circ-maze/levels"];
+                    if (curVal === 3000)
+                        return;
+                    if (curVal < 10)
+                        Telemetry.entries["circ-maze/levels"] += 1;
+                    else if (curVal < 20)
+                        Telemetry.entries["circ-maze/levels"] += 2;
+                    else if (curVal < 50)
+                        Telemetry.entries["circ-maze/levels"] += 5;
+                    else if (curVal < 100)
+                        Telemetry.entries["circ-maze/levels"] += 10;
+                    else if (curVal < 200)
+                        Telemetry.entries["circ-maze/levels"] += 20;
+                    else if (curVal < 500)
+                        Telemetry.entries["circ-maze/levels"] += 50;
+                    else if (curVal < 1000)
+                        Telemetry.entries["circ-maze/levels"] += 100;
+                    else
+                        Telemetry.entries["circ-maze/levels"] += 200;
+                    Telemetry.entries["circ-maze/levels"] = Math.min(3000, Telemetry.entries["circ-maze/levels"]);
+                    Notifications.notify("Increasing maze size to " + Telemetry.entries["circ-maze/levels"], 2000, "darkviolet");
+                }
+                else if (key === "s") {
+                    let curVal = Telemetry.entries["circ-maze/levels"];
+                    if (curVal === 2)
+                        return;
+                    if (curVal <= 10)
+                        Telemetry.entries["circ-maze/levels"] -= 1;
+                    else if (curVal <= 20)
+                        Telemetry.entries["circ-maze/levels"] -= 2;
+                    else if (curVal <= 50)
+                        Telemetry.entries["circ-maze/levels"] -= 5;
+                    else if (curVal <= 100)
+                        Telemetry.entries["circ-maze/levels"] -= 10;
+                    else if (curVal <= 200)
+                        Telemetry.entries["circ-maze/levels"] -= 20;
+                    else if (curVal <= 500)
+                        Telemetry.entries["circ-maze/levels"] -= 50;
+                    else if (curVal <= 1000)
+                        Telemetry.entries["circ-maze/levels"] -= 100;
+                    else
+                        Telemetry.entries["circ-maze/levels"] -= 200;
+                    Telemetry.entries["circ-maze/levels"] = Math.max(2, Telemetry.entries["circ-maze/levels"]);
+                    Notifications.notify("Decreasing maze size to " + Telemetry.entries["circ-maze/levels"], 2000, "darkviolet");
+                }
+            },
+            keyUp(key) {
+            },
+        };
+        setKeyboardEvents(newKeyboardEvents);
+        Icons.addBackgroundMetric("Seed", () => seed + "");
+        Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["maze/interval"] + "");
+        Icons.addBackgroundMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
+        Icons.addBackgroundMetric("Size", () => Telemetry.entries["maze/size"]);
+        Icons.addBackgroundMetric("Search Mode", () => getMode());
+        Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getB(), "Sim BFS"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getD(), "Sim DFS"));
