@@ -1,8 +1,4 @@
-To Do:
-
-- Space theme thing
-- Circular maze
-- 
+Notable issues
 
 ### W10: "Lattice (WIP 4)"
 
@@ -20,7 +16,12 @@ Simply open the website and mess around with the settings panel to the right, an
 
 **New changes from previous week:**
 
-- 
+- Added circular maze
+- Uses fast array-based binary tree + bitmasks to run operations
+- Struggles:
+  - Pointer traversal with tree indices was difficult and caused a lot of bugs
+  - Drawing the maze took a lot of iterations, finding the exact positions and drawing arcs and lines.
+  - 
 
 **Bug Fixes**:
 

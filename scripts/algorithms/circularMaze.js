@@ -275,7 +275,7 @@ export class CircMaze {
         let prevLevel = -1;
         let cellsSeen = 0;
         ctx.strokeStyle = primaryColor;
-        ctx.lineWidth = 3 / this.numLevelsThing;
+        ctx.lineWidth = Math.min(2, 14 / this.numLevelsThing);
         for (let i = 16; i < this.arr.length; i++) {
             if (this.arr[i] === -1)
                 continue;
@@ -310,16 +310,26 @@ export class CircMaze {
                 ctx.lineTo(center[0] + endRad * Math.cos(startTheta), center[1] + endRad * Math.sin(startTheta));
                 ctx.stroke();
             }
+            // ctx.beginPath();
+            // ctx.moveTo(center[0]! + endRad * Math.cos(endTheta), center[1]! + endRad * Math.sin(endTheta));
+            // ctx.lineTo(center[0]! + startRad * Math.cos(endTheta), center[1]! + startRad * Math.sin(endTheta));
+            // ctx.arcTo(center[0]! + startRad * Math.cos(endTheta), center[1]! + startRad * Math.sin(endTheta), center[0]! + startRad * Math.cos(startTheta), center[1]! + startRad * Math.sin(startTheta), startRad);
+            // ctx.lineTo(center[0]! + endRad * Math.cos(startTheta), center[1]! + endRad * Math.sin(startTheta));
+            // ctx.arcTo(center[0]! + endRad * Math.cos(startTheta), center[1]! + endRad * Math.sin(startTheta), center[0]! + endRad * Math.cos(endTheta), center[1]! + endRad * Math.sin(endTheta), endRad);
             ctx.beginPath();
+            // 1. Move to the outer arc's end point
             ctx.moveTo(center[0] + endRad * Math.cos(endTheta), center[1] + endRad * Math.sin(endTheta));
+            // 2. Line inward to the inner arc's end point
             ctx.lineTo(center[0] + startRad * Math.cos(endTheta), center[1] + startRad * Math.sin(endTheta));
-            ctx.arcTo(center[0] + startRad * Math.cos(endTheta), center[1] + startRad * Math.sin(endTheta), center[0] + startRad * Math.cos(startTheta), center[1] + startRad * Math.sin(startTheta), startRad);
+            // 3. Draw inner arc backwards (counterclockwise = true) from endTheta to startTheta
+            ctx.arc(center[0], center[1], startRad, endTheta, startTheta, true);
+            // 4. Line outward to the outer arc's start point
             ctx.lineTo(center[0] + endRad * Math.cos(startTheta), center[1] + endRad * Math.sin(startTheta));
-            ctx.arcTo(center[0] + endRad * Math.cos(startTheta), center[1] + endRad * Math.sin(startTheta), center[0] + endRad * Math.cos(endTheta), center[1] + endRad * Math.sin(endTheta), endRad);
+            // 5. Draw outer arc forwards (counterclockwise = false) from startTheta to endTheta
+            ctx.arc(center[0], center[1], endRad, startTheta, endTheta, false);
+            ctx.closePath();
             let fill = true;
-            if (i === 1)
-                ctx.fillStyle = "red";
-            else if (i === (2 ** (this.numLevelsThing + 2)))
+            if (i === (2 ** (this.numLevelsThing + 2)))
                 ctx.fillStyle = "green";
             else if (this.visited[i])
                 ctx.fillStyle = secondaryColor;
