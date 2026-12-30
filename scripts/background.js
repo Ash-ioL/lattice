@@ -920,5 +920,14 @@ export function drawBackground(canvas, ctx, currentBackgroundMode) {
             }
         }
     }
+    else if (currentBackgroundMode === BackgroundMode.CircularMaze) {
+        RNG.setSeed(seed);
+        circMaze.draw(ctx, getPrimaryColor(), getSecondaryColor());
+        if (isTraversingMaze) {
+            if (circMaze.traverseIfTime()) {
+                isTraversingMaze = false;
+            }
+        }
+    }
 }
 //# sourceMappingURL=background.js.map

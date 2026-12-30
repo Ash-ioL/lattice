@@ -1,9 +1,9 @@
-import { Telemetry } from "../telemetryManager";
+import { Telemetry } from "../telemetryManager.js";
 
-import { Deque } from "../components/Deque";
-import { MaxHeap, type Key } from "../components/MaxHeap";
-import type { Supplier } from "../components/Supplier";
-import { RNG } from "../util";
+import { Deque } from "../components/Deque.js";
+import { MaxHeap, type Key } from "../components/MaxHeap.js";
+import type { Supplier } from "../components/Supplier.js";
+import { RNG } from "../util.js";
 
 export class CircMaze {
     static zeroChildren: Array<number> = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
@@ -119,9 +119,12 @@ export class CircMaze {
                         visited[np] = true;
                         p.push(np);
                         found = true;
+                        this.arr[np]! |= 4;
                         break;
                     }
                 }
+
+
             } else {
                 // 0 = nu >> 1
                 // 1 = nu << 1

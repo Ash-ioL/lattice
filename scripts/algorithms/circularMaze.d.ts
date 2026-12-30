@@ -1,6 +1,6 @@
-import { Deque } from "../components/Deque";
-import { MaxHeap, type Key } from "../components/MaxHeap";
-import type { Supplier } from "../components/Supplier";
+import { Deque } from "../components/Deque.js";
+import { MaxHeap, type Key } from "../components/MaxHeap.js";
+import type { Supplier } from "../components/Supplier.js";
 export declare class CircMaze {
     static zeroChildren: Array<number>;
     static getCells(level: number): number;

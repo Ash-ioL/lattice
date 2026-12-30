@@ -1,7 +1,7 @@
-import { Telemetry } from "../telemetryManager";
-import { Deque } from "../components/Deque";
-import { MaxHeap } from "../components/MaxHeap";
-import { RNG } from "../util";
+import { Telemetry } from "../telemetryManager.js";
+import { Deque } from "../components/Deque.js";
+import { MaxHeap } from "../components/MaxHeap.js";
+import { RNG } from "../util.js";
 export class CircMaze {
     static zeroChildren = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
     static getCells(level) {
@@ -103,6 +103,7 @@ export class CircMaze {
                         visited[np] = true;
                         p.push(np);
                         found = true;
+                        this.arr[np] |= 4;
                         break;
                     }
                 }
