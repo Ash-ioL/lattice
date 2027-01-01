@@ -601,7 +601,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                 }
                 else if (key === "w") {
                     let curVal = Telemetry.entries["maze/size"];
-                    if (curVal === 3000)
+                    if (curVal === 300)
                         return;
                     if (curVal < 10)
                         Telemetry.entries["maze/size"] += 1;
@@ -619,7 +619,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                         Telemetry.entries["maze/size"] += 100;
                     else
                         Telemetry.entries["maze/size"] += 200;
-                    Telemetry.entries["maze/size"] = Math.min(3000, Telemetry.entries["maze/size"]);
+                    Telemetry.entries["maze/size"] = Math.min(300, Telemetry.entries["maze/size"]);
                     Notifications.notify("Increasing maze size to " + Telemetry.entries["maze/size"], 2000, "darkviolet");
                 }
                 else if (key === "s") {
@@ -778,7 +778,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                 }
                 else if (key === "w") {
                     let curVal = Telemetry.entries["circ-maze/levels"];
-                    if (curVal === 3000)
+                    if (curVal === 20)
                         return;
                     if (curVal < 10)
                         Telemetry.entries["circ-maze/levels"] += 1;
@@ -796,7 +796,7 @@ export function initBackground(ctx, currentBackgroundMode) {
                         Telemetry.entries["circ-maze/levels"] += 100;
                     else
                         Telemetry.entries["circ-maze/levels"] += 200;
-                    Telemetry.entries["circ-maze/levels"] = Math.min(3000, Telemetry.entries["circ-maze/levels"]);
+                    Telemetry.entries["circ-maze/levels"] = Math.min(20, Telemetry.entries["circ-maze/levels"]);
                     Notifications.notify("Increasing maze size to " + Telemetry.entries["circ-maze/levels"], 2000, "darkviolet");
                 }
                 else if (key === "s") {

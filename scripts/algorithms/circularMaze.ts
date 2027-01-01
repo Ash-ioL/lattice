@@ -318,7 +318,7 @@ export class CircMaze {
         let cellsSeen = 0;
 
         ctx.strokeStyle = primaryColor;
-        ctx.lineWidth = Math.min(2, 14 / this.numLevelsThing);
+        ctx.lineWidth = Math.min(2, 14 / Math.sqrt(this.numLevelsThing));
 
         for (let i = 16; i < this.arr.length; i++) {
             if (this.arr[i] === -1) continue;

@@ -717,7 +717,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     Notifications.notify("Decreasing animation interval to " + Telemetry.entries["maze/interval"], 2000, "darkviolet");
                 } else if (key === "w") {
                     let curVal = Telemetry.entries["maze/size"];
-                    if (curVal === 3000) return;
+                    if (curVal === 300) return;
                     if (curVal < 10) Telemetry.entries["maze/size"] += 1;
                     else if (curVal < 20) Telemetry.entries["maze/size"] += 2;
                     else if (curVal < 50) Telemetry.entries["maze/size"] += 5;
@@ -908,7 +908,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     Notifications.notify("Decreasing animation interval to " + Telemetry.entries["circ-maze/interval"], 2000, "darkviolet");
                 } else if (key === "w") {
                     let curVal = Telemetry.entries["circ-maze/levels"];
-                    if (curVal === 3000) return;
+                    if (curVal === 20) return;
                     if (curVal < 10) Telemetry.entries["circ-maze/levels"] += 1;
                     else if (curVal < 20) Telemetry.entries["circ-maze/levels"] += 2;
                     else if (curVal < 50) Telemetry.entries["circ-maze/levels"] += 5;
