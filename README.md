@@ -336,8 +336,37 @@ Simply open the website and mess around with the settings panel to the right, an
 
 <img width="1470" height="920" alt="image" src="https://github.com/user-attachments/assets/635a4b8f-d89c-40cc-a22a-a2e467139cea" />
 
+### W10: "Lattice (WIP 4)"
+
+**Demo Link:** [ash-iol.github.io/lattice/versions/w10](https://ash-iol.github.io/lattice/versions/w10)
+
+**Update overview:**
+
+This update builds upon the previous updates, including bug fixes, and a circular maze background.
+
+**How to test:**
+
+Simply open the website and mess around with the settings panel to the right, and the cursor options panel in the top left corner. Click around, see what you can do! To test what this specific update adds: 
+
+- Go to the circular maze background
+ - Mess around with different maze sizes (w and s)
+ - Try different algorithms (controls are in the right panel)
+
+**New changes from previous week:**
+
+- Added circular maze
+- Uses fast array-based binary tree + bitmasks to run operations
+- Struggles:
+  - Pointer traversal with tree indices was difficult and caused a lot of bugs
+  - Drawing the maze took a lot of iterations, finding the exact positions and drawing arcs and lines.
+
+Something to note: the maximum size for the circular maze is very low, i plan to make it higher by using a sparse map instead of an array.
+
+**Bug Fixes**:
+
+- Cursor bar no longer clips outside the screen when the drawing-tool-options opens
+- Reset for cursor and background overlap with each other and that is fixed by changing the binding.
+- Grabbing cursor bar no longer triggers cursor events elsewhere
+- Maximum size for regular maze was very very big and causes page to become nonresponsive
+
 <img width="1451" height="770" alt="image" src="https://github.com/user-attachments/assets/61d326c8-f65c-49fd-8013-06c60ffa7f99" />
-
-
-
-
