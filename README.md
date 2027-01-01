@@ -336,5 +336,8 @@ Simply open the website and mess around with the settings panel to the right, an
 
 <img width="1470" height="920" alt="image" src="https://github.com/user-attachments/assets/635a4b8f-d89c-40cc-a22a-a2e467139cea" />
 
+<img width="1451" height="770" alt="image" src="https://github.com/user-attachments/assets/61d326c8-f65c-49fd-8013-06c60ffa7f99" />
+
+
 
 
