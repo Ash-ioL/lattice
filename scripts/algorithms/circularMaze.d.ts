@@ -18,6 +18,8 @@ export declare class CircMaze {
     keySupplier: Supplier<Key>;
     pQueue: MaxHeap;
     constructor();
+    setMode(mode: string): void;
+    getMode(): string;
     makeMaze(levels: number): void;
     clearPathStuff(): void;
     dfs(): void;

@@ -850,21 +850,21 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                 if (key === "b") {
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
-                    setMode("BFS");
+                    circMaze.setMode("BFS");
                 } else if (key === "d") {
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
-                    setMode("DFS");
+                    circMaze.setMode("DFS");
                 } else if (key === "1") {
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
-                    setMode("1-0");
+                    circMaze.setMode("1-0");
                 } else if (key === "a") {
-                    setMode("A*");
+                    circMaze.setMode("A*");
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
                 } else if (key === "g") {
-                    setMode("GBFS");
+                    circMaze.setMode("GBFS");
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
                 } else if (key === "r"){
@@ -917,7 +917,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (curVal < 500) Telemetry.entries["circ-maze/levels"] += 50;
                     else if (curVal < 1000) Telemetry.entries["circ-maze/levels"] += 100;
                     else Telemetry.entries["circ-maze/levels"] += 200;
-                    Telemetry.entries["circ-maze/levels"] = Math.min(3000, Telemetry.entries["circ-maze/levels"]);
+                    Telemetry.entries["circ-maze/levels"] = Math.min(20, Telemetry.entries["circ-maze/levels"]);
                     Notifications.notify("Increasing maze size to " + Telemetry.entries["circ-maze/levels"], 2000, "darkviolet");
                 } else if (key === "s") {
                     let curVal = Telemetry.entries["circ-maze/levels"];
@@ -941,10 +941,10 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
             newKeyboardEvents
         );
         Icons.addBackgroundMetric("Seed", () => seed + "");
-        Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["maze/interval"] + "");
+        Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["circ-maze/interval"] + "");
         Icons.addBackgroundMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
-        Icons.addBackgroundMetric("Size", () => Telemetry.entries["maze/size"]);
-        Icons.addBackgroundMetric("Search Mode", () => getMode());
+        Icons.addBackgroundMetric("Levels", () => Telemetry.entries["circ-maze/levels"]);
+        Icons.addBackgroundMetric("Search Mode", () => circMaze.getMode());
         Icons.addBackgroundControl(
             Icons.getControl(
                 Icons.getR(),

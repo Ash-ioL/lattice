@@ -1,5 +1,6 @@
 Notable issues
 
+
 ### W10: "Lattice (WIP 4)"
 
 **Demo Link:** [ash-iol.github.io/lattice/versions/w10](https://ash-iol.github.io/lattice/versions/w10)

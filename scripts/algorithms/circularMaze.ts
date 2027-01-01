@@ -4,6 +4,7 @@ import { Deque } from "../components/Deque.js";
 import { MaxHeap, type Key } from "../components/MaxHeap.js";
 import type { Supplier } from "../components/Supplier.js";
 import { RNG } from "../util.js";
+import { getMode } from "./maze.js";
 
 export class CircMaze {
     static zeroChildren: Array<number> = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
@@ -73,6 +74,34 @@ export class CircMaze {
         this.from = CircMaze.getPreallocArr(this.numLevelsThing);
     }
 
+    setMode(mode: string) {
+        this.mode = mode;
+        if (this.mode === "A*") {
+            this.key = {
+                get: (num: number) => {
+                    const level = Math.floor(Math.log2(num)) - 3;
+                    return -(
+                        level +
+                        this.gScore[num]!
+                    );
+                }
+            }
+        } else if (mode === "GBFS") {
+            this.key = {
+                get: (num: number) => {
+                    const level = Math.floor(Math.log2(num)) - 3;
+                    return -(
+                        level
+                    );
+                }
+            }
+        }
+    }
+
+    getMode() {
+        return this.mode;
+    }
+
     makeMaze(levels: number) {
         this.numLevelsThing = levels;
         this.arr = CircMaze.getPreallocArr(this.numLevelsThing);
@@ -95,6 +124,7 @@ export class CircMaze {
 
         this.pQueue.push(start);
         this.pointers.push(start);
+        this.prevTime = -1;
     }
 
     dfs() {
@@ -233,10 +263,10 @@ export class CircMaze {
             }
             if (nu > 0 && nu < this.visited.length && !this.visited[nu] && nu !== u && this.arr[nu] != -1) {
                 if (
-                    (dir === 0 && (this.arr[u]! & 4) === 1) ||
-                    ((dir === 1 || dir === 2) && (this.arr[nu]! & 4) === 1) ||
-                    (dir === 3 && (this.arr[u]! & 8) === 1) || 
-                    (dir === 4 && (this.arr[u]! & 2) === 1)
+                    (dir === 0 && (this.arr[u]! & 4) !== 0) ||
+                    ((dir === 1 || dir === 2) && (this.arr[nu]! & 4) !== 0) ||
+                    (dir === 3 && (this.arr[u]! & 8) !== 0) || 
+                    (dir === 4 && (this.arr[u]! & 2) !== 0)
                 ) {
                     if (nu === 1) {
                         this.gScore[nu] = this.gScore[u]! + 1;
@@ -247,7 +277,7 @@ export class CircMaze {
                     this.visited[nu] = true;
                     this.gScore[nu] = this.gScore[u]! + 1;
 
-                    this.from[nu] = dir;
+                    this.from[nu] = u;
                     if (this.mode === "DFS") {
                         this.pointers.push(nu);
                     } else if (this.mode === "BFS") {
@@ -277,12 +307,13 @@ export class CircMaze {
         return false;
     }
 
-    draw(ctx: CanvasRenderingContext2D, primaryColor="white", secondaryColor = "white") {
+    draw(ctx: CanvasRenderingContext2D, primaryColor = "white", secondaryColor = "white") {
+        ctx.globalCompositeOperation = 'destination-over';
         let canvas: HTMLCanvasElement = ctx.canvas;
         let smaller = Math.min(canvas.height, canvas.width);
         let center = [smaller / 2, smaller / 2];
         let maxRad = smaller / 2 * 0.8;
-        let levelHeight = maxRad / this.numLevelsThing; // : Replace with telementry
+        let levelHeight = maxRad / this.numLevelsThing; // Replace with telementry
         let prevLevel = -1;
         let cellsSeen = 0;
 
@@ -333,28 +364,23 @@ export class CircMaze {
             // ctx.arcTo(center[0]! + endRad * Math.cos(startTheta), center[1]! + endRad * Math.sin(startTheta), center[0]! + endRad * Math.cos(endTheta), center[1]! + endRad * Math.sin(endTheta), endRad);
             ctx.beginPath();
 
-            // 1. Move to the outer arc's end point
             ctx.moveTo(
             center[0]! + endRad * Math.cos(endTheta),
             center[1]! + endRad * Math.sin(endTheta)
             );
 
-            // 2. Line inward to the inner arc's end point
             ctx.lineTo(
             center[0]! + startRad * Math.cos(endTheta),
             center[1]! + startRad * Math.sin(endTheta)
             );
 
-            // 3. Draw inner arc backwards (counterclockwise = true) from endTheta to startTheta
             ctx.arc(center[0]!, center[1]!, startRad, endTheta, startTheta, true);
 
-            // 4. Line outward to the outer arc's start point
             ctx.lineTo(
             center[0]! + endRad * Math.cos(startTheta),
             center[1]! + endRad * Math.sin(startTheta)
             );
 
-            // 5. Draw outer arc forwards (counterclockwise = false) from startTheta to endTheta
             ctx.arc(center[0]!, center[1]!, endRad, startTheta, endTheta, false);
 
             ctx.closePath();
@@ -366,26 +392,38 @@ export class CircMaze {
             if (fill) ctx.fill();
         }
 
+        ctx.beginPath();
+        ctx.arc(center[0]!, center[1]!, maxRad, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(center[0]!, center[1]!, maxRad / this.numLevelsThing, 0, Math.PI * 2);
+        ctx.fillStyle = "red";
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
         let p = 1;
         ctx.beginPath();
         ctx.moveTo(center[0]!, center[1]!);
+        ctx.lineWidth*=3;
+        ctx.strokeStyle = primaryColor;
         while (this.from[p]) {
             let f = this.from[p]!;
             let level = Math.floor(Math.log2(f)) - 3;
             let numCells = CircMaze.getCells(level);
             let theta = Math.PI * 2 / numCells;
-            let cell = f - (2**(level+3));
+            let rowStart = 2 ** (level + 3);
+            let cell = 0;
+            for (let i = rowStart; i < f; i++) {
+                if (this.arr[i] !== -1) cell++;
+            }
             let rad = levelHeight * level + 0.5 * levelHeight;
-            let x = rad * Math.cos(theta * cell);
-            let y = rad * Math.sin(theta * cell);
-            ctx.lineTo(x, y);
+            let x = rad * Math.cos(theta * (cell + 0.5));
+            let y = rad * Math.sin(theta * (cell + 0.5));
+            ctx.lineTo(center[0]! + x, center[1]! + y);
             p = f
         }
         ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(center[0]!, center[1]!, maxRad, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.restore();
     }
 }
 

@@ -693,25 +693,25 @@ export function initBackground(ctx, currentBackgroundMode) {
                 if (key === "b") {
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
-                    setMode("BFS");
+                    circMaze.setMode("BFS");
                 }
                 else if (key === "d") {
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
-                    setMode("DFS");
+                    circMaze.setMode("DFS");
                 }
                 else if (key === "1") {
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
-                    setMode("1-0");
+                    circMaze.setMode("1-0");
                 }
                 else if (key === "a") {
-                    setMode("A*");
+                    circMaze.setMode("A*");
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
                 }
                 else if (key === "g") {
-                    setMode("GBFS");
+                    circMaze.setMode("GBFS");
                     circMaze.clearPathStuff();
                     isTraversingMaze = true;
                 }
@@ -828,10 +828,10 @@ export function initBackground(ctx, currentBackgroundMode) {
         };
         setKeyboardEvents(newKeyboardEvents);
         Icons.addBackgroundMetric("Seed", () => seed + "");
-        Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["maze/interval"] + "");
+        Icons.addBackgroundMetric("Interval (ms)", () => Telemetry.entries["circ-maze/interval"] + "");
         Icons.addBackgroundMetric("Is Traversing", () => isTraversingMaze ? "Yes" : "No");
-        Icons.addBackgroundMetric("Size", () => Telemetry.entries["maze/size"]);
-        Icons.addBackgroundMetric("Search Mode", () => getMode());
+        Icons.addBackgroundMetric("Levels", () => Telemetry.entries["circ-maze/levels"]);
+        Icons.addBackgroundMetric("Search Mode", () => circMaze.getMode());
         Icons.addBackgroundControl(Icons.getControl(Icons.getR(), "Reset Sim (1) / Redraw (2)"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getBackTick(), "Copy Seed"));
         Icons.addBackgroundControl(Icons.getControl(Icons.getB(), "Sim BFS"));
