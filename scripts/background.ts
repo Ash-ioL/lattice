@@ -726,7 +726,7 @@ export function initBackground(ctx: CanvasRenderingContext2D, currentBackgroundM
                     else if (curVal < 500) Telemetry.entries["maze/size"] += 50;
                     else if (curVal < 1000) Telemetry.entries["maze/size"] += 100;
                     else Telemetry.entries["maze/size"] += 200;
-                    Telemetry.entries["maze/size"] = Math.min(3000, Telemetry.entries["maze/size"]);
+                    Telemetry.entries["maze/size"] = Math.min(300, Telemetry.entries["maze/size"]);
                     Notifications.notify("Increasing maze size to " + Telemetry.entries["maze/size"], 2000, "darkviolet");
                 } else if (key === "s") {
                     let curVal = Telemetry.entries["maze/size"];
